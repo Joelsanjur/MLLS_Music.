@@ -1,4 +1,4 @@
-package com.aurora.music.ui.library
+package com.mlls.music.ui.library
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,30 +12,30 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerButton
 import androidx.compose.ui.input.pointer.PointerButtons
 import androidx.compose.ui.input.pointer.PointerEventType
-import com.aurora.music.data.DetailData
-import com.aurora.music.data.DownloadRow
-import com.aurora.music.data.DuplicateGroup
-import com.aurora.music.data.FolderContent
-import com.aurora.music.data.FolderNode
-import com.aurora.music.data.Pin
-import com.aurora.music.data.SmartPlaylist
-import com.aurora.music.data.SmartRule
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.data.remote.ArtistInfo
-import com.aurora.music.model.Album
-import com.aurora.music.model.Artist
-import com.aurora.music.model.DetailInfo
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.AmbientBackground
-import com.aurora.music.ui.layout.LocalWindowLayout
-import com.aurora.music.ui.layout.WindowLayout
-import com.aurora.music.desktop.closeAndJoin
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.saveTo
-import com.aurora.music.ui.theme.AuroraTheme
-import com.aurora.music.viewmodel.LibraryUiState
+import com.mlls.music.data.DetailData
+import com.mlls.music.data.DownloadRow
+import com.mlls.music.data.DuplicateGroup
+import com.mlls.music.data.FolderContent
+import com.mlls.music.data.FolderNode
+import com.mlls.music.data.Pin
+import com.mlls.music.data.SmartPlaylist
+import com.mlls.music.data.SmartRule
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.data.remote.ArtistInfo
+import com.mlls.music.model.Album
+import com.mlls.music.model.Artist
+import com.mlls.music.model.DetailInfo
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.AmbientBackground
+import com.mlls.music.ui.layout.LocalWindowLayout
+import com.mlls.music.ui.layout.WindowLayout
+import com.mlls.music.desktop.closeAndJoin
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.saveTo
+import com.mlls.music.ui.theme.AuroraTheme
+import com.mlls.music.viewmodel.LibraryUiState
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
 import java.io.File
@@ -108,7 +108,7 @@ internal object Samples {
 
     val pins = listOf(Pin("a1", "album", "Neon Hours", "Mara Quinn", art(1)), Pin("ar0", "artist", "Lunar Tide", "", art(2)))
 
-    fun library(filter: com.aurora.music.model.LibraryFilter, layout: com.aurora.music.model.LibraryLayout = com.aurora.music.model.LibraryLayout.LIST, sort: com.aurora.music.model.LibrarySort = com.aurora.music.model.LibrarySort.RECENT) = LibraryUiState(
+    fun library(filter: com.mlls.music.model.LibraryFilter, layout: com.mlls.music.model.LibraryLayout = com.mlls.music.model.LibraryLayout.LIST, sort: com.mlls.music.model.LibrarySort = com.mlls.music.model.LibrarySort.RECENT) = LibraryUiState(
         filter = filter, sort = sort, layouts = mapOf(filter to layout), loading = false,
         albums = albums, artists = artistList, playlists = playlists, songs = songs,
         downloadedRows = listOf(DownloadRow("a0", "album", "Nocturne", "Lunar Tide", art(0), accents[0]), DownloadRow("p2", "playlist", "Late Night Drive", "", art(5), accents[1])),
@@ -152,13 +152,13 @@ internal object Samples {
 internal class Harness(private val width: Int, private val height: Int, dark: Boolean = true, content: @Composable () -> Unit) : AutoCloseable {
     // detail screens keep their sort choices in the settings store and read it with the lifecycle, so they need both, as the app gives them
     private val root = java.nio.file.Files.createTempDirectory("aurora-library").toFile()
-    private val container = com.aurora.music.desktop.DesktopContainer(com.aurora.music.desktop.platform.DesktopPaths(File(root, "Roaming"), File(root, "Local")))
+    private val container = com.mlls.music.desktop.DesktopContainer(com.mlls.music.desktop.platform.DesktopPaths(File(root, "Roaming"), File(root, "Local")))
     private val lifecycle = object : androidx.lifecycle.LifecycleOwner {
         override val lifecycle = androidx.lifecycle.LifecycleRegistry.createUnsafe(this).apply { currentState = androidx.lifecycle.Lifecycle.State.RESUMED }
     }
     private val ui = EdtScene(width, height) {
         AuroraTheme(UiPrefs(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT)) {
-            CompositionLocalProvider(LocalWindowLayout provides WindowLayout(1440, 900), com.aurora.music.desktop.ui.LocalDesktopContainer provides container,
+            CompositionLocalProvider(LocalWindowLayout provides WindowLayout(1440, 900), com.mlls.music.desktop.ui.LocalDesktopContainer provides container,
                 androidx.lifecycle.compose.LocalLifecycleOwner provides lifecycle) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                     AmbientBackground()

@@ -1,8 +1,8 @@
-package com.aurora.music.ui.settings
+package com.mlls.music.ui.settings
 
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.uxaudit.AuditScene
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.uxaudit.AuditScene
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test

@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.AlsaErrors
-import com.aurora.music.desktop.natives.AlsaException
-import com.aurora.music.desktop.natives.AlsaNative
-import com.aurora.music.desktop.natives.AlsaOutput
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.natives.AlsaErrors
+import com.mlls.music.desktop.natives.AlsaException
+import com.mlls.music.desktop.natives.AlsaNative
+import com.mlls.music.desktop.natives.AlsaOutput
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.platform.HostPlatform
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals

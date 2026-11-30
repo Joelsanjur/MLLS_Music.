@@ -1,4 +1,4 @@
-package com.aurora.music.ui.player
+package com.mlls.music.ui.player
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,17 +10,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.BarStyle
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.ui.LocalPlayer
-import com.aurora.music.ui.components.StyledDock
-import com.aurora.music.ui.screens.player.PlayerPane
-import com.aurora.music.ui.uxaudit.AuditPlayer
-import com.aurora.music.ui.testing.distinctColors
-import com.aurora.music.ui.testing.region
+import com.mlls.music.data.BarStyle
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.ui.LocalPlayer
+import com.mlls.music.ui.components.StyledDock
+import com.mlls.music.ui.screens.player.PlayerPane
+import com.mlls.music.ui.uxaudit.AuditPlayer
+import com.mlls.music.ui.testing.distinctColors
+import com.mlls.music.ui.testing.region
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

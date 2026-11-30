@@ -17,9 +17,9 @@
     <string name="connect_preset">"प्रीसेट"</string>
     <string name="connect_sources_note">"गाने उस डिवाइस के अपने स्रोतों से चलते हैं।"</string>
     <string name="connect_reachable_at">"यहाँ उपलब्ध"</string>
-    <string name="connect_none_found">"कोई दूसरा Aurora डिवाइस नहीं मिला। वहाँ रिमोट कंट्रोल चालू करें, फिर दोबारा खोजें।"</string>
-    <string name="connect_settings_title">"Aurora Connect"</string>
-    <string name="connect_settings_summary">"दूसरे Aurora डिवाइस नियंत्रित करें या उन्हें इसे नियंत्रित करने दें"</string>
+    <string name="connect_none_found">"कोई दूसरा MLLS Music डिवाइस नहीं मिला। वहाँ रिमोट कंट्रोल चालू करें, फिर दोबारा खोजें।"</string>
+    <string name="connect_settings_title">"MLLS Music Connect"</string>
+    <string name="connect_settings_summary">"दूसरे MLLS Music डिवाइस नियंत्रित करें या उन्हें इसे नियंत्रित करने दें"</string>
     <string name="connect_continue">"जारी रखें"</string>
     <string name="connect_this_key">"इस डिवाइस की कुंजी: %1$s"</string>
     <string name="connect_settings_link">"पेयरिंग कोड, पते और डिवाइस"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"%1$s ये गाने नहीं चला सकता। वहाँ उसी संगीत सेवा में साइन इन करें।"</string>
     <string name="connect_error_disabled">"%1$s पर रिमोट कंट्रोल बंद है। उसे वहाँ चालू करें।"</string>
     <string name="connect_error_unpaired">"%1$s अब इस डिवाइस को स्वीकार नहीं करता। फिर से पेयर करें।"</string>
-    <string name="connect_error_unreachable">"%1$s तक नहीं पहुँच पा रहे। जाँचें कि दोनों एक ही नेटवर्क पर हैं और वहाँ Aurora खुला है।"</string>
+    <string name="connect_error_unreachable">"%1$s तक नहीं पहुँच पा रहे। जाँचें कि दोनों एक ही नेटवर्क पर हैं और वहाँ MLLS Music खुला है।"</string>
     <string name="connect_error_lost">"%1$s से कनेक्शन टूट गया।"</string>
 </resources>

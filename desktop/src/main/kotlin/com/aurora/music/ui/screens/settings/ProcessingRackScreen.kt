@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -14,10 +14,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.Switch
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Switch
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -30,12 +30,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.components.LoadingState
+import com.mlls.music.ui.components.LoadingState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.*
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.playback.DspCoeffBuilder
+import com.mlls.music.data.*
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.playback.DspCoeffBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -322,7 +322,7 @@ fun ProcessingRackScreen(contentPadding: PaddingValues, signalPath: StateFlow<Si
         }
     }
     removeTarget?.let { target ->
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { removeTarget = null }, title = { AudioDialogTitle(appString(R.string.text_remove_436e1a, (target.name))) },
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { removeTarget = null }, title = { AudioDialogTitle(appString(R.string.text_remove_436e1a, (target.name))) },
             text = { Text(appString(R.string.text_this_removes_the_stage_and_its_settings_from_this_rack_03575f)) },
             confirmButton = { TextButton(onClick = {
                 change { it.copy(nodes = it.nodes.filterNot { node -> node.id == target.id }) }
@@ -330,7 +330,7 @@ fun ProcessingRackScreen(contentPadding: PaddingValues, signalPath: StateFlow<Si
             }) { Text(appString(R.string.text_remove_e96390), color = MaterialTheme.colorScheme.error) } }, dismissButton = { TextButton(onClick = { removeTarget = null }) { Text(appString(R.string.text_cancel_77dfd2)) } })
     }
     template?.let { selected ->
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { template = null }, title = { AudioDialogTitle(appString(R.string.text_replace_this_rack_957859)) },
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { template = null }, title = { AudioDialogTitle(appString(R.string.text_replace_this_rack_957859)) },
             text = { Text(if (selected == RackTemplate.LEGACY)
                 appString(R.string.text_copy_your_standard_software_eq_effects_and_mono_setting_into_an_e_4eccb4)
             else appString(R.string.text_copy_your_standard_sound_settings_into_separate_stages_and_place_61d4ee)) },
@@ -384,7 +384,7 @@ private fun RackNodeEditor(node: ProcessingRackNode, totalBands: Int, rackEnable
     padding: PaddingValues, onBack: () -> Unit,
     onEdit: ((ProcessingRackNode) -> ProcessingRackNode) -> Unit, onRename: () -> Unit, onPickImpulse: () -> Unit,
     decoderRate: Int?, onExportEq: () -> Unit, onRouting: () -> Unit,
-    impulseLibrary: List<com.aurora.music.data.ir.ImpulseLibraryEntry>, nodeMeter: com.aurora.music.playback.engine.RackNodeMeter?,
+    impulseLibrary: List<com.mlls.music.data.ir.ImpulseLibraryEntry>, nodeMeter: com.mlls.music.playback.engine.RackNodeMeter?,
     onSplitEq: (() -> Unit)? = null) {
     val audio = node.audio
     val legacy = node.kind == RackNodeKind.LEGACY_DSP
@@ -526,7 +526,7 @@ internal fun RackBandDialog(band: ParamBand, title: String, onDismiss: () -> Uni
     val frequencyValid = valid(f, band.freqHz, 10f..24_000f)
     val gainValid = !filterType.hasGain || valid(g, band.gainDb, -30f..30f)
     val qValid = !filterType.hasQ || valid(quality, band.q, 0.1f..100f)
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Box {
                 OutlinedButton(onClick = { typeMenu = true }, modifier = Modifier.fillMaxWidth()) {
@@ -575,7 +575,7 @@ internal fun RackBandDialog(band: ParamBand, title: String, onDismiss: () -> Uni
 @Composable
 private fun RackNameDialog(initial: String, title: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     var name by remember(initial) { mutableStateOf(initial) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = {
         OutlinedTextField(name, { name = it.take(80) }, label = { Text(appString(R.string.text_name_709a23)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
     }, confirmButton = { TextButton(onClick = { onSave(name.trim()) }, enabled = name.isNotBlank()) { Text(appString(R.string.text_save_efc007)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(appString(R.string.text_cancel_77dfd2)) } })

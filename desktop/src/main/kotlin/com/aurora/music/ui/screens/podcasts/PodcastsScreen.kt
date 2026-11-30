@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.podcasts
+package com.mlls.music.ui.screens.podcasts
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -50,15 +50,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.aurora.music.data.Podcast
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.util.accentFor
-import com.aurora.music.viewmodel.PodcastViewModel
+import com.mlls.music.data.Podcast
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.util.accentFor
+import com.mlls.music.viewmodel.PodcastViewModel
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
 
 private val SEED_TERMS: List<String> get() = listOf(
     appString(R.string.text_news_34c808), appString(R.string.text_comedy_11381a), appString(R.string.text_technology_d018b0), appString(R.string.text_science_d2d066), appString(R.string.text_true_crime_7a3f06),
@@ -71,7 +71,7 @@ fun PodcastsScreen(
     onBack: () -> Unit,
     onOpenPodcast: (Podcast) -> Unit,
 ) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val vm: PodcastViewModel = viewModel { PodcastViewModel(container) }
     val state by vm.state.collectAsStateWithLifecycle()
     val subs by vm.subscriptions.collectAsStateWithLifecycle()
@@ -107,7 +107,7 @@ fun PodcastsScreen(
                 placeholder = { Text(appString(R.string.text_search_shows_topics_da6b61)) },
                 leadingIcon = { Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary) },
                 singleLine = true,
-                shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(14.dp)),
+                shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(14.dp)),
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.EdtScene
 import org.jetbrains.skia.Bitmap
 import org.junit.Assert.assertEquals
 import org.junit.Test

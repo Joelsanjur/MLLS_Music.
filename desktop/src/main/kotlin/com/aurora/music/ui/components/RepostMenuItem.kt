@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Repeat
@@ -14,11 +14,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.aurora.music.R
-import com.aurora.music.data.MusicRepository
-import com.aurora.music.data.remote.SoundCloudCheckException
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
+import com.mlls.music.R
+import com.mlls.music.data.MusicRepository
+import com.mlls.music.data.remote.SoundCloudCheckException
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

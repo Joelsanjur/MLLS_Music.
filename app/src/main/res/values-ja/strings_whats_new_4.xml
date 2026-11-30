@@ -21,7 +21,7 @@
     <string name="whats_new_fix_glass">"Liquid Glass がアクセントカラー、バー、プレーヤーのレイアウトに追従"</string>
     <string name="whats_new_fix_appearance">"外観がテーマ、レイアウト、テキスト、プレーヤー、ホームとライブラリに分かれました"</string>
     <string name="whats_new_fix_about">"情報にウェブサイトと Discord へのリンク"</string>
-    <string name="whats_new_fix_swipe">"Aurora をスワイプで閉じても音楽が止まらない"</string>
+    <string name="whats_new_fix_swipe">"MLLS Music をスワイプで閉じても音楽が止まらない"</string>
     <string name="whats_new_fix_open_player">"通知とウィジェットからフルスクリーンプレーヤーが開く"</string>
     <string name="whats_new_fix_back">"戻る操作でまずフルスクリーンプレーヤーが閉じる"</string>
     <string name="whats_new_fix_sd_card">"SD カードの曲がフォルダを選ぶとすぐ表示される"</string>

@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,20 +14,20 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.TabletSetting
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.LocalCoverHover
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.LocalWindowLayout
-import com.aurora.music.ui.layout.WindowLayout
-import com.aurora.music.ui.theme.AuroraTheme
-import com.aurora.music.ui.theme.GlassLook
-import com.aurora.music.ui.theme.accentSeed
-import com.aurora.music.util.rememberDominantColor
+import com.mlls.music.data.TabletSetting
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.LocalCoverHover
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.LocalWindowLayout
+import com.mlls.music.ui.layout.WindowLayout
+import com.mlls.music.ui.theme.AuroraTheme
+import com.mlls.music.ui.theme.GlassLook
+import com.mlls.music.ui.theme.accentSeed
+import com.mlls.music.util.rememberDominantColor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -58,7 +58,7 @@ fun AuroraRoot(
     // a cover without a palette falls back to the seed, which must stay exact rather than pass through readableAccent
     val playingAccent = tint.takeIf { it != seed }
     CompositionLocalProvider(LocalDesktopContainer provides container, LocalPlayer provides player,
-        com.aurora.music.ui.components.LocalAnimatedCovers provides container.animatedCovers, LocalCoverHover provides hover) {
+        com.mlls.music.ui.components.LocalAnimatedCovers provides container.animatedCovers, LocalCoverHover provides hover) {
         AuroraTheme(uiPrefs, systemAccent, playingAccent, translucent, glassLook) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val window = WindowLayout(maxWidth.value.toInt(), maxHeight.value.toInt())

@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -6,7 +6,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,8 +23,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,19 +39,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.aurora.music.R
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.Song
-import com.aurora.music.ui.layout.LocalWindowLayout
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.R
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.Song
+import com.mlls.music.ui.layout.LocalWindowLayout
+import com.mlls.music.ui.theme.Motion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import com.aurora.music.model.accent
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.model.accent
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 internal fun TrackPlaylistsSheet(song: Song, onDismiss: () -> Unit) {
@@ -80,7 +80,7 @@ internal fun TrackPlaylistsSheet(song: Song, onDismiss: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val maxHeight = (LocalWindowLayout.current.heightDp * .86f).dp
     Dialog(onDismissRequest = { if (busy == null) onDismiss() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(28.dp))), color = com.aurora.music.ui.theme.solidColors().surface, tonalElevation = 0.dp,
+        Surface(shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(28.dp))), color = com.mlls.music.ui.theme.solidColors().surface, tonalElevation = 0.dp,
             modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(24.dp)) {
         Column(Modifier.fillMaxWidth().heightIn(max = maxHeight).padding(start = 24.dp, end = 24.dp, top = 24.dp)) {
             Text(appString(R.string.track_swipe_playlists), style = MaterialTheme.typography.headlineSmall,
@@ -184,7 +184,7 @@ internal fun TrackPlaylistsSheet(song: Song, onDismiss: () -> Unit) {
                     }
                 }
             }
-            Button(onClick = onDismiss, enabled = busy == null, shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp))),
+            Button(onClick = onDismiss, enabled = busy == null, shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp))),
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 20.dp).heightIn(min = 50.dp)) {
                 Text(appString(R.string.track_swipe_done), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             }

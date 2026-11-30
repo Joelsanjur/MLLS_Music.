@@ -1,4 +1,4 @@
-package com.aurora.music.localization
+package com.mlls.music.localization
 
 import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow

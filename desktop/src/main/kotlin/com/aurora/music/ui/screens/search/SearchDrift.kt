@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.search
+package com.mlls.music.ui.screens.search
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -49,24 +49,24 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Album
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.coverHover
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.screens.home.ConsoleLabel
-import com.aurora.music.ui.screens.home.DriftTabs
-import com.aurora.music.ui.screens.home.driftLift
-import com.aurora.music.ui.screens.home.driftTitleStyle
-import com.aurora.music.ui.screens.home.rememberEntrance
-import com.aurora.music.ui.screens.home.rise
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.paperFrame
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.util.accentFor
+import com.mlls.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Album
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.coverHover
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.screens.home.ConsoleLabel
+import com.mlls.music.ui.screens.home.DriftTabs
+import com.mlls.music.ui.screens.home.driftLift
+import com.mlls.music.ui.screens.home.driftTitleStyle
+import com.mlls.music.ui.screens.home.rememberEntrance
+import com.mlls.music.ui.screens.home.rise
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperFrame
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.util.accentFor
 
 // narrower than this and the top result gives its column up, as library's header tightens
 private val CompactWidth = 720.dp

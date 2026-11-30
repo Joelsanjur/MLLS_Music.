@@ -1,9 +1,9 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.ListeningAccumulator
-import com.aurora.music.data.PlayHistoryStore
-import com.aurora.music.desktop.audio.EngineState
-import com.aurora.music.model.Song
+import com.mlls.music.data.ListeningAccumulator
+import com.mlls.music.data.PlayHistoryStore
+import com.mlls.music.desktop.audio.EngineState
+import com.mlls.music.model.Song
 
 internal class ListeningHistory(playHistory: PlayHistoryStore) {
     private val accumulator = ListeningAccumulator(playHistory)

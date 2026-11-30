@@ -1,12 +1,12 @@
-package com.aurora.music.ui.settings.general
+package com.mlls.music.ui.settings.general
 
 import androidx.compose.foundation.layout.PaddingValues
-import com.aurora.music.data.ExportedPlay
-import com.aurora.music.data.HistoryImports
-import com.aurora.music.data.HistoryService
-import com.aurora.music.ui.screens.settings.HistoryImportScreen
-import com.aurora.music.ui.screens.settings.StorageSettingsScreen
-import com.aurora.music.ui.testing.distinctColors
+import com.mlls.music.data.ExportedPlay
+import com.mlls.music.data.HistoryImports
+import com.mlls.music.data.HistoryService
+import com.mlls.music.ui.screens.settings.HistoryImportScreen
+import com.mlls.music.ui.screens.settings.StorageSettingsScreen
+import com.mlls.music.ui.testing.distinctColors
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

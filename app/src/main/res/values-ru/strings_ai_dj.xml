@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"ИИ-диджей"</string>
     <string name="ai_dj_card_hint">"Опишите настроение — получите плейлист"</string>
-    <string name="ai_dj_intro">"Опишите настроение, момент или сет. Aurora подберёт реальные треки из вашей библиотеки и источников."</string>
+    <string name="ai_dj_intro">"Опишите настроение, момент или сет. MLLS Music подберёт реальные треки из вашей библиотеки и источников."</string>
     <string name="ai_dj_hint">"Спокойный ночной сет без вокала, к концу энергичнее"</string>
     <string name="ai_dj_example_night">"Спокойный ночной сет без вокала"</string>
     <string name="ai_dj_example_party">"Энергичная вечеринка в стиле 90-х на час"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"Удерживайте кнопку ИИ в плеере, чтобы говорить."</string>
     <string name="ai_dj_voice_model">"Модель голосового ввода"</string>
     <string name="ai_dj_voice_missing">"Необязательная загрузка %1$s (Whisper base, MIT), чтобы говорить с диджеем. Работает на устройстве. Только по Wi-Fi."</string>
-    <string name="ai_dj_mic_denied">"Aurora нужен микрофон, чтобы услышать ваш запрос."</string>
+    <string name="ai_dj_mic_denied">"MLLS Music нужен микрофон, чтобы услышать ваш запрос."</string>
     <string name="ai_dj_control">"Управление ИИ-диджеем. Нажмите, чтобы ввести текст, удерживайте, чтобы говорить."</string>
     <string name="ai_dj_speaker_model">"Естественный голос диджея"</string>
     <string name="ai_dj_speaker_missing">"Необязательная загрузка %1$s (Supertonic 3): естественный голос диджея вместо системного. Работает на устройстве. Только по Wi-Fi."</string>

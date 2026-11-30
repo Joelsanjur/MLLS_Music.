@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"DJ AI"</string>
     <string name="ai_dj_card_hint">"Opisz nastrój i dostań playlistę"</string>
-    <string name="ai_dj_intro">"Opisz nastrój, chwilę albo set. Aurora wybierze prawdziwe utwory z Twojej biblioteki i źródeł."</string>
+    <string name="ai_dj_intro">"Opisz nastrój, chwilę albo set. MLLS Music wybierze prawdziwe utwory z Twojej biblioteki i źródeł."</string>
     <string name="ai_dj_hint">"Spokojny nocny set bez wokalu, z energią pod koniec"</string>
     <string name="ai_dj_example_night">"Spokojny nocny set bez wokalu"</string>
     <string name="ai_dj_example_party">"Energiczna impreza z lat 90. na godzinę"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"Przytrzymaj przycisk AI w odtwarzaczu, aby mówić."</string>
     <string name="ai_dj_voice_model">"Model wprowadzania głosowego"</string>
     <string name="ai_dj_voice_missing">"Opcjonalne pobieranie %1$s (Whisper base, MIT), aby rozmawiać z DJ-em. Działa na tym urządzeniu. Tylko przez Wi-Fi."</string>
-    <string name="ai_dj_mic_denied">"Aurora potrzebuje mikrofonu, aby usłyszeć Twoją prośbę."</string>
+    <string name="ai_dj_mic_denied">"MLLS Music potrzebuje mikrofonu, aby usłyszeć Twoją prośbę."</string>
     <string name="ai_dj_control">"Sterowanie DJ-em AI. Naciśnij, aby pisać, przytrzymaj, aby mówić."</string>
     <string name="ai_dj_speaker_model">"Naturalny głos DJ-a"</string>
     <string name="ai_dj_speaker_missing">"Opcjonalne pobieranie %1$s (Supertonic 3): naturalny głos DJ-a zamiast systemowego. Działa na tym urządzeniu. Tylko przez Wi-Fi."</string>

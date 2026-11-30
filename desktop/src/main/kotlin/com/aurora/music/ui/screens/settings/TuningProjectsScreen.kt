@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.layout.*
@@ -12,9 +12,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -25,14 +25,14 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.pressClickable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.ProcessingRack
-import com.aurora.music.data.ProcessingRackCodec
-import com.aurora.music.data.RackNodeKind
-import com.aurora.music.data.tuning.*
+import com.mlls.music.data.ProcessingRack
+import com.mlls.music.data.ProcessingRackCodec
+import com.mlls.music.data.RackNodeKind
+import com.mlls.music.data.tuning.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -46,7 +46,7 @@ import java.util.UUID
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun TuningProjectsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpenRack: () -> Unit) {
-    val store = com.aurora.music.desktop.ui.LocalDesktopContainer.current.settingsStore
+    val store = com.mlls.music.desktop.ui.LocalDesktopContainer.current.settingsStore
     var loadError by remember { mutableStateOf<String?>(null) }
     val projectFlow = remember(store) {
         store.tuningProjects.onEach { loadError = null }.catch {
@@ -135,7 +135,7 @@ fun TuningProjectsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOp
         }
     }
     val exportTo: (String) -> Unit = { suggested ->
-        val target = com.aurora.music.desktop.ui.FilePickers.saveFile(appString(R.string.text_exporting_project_89978a), suggested)
+        val target = com.mlls.music.desktop.ui.FilePickers.saveFile(appString(R.string.text_exporting_project_89978a), suggested)
         val id = pendingExportId
         pendingExportId = null
         if (target != null && id != null) perform(appString(R.string.text_exporting_project_89978a)) {
@@ -157,7 +157,7 @@ fun TuningProjectsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOp
         }
     }
     val importProject: () -> Unit = {
-        val chosen = com.aurora.music.desktop.ui.FilePickers.openFile(appString(R.string.text_reading_project_68617b), listOf("json"))
+        val chosen = com.mlls.music.desktop.ui.FilePickers.openFile(appString(R.string.text_reading_project_68617b), listOf("json"))
         if (chosen != null) perform(appString(R.string.text_reading_project_68617b)) {
             val file = readTuningText(chosen, TuningProjectCodec.MAX_PROJECT_BYTES)
             val imported = withContext(Dispatchers.Default) { TuningProjectCodec.decodeProject(file.first).getOrThrow() }
@@ -267,7 +267,7 @@ fun TuningProjectsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOp
         if (draft?.id == project.id) update { it.copy(name = name) }
         else perform(appString(R.string.text_renaming_project_8cfc7a)) { store.saveTuningProject(project.copy(name = name, updatedAtMs = System.currentTimeMillis())).getOrThrow() }
     } }
-    delete?.let { project -> AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) delete = null }, title = { AudioDialogTitle(appString(R.string.text_delete_137cdc, (project.name))) },
+    delete?.let { project -> AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) delete = null }, title = { AudioDialogTitle(appString(R.string.text_delete_137cdc, (project.name))) },
         text = { Text(appString(R.string.text_deletes_the_project_and_measurements_existing_rack_stages_stay_un_f93f18)) },
         confirmButton = { TextButton(enabled = !busy, onClick = { perform(appString(R.string.text_deleting_project_d0e644)) { store.deleteTuningProject(project.id).getOrThrow(); delete = null } }) { Text(appString(R.string.text_delete_f6fdbe), color = if (busy) Color.Unspecified else MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton(enabled = !busy, onClick = { delete = null }) { Text(appString(R.string.text_cancel_77dfd2)) } }) }
@@ -279,12 +279,12 @@ fun TuningProjectsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOp
     } } }
     if (settings && current != null) TuningFitSettingsDialog(current, onDismiss = { settings = false }) { config -> update { it.copy(config = config) }; settings = false }
     if (notes && current != null) TuningNotesDialog(current.notes, onDismiss = { notes = false }) { text -> update { it.copy(notes = text) }; notes = false }
-    leaveAfterSave?.let { action -> AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) leaveAfterSave = null }, title = { AudioDialogTitle(appString(R.string.text_save_project_changes_026247)) },
+    leaveAfterSave?.let { action -> AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) leaveAfterSave = null }, title = { AudioDialogTitle(appString(R.string.text_save_project_changes_026247)) },
         text = { Column {
             TextButton(enabled = !busy, onClick = { leaveAfterSave = null; action() }) { Text(appString(R.string.text_leave_without_saving_634bae)) } } },
         confirmButton = { TextButton(enabled = !busy, onClick = { current?.let { perform(appString(R.string.text_saving_project_69e697)) { saveCurrent(it); leaveAfterSave = null; action() } } }) { Text(appString(R.string.text_save_leave_fc9cb3)) } },
         dismissButton = { TextButton(enabled = !busy, onClick = { leaveAfterSave = null }) { Text(appString(R.string.text_keep_editing_d4d9e3)) } }) }
-    importedProject?.let { project -> AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) importedProject = null }, title = { AudioDialogTitle(appString(R.string.text_import_tuning_project_2df594)) },
+    importedProject?.let { project -> AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) importedProject = null }, title = { AudioDialogTitle(appString(R.string.text_import_tuning_project_2df594)) },
         text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(project.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(project.inputSummary(), style = MaterialTheme.typography.bodyMedium)
@@ -461,7 +461,7 @@ private fun TuningApplyDialog(project: TuningProject, rack: ProcessingRack?, bus
     val bands = fit.channels.sumOf { it.bands.size }
     val oldBands = rack?.nodes?.filter { it.kind == RackNodeKind.EQ || it.kind == RackNodeKind.LEGACY_DSP }?.sumOf { it.audio.dspParametric.size } ?: 0
     val capacityOkay = rack != null && rack.nodes.size + addedNodes <= 16 && oldBands + bands <= ProcessingRackCodec.MAX_TOTAL_PARAMETRIC_BANDS
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_append_this_correction_b6edc0)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_append_this_correction_b6edc0)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(project.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (fit.preampDb < 0f) Text(appString(R.string.text_gain_2d17e8, (eqDb(fit.preampDb.toDouble()))), style = MaterialTheme.typography.bodyMedium)
@@ -486,7 +486,7 @@ private fun TuningApplyDialog(project: TuningProject, rack: ProcessingRack?, bus
 private fun TuningNameDialog(title: String, initial: String, action: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     var name by remember { mutableStateOf(initial) }
     var error by remember { mutableStateOf<String?>(null) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = { Column {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = { Column {
         OutlinedTextField(name, { name = it.take(80); error = null }, label = { Text(appString(R.string.text_project_name_ab9773)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
     } }, confirmButton = { TextButton(enabled = name.isNotBlank(), onClick = { runCatching { onSave(name.trim()) }.onFailure { error = it.message ?: appString(R.string.text_check_the_project_name_44cbe0) } }) { Text(action) } },
@@ -496,7 +496,7 @@ private fun TuningNameDialog(title: String, initial: String, action: String, onD
 @Composable
 private fun TuningNotesDialog(initial: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     var notes by remember { mutableStateOf(initial) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_project_notes_7b2dc5)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_project_notes_7b2dc5)) }, text = {
         OutlinedTextField(notes, { notes = it.take(4096) }, label = { Text(appString(R.string.text_purpose_listening_setup_observations_16e335)) }, minLines = 5, maxLines = 10, modifier = Modifier.fillMaxWidth())
     }, confirmButton = { TextButton(onClick = { onSave(notes) }) { Text(appString(R.string.text_use_notes_415641)) } }, dismissButton = { TextButton(onClick = onDismiss) { Text(appString(R.string.text_cancel_77dfd2)) } })
 }

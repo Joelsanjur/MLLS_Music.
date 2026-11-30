@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.util.AppLog
+import com.mlls.music.util.AppLog
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption

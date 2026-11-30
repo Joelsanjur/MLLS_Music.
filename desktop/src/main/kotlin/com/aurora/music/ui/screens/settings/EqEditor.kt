@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import kotlinx.coroutines.launch
-import com.aurora.music.ui.components.wheelScrollsHorizontally
+import com.mlls.music.ui.components.wheelScrollsHorizontally
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -10,8 +10,8 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -43,12 +43,12 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
-import com.aurora.music.ui.theme.Switch
+import com.mlls.music.ui.theme.Switch
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -84,14 +84,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.aurora.music.R
-import com.aurora.music.data.FilterType
-import com.aurora.music.data.ParamBand
-import com.aurora.music.localization.appString
-import com.aurora.music.playback.DspBand
-import com.aurora.music.playback.DspCoeffBuilder
-import com.aurora.music.playback.GraphicLayout
-import com.aurora.music.playback.engine.PrecisionDspCoeffBuilder
+import com.mlls.music.R
+import com.mlls.music.data.FilterType
+import com.mlls.music.data.ParamBand
+import com.mlls.music.localization.appString
+import com.mlls.music.playback.DspBand
+import com.mlls.music.playback.DspCoeffBuilder
+import com.mlls.music.playback.GraphicLayout
+import com.mlls.music.playback.engine.PrecisionDspCoeffBuilder
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -101,7 +101,7 @@ import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 private const val SIMPLE = 0
 private const val ADVANCED = 1

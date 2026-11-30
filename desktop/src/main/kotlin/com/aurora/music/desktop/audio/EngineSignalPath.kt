@@ -1,16 +1,16 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.data.AudioMeasurements
-import com.aurora.music.data.PcmLevels
-import com.aurora.music.data.Preservation
-import com.aurora.music.data.SignalFormat
-import com.aurora.music.data.SignalPath
-import com.aurora.music.data.SignalStage
-import com.aurora.music.desktop.audio.decode.SampleKind
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.playback.chain.DspChainReport
-import com.aurora.music.playback.engine.RackNodeMeter
+import com.mlls.music.data.AudioMeasurements
+import com.mlls.music.data.PcmLevels
+import com.mlls.music.data.Preservation
+import com.mlls.music.data.SignalFormat
+import com.mlls.music.data.SignalPath
+import com.mlls.music.data.SignalStage
+import com.mlls.music.desktop.audio.decode.SampleKind
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.playback.chain.DspChainReport
+import com.mlls.music.playback.engine.RackNodeMeter
 import java.util.Locale
 
 fun PlaybackEngine.signalPath(): SignalPath =

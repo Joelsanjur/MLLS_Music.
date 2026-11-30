@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,12 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.saveTo
-import com.aurora.music.ui.theme.AuroraTheme
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.saveTo
+import com.mlls.music.ui.theme.AuroraTheme
 import org.jetbrains.skia.Bitmap
 import org.junit.Assert.assertTrue
 import org.junit.Test

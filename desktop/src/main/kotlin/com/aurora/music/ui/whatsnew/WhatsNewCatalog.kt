@@ -1,4 +1,4 @@
-package com.aurora.music.ui.whatsnew
+package com.mlls.music.ui.whatsnew
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AllInclusive
@@ -16,8 +16,8 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.aurora.music.R
-import com.aurora.music.navigation.Routes
+import com.mlls.music.R
+import com.mlls.music.navigation.Routes
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 

@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.natives
+package com.mlls.music.desktop.natives
 
 object AlsaNative {
     val available: Boolean by lazy { runCatching { NativeLoader.load("aurora_alsa") }.isSuccess }

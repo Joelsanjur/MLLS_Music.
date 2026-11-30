@@ -1,14 +1,14 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.MediaBackend
-import com.aurora.music.data.MusicRepository
-import com.aurora.music.data.PlaybackReportTarget
-import com.aurora.music.data.PlaybackSourceIdentity
-import com.aurora.music.data.Session
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.closeAndJoin
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.model.Song
+import com.mlls.music.data.MediaBackend
+import com.mlls.music.data.MusicRepository
+import com.mlls.music.data.PlaybackReportTarget
+import com.mlls.music.data.PlaybackSourceIdentity
+import com.mlls.music.data.Session
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.closeAndJoin
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -82,7 +82,7 @@ class DesktopPlayerAutoplayTest {
         assertEquals(0, backend.asked)
 
         on { player.jumpTo(2) }
-        await("autoplay's picks") { engine.state.value.entries.size == 3 + com.aurora.music.data.Autoplay.BATCH }
+        await("autoplay's picks") { engine.state.value.entries.size == 3 + com.mlls.music.data.Autoplay.BATCH }
         assertEquals(listOf("s0", "s1", "s2"), ids().take(3))
         await("the heading index") { player.state.value.autoplayFrom == 3 }
 
@@ -104,7 +104,7 @@ class DesktopPlayerAutoplayTest {
         assertEquals(false, player.state.value.smartShuffle)
 
         on { player.toggleShuffle() }
-        val picks = com.aurora.music.data.Autoplay.smartCount(6)
+        val picks = com.mlls.music.data.Autoplay.smartCount(6)
         await("the picks mixed in") { engine.state.value.entries.size == 7 + picks }
         await("the marks") { player.state.value.smartShuffle && player.state.value.smartPicks.size == picks }
         val queue = ids()
@@ -120,7 +120,7 @@ class DesktopPlayerAutoplayTest {
     @Test fun shuffleLeavesAutoplaysPicksAfterYourSongs() {
         on { player.playAll(listOf(song("s0"), song("s1"), song("s2")), 0) }
         on { player.jumpTo(2) }
-        await("autoplay's picks") { engine.state.value.entries.size == 3 + com.aurora.music.data.Autoplay.BATCH }
+        await("autoplay's picks") { engine.state.value.entries.size == 3 + com.mlls.music.data.Autoplay.BATCH }
         on { player.jumpTo(0) }
         await("on the first song") { engine.state.value.index == 0 }
         val picks = ids().drop(3)

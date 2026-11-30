@@ -1,4 +1,4 @@
-package com.aurora.music.navigation
+package com.mlls.music.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -18,10 +18,10 @@ import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Equalizer
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.aurora.music.R
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.screens.settings.SettingsDestination
-import com.aurora.music.ui.screens.settings.SettingsDestinations
+import com.mlls.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.screens.settings.SettingsDestination
+import com.mlls.music.ui.screens.settings.SettingsDestinations
 
 enum class NavPlacement { MAIN, MORE, HIDDEN }
 

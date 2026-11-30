@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,20 +36,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.VisualizerPrefs
-import com.aurora.music.data.VisualizerStyle
-import com.aurora.music.data.VizColor
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.playback.VisualizerController
-import com.aurora.music.ui.components.wheelScrollsHorizontally
-import com.aurora.music.ui.screens.visualizer.VisualizerCanvas
-import com.aurora.music.ui.screens.visualizer.VizColors
-import com.aurora.music.ui.screens.visualizer.label
+import com.mlls.music.data.VisualizerPrefs
+import com.mlls.music.data.VisualizerStyle
+import com.mlls.music.data.VizColor
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.playback.VisualizerController
+import com.mlls.music.ui.components.wheelScrollsHorizontally
+import com.mlls.music.ui.screens.visualizer.VisualizerCanvas
+import com.mlls.music.ui.screens.visualizer.VizColors
+import com.mlls.music.ui.screens.visualizer.label
 import kotlinx.coroutines.launch
 import androidx.compose.animation.animateColorAsState
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.themedCorner
 
 private val SWATCHES = listOf(
     0xFF7C4DFF, 0xFF00E5FF, 0xFF28D572, 0xFFFF5252, 0xFFFFC107,
@@ -224,7 +224,7 @@ private fun Swatches(label: String, selected: Int, onPick: (Int) -> Unit) {
                 val ring by animateColorAsState(MaterialTheme.colorScheme.onSurface.copy(alpha = if (isSel) 1f else 0f), Motion.state(), label = "swatchRing")
                 Box(
                     Modifier.size(34.dp).paperClip(CircleShape).background(Color(c))
-                        .border(3.dp, ring, com.aurora.music.ui.theme.paperSquare(CircleShape))
+                        .border(3.dp, ring, com.mlls.music.ui.theme.paperSquare(CircleShape))
                         .pointerHoverIcon(PointerIcon.Hand)
                         .pressClickable { onPick(c) },
                 )

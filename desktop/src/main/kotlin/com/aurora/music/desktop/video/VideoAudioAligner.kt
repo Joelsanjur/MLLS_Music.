@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.video
+package com.mlls.music.desktop.video
 
-import com.aurora.music.data.Chromaprint
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.data.Chromaprint
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.decode.HttpOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext

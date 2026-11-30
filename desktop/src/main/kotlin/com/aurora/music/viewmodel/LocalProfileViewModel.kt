@@ -1,14 +1,14 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.data.LocalProfile
-import com.aurora.music.data.ProfileAppearance
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.ui.screens.profile.ProfileImages
+import com.mlls.music.data.LocalProfile
+import com.mlls.music.data.ProfileAppearance
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.ui.screens.profile.ProfileImages
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
 import androidx.compose.ui.awt.ComposeWindow
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.closeAndJoin
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.util.AppLog
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.closeAndJoin
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.util.AppLog
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob

@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.audio.decode
+package com.mlls.music.desktop.audio.decode
 
 import kotlin.math.PI
 import kotlin.math.sin

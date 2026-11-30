@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.lazy.LazyListState

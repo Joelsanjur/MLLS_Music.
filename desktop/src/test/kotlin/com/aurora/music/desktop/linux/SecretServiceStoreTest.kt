@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
-import com.aurora.music.desktop.platform.CredentialVault
+import com.mlls.music.desktop.platform.CredentialVault
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -21,7 +21,7 @@ class SecretServiceStoreTest {
             assertTrue(store.write(key))
             assertArrayEquals(key, store.read())
             assertArrayEquals(key, SecretServiceStore(connection = { bus.connect() }).read())
-            val lookup = bus.run("secret-tool", "lookup", "application", "com.aurora.music", "purpose", "settings-key")
+            val lookup = bus.run("secret-tool", "lookup", "application", "com.mlls.music", "purpose", "settings-key")
                 .inputStream.readBytes()
             assertArrayEquals(key, lookup)
         }

@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,14 +13,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.R
-import com.aurora.music.data.WhatsNew
-import com.aurora.music.desktop.platform.BuildInfo
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.whatsnew.WhatsNewCatalog
-import com.aurora.music.ui.whatsnew.WhatsNewLauncher
+import com.mlls.music.R
+import com.mlls.music.data.WhatsNew
+import com.mlls.music.desktop.platform.BuildInfo
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.whatsnew.WhatsNewCatalog
+import com.mlls.music.ui.whatsnew.WhatsNewLauncher
 import kotlinx.coroutines.launch
 
 @Composable

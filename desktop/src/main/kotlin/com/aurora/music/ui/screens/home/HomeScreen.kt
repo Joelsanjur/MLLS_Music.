@@ -1,14 +1,14 @@
-package com.aurora.music.ui.screens.home
+package com.mlls.music.ui.screens.home
 
 import androidx.compose.material.icons.outlined.Computer
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.asPlaylist
-import com.aurora.music.localization.mixRowsOf
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.paperFrame
-import com.aurora.music.ui.theme.isPaperTheme
-import com.aurora.music.ui.theme.fade
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.asPlaylist
+import com.mlls.music.localization.mixRowsOf
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperFrame
+import com.mlls.music.ui.theme.isPaperTheme
+import com.mlls.music.ui.theme.fade
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -53,11 +53,11 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.PlayCircle
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,41 +78,41 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.HomeData
-import com.aurora.music.data.HomeFeedItem
-import com.aurora.music.data.HomeSection
-import com.aurora.music.data.starredQueue
-import com.aurora.music.data.TabletSetting
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.model.Album
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.AdaptiveShelf
-import com.aurora.music.ui.components.AlbumCard
-import com.aurora.music.ui.components.ArtistCircle
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.coverHover
-import com.aurora.music.ui.components.Eyebrow
-import com.aurora.music.ui.components.LottieLoader
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.components.PageSection
-import com.aurora.music.ui.components.PlaylistCard
-import com.aurora.music.ui.components.SectionHeader
-import com.aurora.music.ui.components.Waveform
-import com.aurora.music.ui.components.formatTime
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.LocalWindowLayout
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.ui.screens.stats.RecapInboxButton
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.util.accentFor
-import com.aurora.music.viewmodel.HomeUiState
+import com.mlls.music.data.HomeData
+import com.mlls.music.data.HomeFeedItem
+import com.mlls.music.data.HomeSection
+import com.mlls.music.data.starredQueue
+import com.mlls.music.data.TabletSetting
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.model.Album
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.AdaptiveShelf
+import com.mlls.music.ui.components.AlbumCard
+import com.mlls.music.ui.components.ArtistCircle
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.coverHover
+import com.mlls.music.ui.components.Eyebrow
+import com.mlls.music.ui.components.LottieLoader
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.components.PageSection
+import com.mlls.music.ui.components.PlaylistCard
+import com.mlls.music.ui.components.SectionHeader
+import com.mlls.music.ui.components.Waveform
+import com.mlls.music.ui.components.formatTime
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.LocalWindowLayout
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.ui.screens.stats.RecapInboxButton
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.util.accentFor
+import com.mlls.music.viewmodel.HomeUiState
 import kotlinx.coroutines.launch
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 internal const val HeroCount = 5
 private val FavouritesHeight = 204.dp
@@ -134,7 +134,7 @@ fun HomeScreen(
     onSelectFeed: (String) -> Unit = {},
     onOpenNotifications: () -> Unit = {},
     onAddSource: () -> Unit = {},
-    mixes: List<com.aurora.music.foryou.GeneratedMix> = emptyList(),
+    mixes: List<com.mlls.music.foryou.GeneratedMix> = emptyList(),
     onPlayCollection: (kind: String, id: String, shuffle: Boolean) -> Unit = { _, _, _ -> },
     sourceLabel: String = "",
     onOpenSignalPath: (() -> Unit)? = null,
@@ -142,14 +142,14 @@ fun HomeScreen(
 ) {
     // each page layout is its own file; classic is the rest of this one
     when (LocalUiPrefs.current.pageLayout) {
-        com.aurora.music.data.PageLayout.SPOTLIGHT -> return HomeSpotlight(contentPadding, state, onOpenDetail, onPlayAlbum, onPlayAll, onLoadMore, onRetry,
+        com.mlls.music.data.PageLayout.SPOTLIGHT -> return HomeSpotlight(contentPadding, state, onOpenDetail, onPlayAlbum, onPlayAll, onLoadMore, onRetry,
             onSelectFeed, onOpenNotifications, onAddSource, mixes, onPlayCollection)
-        com.aurora.music.data.PageLayout.CONSOLE -> return HomeConsole(contentPadding, state, sourceLabel, onOpenDetail, onPlayAlbum, onPlayAll, onLoadMore, onRetry,
+        com.mlls.music.data.PageLayout.CONSOLE -> return HomeConsole(contentPadding, state, sourceLabel, onOpenDetail, onPlayAlbum, onPlayAll, onLoadMore, onRetry,
             onSelectFeed, onOpenNotifications, onAddSource, mixes, onPlayCollection, onOpenSignalPath, onOpenStats)
-        com.aurora.music.data.PageLayout.DRIFT -> return HomeDrift(contentPadding, state, sourceLabel, onOpenDetail, onPlayAlbum, onPlayAll, onLoadMore, onRetry,
+        com.mlls.music.data.PageLayout.DRIFT -> return HomeDrift(contentPadding, state, sourceLabel, onOpenDetail, onPlayAlbum, onPlayAll, onLoadMore, onRetry,
             onSelectFeed, onOpenNotifications, onAddSource, mixes, onPlayCollection)
     }
-    val hiddenSongs = com.aurora.music.ui.components.LocalHiddenSongs.current
+    val hiddenSongs = com.mlls.music.ui.components.LocalHiddenSongs.current
     val data = androidx.compose.runtime.remember(state.data, hiddenSongs) { state.data.copy(starred = hiddenSongs.visible(state.data.starred)) }
     val ui = LocalUiPrefs.current
     val hidden = ui.hiddenHomeSections
@@ -171,9 +171,9 @@ fun HomeScreen(
         }
         if (state.feeds.size > 1) {
             item(key = "feeds") {
-                com.aurora.music.ui.components.ChoiceTabs(state.feeds.map { Triple(it.id, it.label,
+                com.mlls.music.ui.components.ChoiceTabs(state.feeds.map { Triple(it.id, it.label,
                     if (it.id == "library" && state.localHome == true) androidx.compose.material.icons.Icons.Outlined.Computer
-                    else com.aurora.music.ui.components.feedIcon(it.id)) },
+                    else com.mlls.music.ui.components.feedIcon(it.id)) },
                     state.selectedFeed, onSelectFeed, hold = { state.holdFor(it, onSelectFeed) })
             }
         }
@@ -184,7 +184,7 @@ fun HomeScreen(
                     val tiles = androidx.compose.runtime.remember(row) { row.map { it.asPlaylist() } }
                     PageSection(appString(title)) {
                         AdaptiveShelf(tiles, bleed = gutter) { playlist, width ->
-                            PlaylistCard(playlist, onClick = { onOpenDetail(com.aurora.music.foryou.MIX_KIND, playlist.id) }, width = width)
+                            PlaylistCard(playlist, onClick = { onOpenDetail(com.mlls.music.foryou.MIX_KIND, playlist.id) }, width = width)
                         }
                     }
                 }
@@ -208,7 +208,7 @@ fun HomeScreen(
 
         data.sections.forEach { section ->
             item(key = "feed:${section.id}") {
-                com.aurora.music.ui.components.FeedSection(section, gutter, onOpenDetail, onPlayAll)
+                com.mlls.music.ui.components.FeedSection(section, gutter, onOpenDetail, onPlayAll)
             }
         }
         if (data.continuation != null || state.error != null) {
@@ -420,7 +420,7 @@ internal fun HeroArrow(icon: ImageVector, label: String, onClick: () -> Unit) {
     Box(
         Modifier.size(36.dp).paperClip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh.fade(0.9f))
-            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), com.aurora.music.ui.theme.paperSquare(CircleShape))
+            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), com.mlls.music.ui.theme.paperSquare(CircleShape))
             .clickable(onClickLabel = label, onClick = onClick)
             .pointerHoverIcon(PointerIcon.Hand),
         contentAlignment = Alignment.Center,
@@ -464,15 +464,15 @@ private fun HeroCard(album: Album, height: Dp, onOpenDetail: (String, String) ->
             Spacer(Modifier.width(12.dp))
             Box(
                 // paper: the site's primary button, rose with an ink rule
-                Modifier.size(48.dp).paperFrame(CircleShape, { background(Color.White) }, fill = com.aurora.music.ui.theme.PaperTokens.rose)
+                Modifier.size(48.dp).paperFrame(CircleShape, { background(Color.White) }, fill = com.mlls.music.ui.theme.PaperTokens.rose)
                     .pressClickable(onClickLabel = appString(R.string.text_play_5d12bd)) { onPlayAlbum(album.id) }
                     .pointerHoverIcon(PointerIcon.Hand),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.PlayArrow, appString(R.string.text_play_5d12bd), tint = if (isPaperTheme()) com.aurora.music.ui.theme.PaperTokens.ink else Color.Black, modifier = Modifier.size(28.dp))
+                Icon(Icons.Filled.PlayArrow, appString(R.string.text_play_5d12bd), tint = if (isPaperTheme()) com.mlls.music.ui.theme.PaperTokens.ink else Color.Black, modifier = Modifier.size(28.dp))
             }
         }
-        if (isPaperTheme()) Box(Modifier.matchParentSize().border(1.dp, com.aurora.music.ui.theme.PaperTokens.ink))
+        if (isPaperTheme()) Box(Modifier.matchParentSize().border(1.dp, com.mlls.music.ui.theme.PaperTokens.ink))
     }
 }
 

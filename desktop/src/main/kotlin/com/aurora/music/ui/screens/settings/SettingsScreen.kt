@@ -1,17 +1,17 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.material.icons.filled.CallMerge
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.material.icons.filled.Lyrics
-import com.aurora.music.localization.appString
+import com.mlls.music.localization.appString
 
-import com.aurora.music.R
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.pressClickable
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -71,15 +71,15 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.SignalPath
-import com.aurora.music.desktop.platform.BuildInfo
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.desktop.ui.LocalPlayer
-import com.aurora.music.desktop.ui.LocalTrayAvailable
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.localization.localizedSignalLabel
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.components.Artwork
+import com.mlls.music.data.SignalPath
+import com.mlls.music.desktop.platform.BuildInfo
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.desktop.ui.LocalPlayer
+import com.mlls.music.desktop.ui.LocalTrayAvailable
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.localization.localizedSignalLabel
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.components.Artwork
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -121,7 +121,7 @@ fun SettingsScreen(
     val container = LocalDesktopContainer.current
     val session by container.settingsStore.session.collectAsStateWithLifecycle(initialValue = null)
     val simpleMode by container.settingsStore.simpleMode.collectAsStateWithLifecycle(initialValue = false)
-    val closeToTray by container.desktopSettings.closeToTray.collectAsStateWithLifecycle(initialValue = com.aurora.music.desktop.platform.HostPlatform.isMac)
+    val closeToTray by container.desktopSettings.closeToTray.collectAsStateWithLifecycle(initialValue = com.mlls.music.desktop.platform.HostPlatform.isMac)
     val language by AppStrings.languageTag.collectAsState()
     val scope = rememberCoroutineScope()
     val downloads by container.downloadManager.downloads.collectAsStateWithLifecycle()
@@ -129,14 +129,14 @@ fun SettingsScreen(
     val signalSummary by remember(player, language) { player.signalPath.map { it.settingsSummary() }.distinctUntilChanged() }
         .collectAsStateWithLifecycle(initialValue = player.signalPath.value.settingsSummary())
     val serverBadge = when (session?.type) {
-        com.aurora.music.data.ServerType.SPOTIFY -> "SPOTIFY"
-        com.aurora.music.data.ServerType.YOUTUBE_MUSIC -> "YOUTUBE MUSIC"
-        com.aurora.music.data.ServerType.SOUNDCLOUD -> "SOUNDCLOUD"
-        com.aurora.music.data.ServerType.APPLE_MUSIC -> "APPLE MUSIC"
-        com.aurora.music.data.ServerType.JELLYFIN -> "JELLYFIN"
-        com.aurora.music.data.ServerType.PLEX -> "PLEX"
-        com.aurora.music.data.ServerType.LOCAL -> appString(R.string.text_local_9be340)
-        com.aurora.music.data.ServerType.EXTENSION -> appString(R.string.text_extension_f88c4d)
+        com.mlls.music.data.ServerType.SPOTIFY -> "SPOTIFY"
+        com.mlls.music.data.ServerType.YOUTUBE_MUSIC -> "YOUTUBE MUSIC"
+        com.mlls.music.data.ServerType.SOUNDCLOUD -> "SOUNDCLOUD"
+        com.mlls.music.data.ServerType.APPLE_MUSIC -> "APPLE MUSIC"
+        com.mlls.music.data.ServerType.JELLYFIN -> "JELLYFIN"
+        com.mlls.music.data.ServerType.PLEX -> "PLEX"
+        com.mlls.music.data.ServerType.LOCAL -> appString(R.string.text_local_9be340)
+        com.mlls.music.data.ServerType.EXTENSION -> appString(R.string.text_extension_f88c4d)
         else -> "NAVIDROME"
     }
 
@@ -144,7 +144,7 @@ fun SettingsScreen(
         Column(Modifier.fillMaxWidth()) {
             SettingsTopBar(
                 appString(R.string.text_settings_c7f73b), onBack,
-                showBack = !com.aurora.music.ui.layout.LocalWindowLayout.current.useNavigationRail,
+                showBack = !com.mlls.music.ui.layout.LocalWindowLayout.current.useNavigationRail,
             )
             SettingsSearchField(query, onQuery = { query = it })
             SettingsList(contentPadding) {
@@ -255,7 +255,7 @@ fun SettingsScreen(
                         }
                         if (LocalTrayAvailable.current) {
                             SettingsRowDivider()
-                            val mac = com.aurora.music.desktop.platform.HostPlatform.isMac
+                            val mac = com.mlls.music.desktop.platform.HostPlatform.isMac
                             SettingsSwitchRow(Icons.Filled.Minimize,
                                 appString(if (mac) R.string.text_close_to_menu_bar_mac else R.string.text_close_to_tray_f91cc6),
                                 appString(if (mac) R.string.text_close_to_menu_bar_detail_mac else R.string.text_keep_aurora_playing_in_the_notification_area_when_the_window_clos_e5fed5), closeToTray) { enabled ->
@@ -269,7 +269,7 @@ fun SettingsScreen(
                         }
                         if (onOpenInsights != null) {
                             SettingsRowDivider()
-                            val insights by LocalDesktopContainer.current.settingsStore.insightsPrefs.collectAsStateWithLifecycle(com.aurora.music.data.InsightsPrefs())
+                            val insights by LocalDesktopContainer.current.settingsStore.insightsPrefs.collectAsStateWithLifecycle(com.mlls.music.data.InsightsPrefs())
                             SettingsDestinationRow(Icons.Filled.Insights, SettingsDestinations.insights,
                                 if (insights.enabled) appString(R.string.text_on_e0049a) else SettingsDestinations.insights.description, onClick = onOpenInsights)
                         }
@@ -340,7 +340,7 @@ private fun AccountRow(username: String, avatarUrl: String, badge: String, onCli
 @Composable
 internal fun rememberSettled(): Boolean {
     var settled by remember { androidx.compose.runtime.mutableStateOf(false) }
-    androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(com.aurora.music.util.MotionTokens.STANDARD.toLong()); settled = true }
+    androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(com.mlls.music.util.MotionTokens.STANDARD.toLong()); settled = true }
     return settled
 }
 
@@ -358,7 +358,7 @@ internal fun SettingsReveal(visible: Boolean, content: @Composable androidx.comp
 // the switch of the shared rows, for rows that lay themselves out
 @Composable
 internal fun SettingsToggle(checked: Boolean, enabled: Boolean = true, onCheckedChange: (Boolean) -> Unit) {
-    com.aurora.music.ui.theme.Switch(checked, onCheckedChange, if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier, enabled)
+    com.mlls.music.ui.theme.Switch(checked, onCheckedChange, if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier, enabled)
 }
 
 private fun SignalPath.settingsSummary(): String = if (!active) appString(R.string.text_nothing_playing_13ae37) else buildList {

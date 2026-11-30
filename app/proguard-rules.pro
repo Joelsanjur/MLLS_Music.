@@ -1,6 +1,6 @@
 -dontobfuscate
 -keepattributes SourceFile,LineNumberTable
--keep class com.aurora.music.** { *; }
+-keep class com.mlls.music.** { *; }
 
 # rhino (newpipe youtube deobfuscation) loads its interpreter, regexp, vm bridge and typed arrays by name
 -keep class org.mozilla.javascript.** { *; }

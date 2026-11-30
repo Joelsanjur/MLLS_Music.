@@ -1,9 +1,9 @@
-package com.aurora.music.mix
+package com.mlls.music.mix
 
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.decode.wavBytes
-import com.aurora.music.desktop.platform.desktopFileUri
-import com.aurora.music.model.Song
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.decode.wavBytes
+import com.mlls.music.desktop.platform.desktopFileUri
+import com.mlls.music.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async

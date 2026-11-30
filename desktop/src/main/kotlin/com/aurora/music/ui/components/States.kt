@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,10 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.theme.FilledTonalButton
-import com.aurora.music.ui.theme.PaperTokens
-import com.aurora.music.ui.theme.Space
-import com.aurora.music.ui.theme.paperFrame
+import com.mlls.music.ui.theme.FilledTonalButton
+import com.mlls.music.ui.theme.PaperTokens
+import com.mlls.music.ui.theme.Space
+import com.mlls.music.ui.theme.paperFrame
 
 // one look for every empty, missing or failed list: icon, line, optional hint and action
 @Composable

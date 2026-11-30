@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora 已更新"</string>
+    <string name="whats_new_kicker">"MLLS Music 已更新"</string>
     <string name="whats_new_title">"新功能"</string>
     <string name="whats_new_summary">"新功能和修复，大约一分钟看完。"</string>
     <string name="whats_new_more">"另外 %1$d 项"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"已是最新版本"</string>
     <string name="whats_new_fixes">"本次更新还包括"</string>
     <string name="whats_new_show_setting">"更新后显示新功能"</string>
-    <string name="whats_new_show_setting_detail">"Aurora 更新后简短介绍新功能"</string>
+    <string name="whats_new_show_setting_detail">"MLLS Music 更新后简短介绍新功能"</string>
     <string name="whats_new_finish">"开始聆听"</string>
     <string name="whats_new_progress">"第 %1$d 项，共 %2$d 项"</string>
     <string name="whats_new_settings_summary">"以往更新和新功能介绍"</string>

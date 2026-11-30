@@ -1,10 +1,10 @@
-package com.aurora.music.localization
+package com.mlls.music.localization
 
-import com.aurora.music.data.routes.*
+import com.mlls.music.data.routes.*
 
-import com.aurora.music.data.rules.*
+import com.mlls.music.data.rules.*
 
-import com.aurora.music.R
+import com.mlls.music.R
 
 val RuleSource.localizedLabel: String get() = appString(when (this) {
     RuleSource.LOCAL_FILE -> R.string.text_local_file_576d5a

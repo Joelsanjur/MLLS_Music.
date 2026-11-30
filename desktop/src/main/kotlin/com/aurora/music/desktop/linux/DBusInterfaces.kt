@@ -1,6 +1,6 @@
 @file:Suppress("FunctionName")
 
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
 import org.freedesktop.dbus.DBusPath
 import org.freedesktop.dbus.Struct

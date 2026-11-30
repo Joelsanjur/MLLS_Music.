@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,16 +42,16 @@ import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
-import com.aurora.music.R
-import com.aurora.music.ai.isDjSpeech
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.SongLink
-import com.aurora.music.data.SourceCopy
-import com.aurora.music.data.isPodcast
-import com.aurora.music.data.isRadio
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
-import com.aurora.music.util.TrackMatch
+import com.mlls.music.R
+import com.mlls.music.ai.isDjSpeech
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.SongLink
+import com.mlls.music.data.SourceCopy
+import com.mlls.music.data.isPodcast
+import com.mlls.music.data.isRadio
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
+import com.mlls.music.util.TrackMatch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

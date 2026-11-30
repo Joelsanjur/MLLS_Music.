@@ -1,22 +1,22 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.ListenBrainzScrobbler
-import com.aurora.music.data.QueueStore
-import com.aurora.music.data.SavedQueue
-import com.aurora.music.data.SavedTrack
-import com.aurora.music.data.remote.ListenBrainzClient
-import com.aurora.music.data.toSavedTrack
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.closeAndJoin
-import com.aurora.music.desktop.audio.DesktopPlaybackEngine
-import com.aurora.music.desktop.audio.EngineEvent
-import com.aurora.music.desktop.audio.EnginePhase
-import com.aurora.music.desktop.audio.FakeBackend
-import com.aurora.music.desktop.audio.PlaybackEngine
-import com.aurora.music.desktop.audio.Tracks
-import com.aurora.music.desktop.audio.TransitionReason
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.platform.DesktopSettings
+import com.mlls.music.data.ListenBrainzScrobbler
+import com.mlls.music.data.QueueStore
+import com.mlls.music.data.SavedQueue
+import com.mlls.music.data.SavedTrack
+import com.mlls.music.data.remote.ListenBrainzClient
+import com.mlls.music.data.toSavedTrack
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.closeAndJoin
+import com.mlls.music.desktop.audio.DesktopPlaybackEngine
+import com.mlls.music.desktop.audio.EngineEvent
+import com.mlls.music.desktop.audio.EnginePhase
+import com.mlls.music.desktop.audio.FakeBackend
+import com.mlls.music.desktop.audio.PlaybackEngine
+import com.mlls.music.desktop.audio.Tracks
+import com.mlls.music.desktop.audio.TransitionReason
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.platform.DesktopSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -41,7 +41,7 @@ import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
-import com.aurora.music.desktop.audio.RepeatMode as EngineRepeat
+import com.mlls.music.desktop.audio.RepeatMode as EngineRepeat
 
 class DesktopPlayerTest {
     private val root: File = Files.createTempDirectory("aurora-player").toFile()

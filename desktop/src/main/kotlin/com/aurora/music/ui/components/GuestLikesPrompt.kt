@@ -1,8 +1,8 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -12,12 +12,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.window.DialogProperties
-import com.aurora.music.R
-import com.aurora.music.data.GuestLikes
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.GuestLikes
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
 import kotlinx.coroutines.launch
 
 // once an account takes a guest's place, the songs liked as that guest are offered to it; not now asks again next launch
@@ -36,7 +36,7 @@ fun GuestLikesPrompt(sessions: List<Session>, guestLikes: GuestLikes, move: susp
     val service = session.typeLabel
     // an account kept playlists or album, artist and playlist likes here, so the offer counts items rather than songs
     val library = guestLikes.playlists(session.type).isNotEmpty() || guestLikes.likedCollections(session.type).isNotEmpty()
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         // only the buttons close it: a stray click outside used to drop the offer until the next launch
         onDismissRequest = {}, properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(if (library) appString(R.string.guest_library_title, service) else appString(R.string.guest_likes_title, service), maxLines = 2, overflow = TextOverflow.Ellipsis) },

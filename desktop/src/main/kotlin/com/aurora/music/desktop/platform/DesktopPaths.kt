@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import java.io.File
 import java.nio.file.Files

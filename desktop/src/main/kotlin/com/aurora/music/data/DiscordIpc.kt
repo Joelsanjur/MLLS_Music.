@@ -1,8 +1,8 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
-import com.aurora.music.data.remote.PresenceThrottle
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.util.AppLog
+import com.mlls.music.data.remote.PresenceThrottle
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.util.AppLog
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import kotlinx.coroutines.CoroutineScope

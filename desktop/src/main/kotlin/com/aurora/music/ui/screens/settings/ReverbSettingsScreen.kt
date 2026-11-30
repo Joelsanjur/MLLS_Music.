@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -21,10 +21,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import com.aurora.music.ui.theme.Switch
+import com.mlls.music.ui.theme.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,10 +38,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.ReverbPrefs
-import com.aurora.music.data.ReverbPreset
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.data.ReverbPrefs
+import com.mlls.music.data.ReverbPreset
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.ui.theme.Motion
 import java.text.NumberFormat
 import kotlin.math.exp
 import kotlin.math.ln

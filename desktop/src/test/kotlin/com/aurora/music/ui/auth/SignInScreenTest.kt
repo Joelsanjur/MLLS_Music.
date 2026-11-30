@@ -1,4 +1,4 @@
-package com.aurora.music.ui.auth
+package com.mlls.music.ui.auth
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -8,17 +8,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.aurora.music.R
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.data.accountKey
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.screens.auth.SignInScreen
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.distinctColors
-import com.aurora.music.viewmodel.AuthStep
-import com.aurora.music.viewmodel.AuthViewModel
+import com.mlls.music.R
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.data.accountKey
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.screens.auth.SignInScreen
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.distinctColors
+import com.mlls.music.viewmodel.AuthStep
+import com.mlls.music.viewmodel.AuthViewModel
 import kotlinx.coroutines.flow.first
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -60,7 +60,7 @@ class SignInScreenTest {
         }
     }
 
-    private fun scene(name: String, seed: suspend com.aurora.music.desktop.DesktopContainer.() -> Unit = {}) =
+    private fun scene(name: String, seed: suspend com.mlls.music.desktop.DesktopContainer.() -> Unit = {}) =
         AccountScene(name, width = 1100, seed = seed) { SignIn() }
 
     @Test fun localFoldersAreManagedAndSignInAsTheLocalLibrary() {

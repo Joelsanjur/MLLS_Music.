@@ -1,6 +1,6 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
-import com.aurora.music.model.Song
+import com.mlls.music.model.Song
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -24,7 +24,7 @@ class SonicEngine(
     private val store: SonicStore,
     private val library: suspend () -> List<Song>,
     private val account: suspend () -> String,
-    private val analyzer: com.aurora.music.mix.MixAnalyzer,
+    private val analyzer: com.mlls.music.mix.MixAnalyzer,
     private val libraryKey: (() -> Any)? = null,
 ) {
     data class Progress(val running: Boolean = false, val done: Int = 0, val total: Int = 0,

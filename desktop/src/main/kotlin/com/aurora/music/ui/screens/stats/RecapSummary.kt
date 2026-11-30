@@ -1,30 +1,30 @@
-package com.aurora.music.ui.screens.stats
+package com.mlls.music.ui.screens.stats
 
-import com.aurora.music.localization.appPlural
+import com.mlls.music.localization.appPlural
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.ListeningRecap
-import com.aurora.music.desktop.ui.FilePickers
+import com.mlls.music.data.ListeningRecap
+import com.mlls.music.desktop.ui.FilePickers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.aurora.music.data.label
+import com.mlls.music.data.label
 import org.jetbrains.skia.Color
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Font
@@ -68,7 +68,7 @@ fun renderRecap(recap: ListeningRecap, style: RecapStyle): Image = Surface.makeR
     text("${recap.minutes}", 72f, 325f, 104f, accent, true)
     text(appString(R.string.text_minutes_listened_c66ef9), 76f, 375f, 25f)
     text(appString(R.string.recap_counts, appPlural(R.plurals.play_count, (recap.plays)), appPlural(R.plurals.track_count, (recap.songs.size)), appPlural(R.plurals.active_day_count, (recap.activeDays))), 72f, 440f, 28f)
-    fun list(title: String, rows: List<com.aurora.music.data.RecapRank>, y: Float, songs: Boolean = false) {
+    fun list(title: String, rows: List<com.mlls.music.data.RecapRank>, y: Float, songs: Boolean = false) {
         text(title, 72f, y, 30f, accent, true)
         rows.take(5).forEachIndexed { i, r ->
             text("${i + 1}", 72f, y + 65 + i * 72, 32f, accent, true)

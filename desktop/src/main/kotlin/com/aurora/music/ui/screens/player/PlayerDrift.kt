@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,21 +43,21 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.aurora.music.R
-import com.aurora.music.data.Lyrics
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.desktop.ui.LocalPlayer
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.formatTime
-import com.aurora.music.ui.components.progressRing
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.isPaperTheme
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.paperSquare
+import com.mlls.music.R
+import com.mlls.music.data.Lyrics
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.desktop.ui.LocalPlayer
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.formatTime
+import com.mlls.music.ui.components.progressRing
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.isPaperTheme
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperSquare
 
 @Composable
 internal fun PlayerDrift(p: PlayerParts) {

@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,10 +20,10 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.localization.appString
 import kotlinx.coroutines.launch
 
 @Composable

@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Nur Musik aus den Ordnern, die du auswählst"</string>
     <string name="local_folders_add">"Ordner hinzufügen"</string>
     <string name="local_folders_exclude">"Ordner ausschließen"</string>
-    <string name="local_folders_exclude_summary">"Ausgeschlossene Ordner werden in beiden Modi übersprungen. Songs, die Aurora in Music/Aurora speichert, bleiben, außer du schließt genau diesen Ordner aus."</string>
+    <string name="local_folders_exclude_summary">"Ausgeschlossene Ordner werden in beiden Modi übersprungen. Songs, die MLLS Music in Music/MLLS Music speichert, bleiben, außer du schließt genau diesen Ordner aus."</string>
     <string name="local_folders_unsupported">"Wähle einen Ordner im Gerätespeicher oder auf der SD-Karte."</string>
 </resources>

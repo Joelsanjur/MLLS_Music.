@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.visualizer
+package com.mlls.music.ui.screens.visualizer
 
-import com.aurora.music.R
-import com.aurora.music.data.VisualizerStyle
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.VisualizerStyle
+import com.mlls.music.localization.appString
 
 fun VisualizerStyle.label(v: Int) = when (v) {
     BARS -> appString(R.string.text_spectrum_bars_6379ce); MIRROR_BARS -> appString(R.string.text_mirror_bars_b4cfbc); WAVEFORM -> appString(R.string.text_waveform_200f14)

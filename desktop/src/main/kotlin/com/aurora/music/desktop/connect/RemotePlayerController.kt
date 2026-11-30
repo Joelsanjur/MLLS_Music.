@@ -1,19 +1,19 @@
-package com.aurora.music.desktop.connect
+package com.mlls.music.desktop.connect
 
-import com.aurora.music.R
-import com.aurora.music.data.PlaybackCollectionIdentity
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.player.EMPTY_SONG
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.player.RepeatMode
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
-import com.aurora.music.playback.network.endpoint.ConnectCommand
-import com.aurora.music.playback.network.endpoint.ConnectSession
-import com.aurora.music.playback.network.endpoint.ConnectStatus
-import com.aurora.music.playback.network.endpoint.ConnectTrack
+import com.mlls.music.R
+import com.mlls.music.data.PlaybackCollectionIdentity
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.player.EMPTY_SONG
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.player.RepeatMode
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
+import com.mlls.music.playback.network.endpoint.ConnectCommand
+import com.mlls.music.playback.network.endpoint.ConnectSession
+import com.mlls.music.playback.network.endpoint.ConnectStatus
+import com.mlls.music.playback.network.endpoint.ConnectTrack
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -101,7 +101,7 @@ internal class RemotePlayerController(
                 File(artDir, name).apply { writeBytes(bytes) }
             }
             if (artFor == id && file != null) {
-                artUrl = com.aurora.music.desktop.platform.desktopFileUri(file.path)
+                artUrl = com.mlls.music.desktop.platform.desktopFileUri(file.path)
                 session.status.value?.let(::apply)
             }
         }
@@ -147,7 +147,7 @@ internal class RemotePlayerController(
     }))
     override fun toggleLikeCurrent() = send(ConnectCommand.Like(!mutableState.value.isCurrentLiked))
     override fun refreshLikes(restart: Boolean) = Unit
-    override fun checkLiked(songs: List<com.aurora.music.model.Song>) = Unit
+    override fun checkLiked(songs: List<com.mlls.music.model.Song>) = Unit
     override fun toggleLike(id: String, kind: String) { if (kind == "song" && id == mutableState.value.current.id) toggleLikeCurrent() }
     override fun setExpanded(value: Boolean) = mutableState.update { it.copy(expanded = value) }
     override fun setSpeed(value: Float) = send(ConnectCommand.Speed((Math.round(value / 0.05f) * 0.05f).coerceIn(0.5f, 2f)))

@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.util.AppLog
+import com.mlls.music.util.AppLog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule

@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.aidj
+package com.mlls.music.ui.screens.aidj
 
 import androidx.compose.animation.core.RepeatMode
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -30,16 +30,16 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.aurora.music.ui.theme.FilledTonalButton
+import com.mlls.music.ui.theme.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import com.aurora.music.ui.theme.Switch
+import com.mlls.music.ui.theme.Switch
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -72,20 +72,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.R
-import com.aurora.music.ai.DjFact
-import com.aurora.music.ai.DjMode
-import com.aurora.music.ai.DjModelState
-import com.aurora.music.ai.DjModelStore
-import com.aurora.music.ai.DjMoment
-import com.aurora.music.ai.DjScript
-import com.aurora.music.ai.DjSegment
-import com.aurora.music.ai.DjSet
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.screens.settings.storageSize
+import com.mlls.music.R
+import com.mlls.music.ai.DjFact
+import com.mlls.music.ai.DjMode
+import com.mlls.music.ai.DjModelState
+import com.mlls.music.ai.DjModelStore
+import com.mlls.music.ai.DjMoment
+import com.mlls.music.ai.DjScript
+import com.mlls.music.ai.DjSegment
+import com.mlls.music.ai.DjSet
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.screens.settings.storageSize
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 
 fun aiDjLabel(state: DjMode.State): String = state.intent?.let { it.title.ifBlank { state.prompt } }
     ?: state.segment?.let { aiDjSetLabel(it, state.artist) } ?: appString(R.string.ai_dj_busy)
@@ -108,7 +108,7 @@ fun AiDjQueueBanner(state: DjMode.State, onSteer: (String) -> Unit, onSwitch: ()
     val focus = remember { FocusRequester() }
     if (autoFocus) LaunchedEffect(Unit) { focus.requestFocus() }
     val send = { if (steer.isNotBlank() && !state.busy) { onSteer(steer); steer = "" } }
-    Card(Modifier.fillMaxWidth().padding(vertical = 6.dp), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp)),
+    Card(Modifier.fillMaxWidth().padding(vertical = 6.dp), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp)),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
         Column(Modifier.animateContentSize(Motion.state()).padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -269,7 +269,7 @@ fun AiDjSheet(
     onDownloadVoice: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh) {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             AiDjQueueBanner(state, { onSteer(it); onDismiss() }, { onSwitch(); onDismiss() }, { onStop(); onDismiss() }, autoFocus = true)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

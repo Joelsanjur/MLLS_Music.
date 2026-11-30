@@ -1,9 +1,9 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.data.FolderContent
-import com.aurora.music.desktop.DesktopContainer
+import com.mlls.music.data.FolderContent
+import com.mlls.music.desktop.DesktopContainer
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

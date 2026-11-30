@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.natives
+package com.mlls.music.desktop.natives
 
 object SystemNative {
     init { NativeLoader.load("aurora_native") }

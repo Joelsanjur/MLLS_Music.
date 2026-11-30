@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"AI-dj"</string>
     <string name="ai_dj_card_hint">"Beschrijf een stemming, krijg een afspeellijst"</string>
-    <string name="ai_dj_intro">"Beschrijf een stemming, een moment of een set. Aurora kiest echte nummers uit je bibliotheek en bronnen."</string>
+    <string name="ai_dj_intro">"Beschrijf een stemming, een moment of een set. MLLS Music kiest echte nummers uit je bibliotheek en bronnen."</string>
     <string name="ai_dj_hint">"Rustige late-night set, geen zang, met meer energie aan het eind"</string>
     <string name="ai_dj_example_night">"Rustige nachtset zonder zang"</string>
     <string name="ai_dj_example_party">"Vrolijk 90s-feest voor een uur"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"Houd de AI-knop in de speler ingedrukt om te praten."</string>
     <string name="ai_dj_voice_model">"Spraakinvoermodel"</string>
     <string name="ai_dj_voice_missing">"Optionele download van %1$s (Whisper base, MIT) om met de dj te praten. Draait op dit apparaat. Alleen via wifi."</string>
-    <string name="ai_dj_mic_denied">"Aurora heeft de microfoon nodig om je verzoek te horen."</string>
+    <string name="ai_dj_mic_denied">"MLLS Music heeft de microfoon nodig om je verzoek te horen."</string>
     <string name="ai_dj_control">"AI-dj-bediening. Tik om te typen, houd ingedrukt om te praten."</string>
     <string name="ai_dj_speaker_model">"Natuurlijke dj-stem"</string>
     <string name="ai_dj_speaker_missing">"Optionele download van %1$s (Supertonic 3): geeft de dj een natuurlijke stem in plaats van de systeemstem. Draait op dit apparaat. Alleen via wifi."</string>

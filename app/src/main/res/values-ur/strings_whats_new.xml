@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora اپ ڈیٹ ہو گیا"</string>
+    <string name="whats_new_kicker">"MLLS Music اپ ڈیٹ ہو گیا"</string>
     <string name="whats_new_title">"نیا کیا ہے"</string>
     <string name="whats_new_summary">"نئی خصوصیات اور اصلاحات۔ تقریباً ایک منٹ لگے گا۔"</string>
     <string name="whats_new_more">"+%1$d مزید"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"آپ تازہ ترین ورژن پر ہیں"</string>
     <string name="whats_new_fixes">"اس اپ ڈیٹ میں مزید"</string>
     <string name="whats_new_show_setting">"اپ ڈیٹ کے بعد نیا کیا ہے دکھائیں"</string>
-    <string name="whats_new_show_setting_detail">"Aurora اپ ڈیٹ ہونے پر نئی خصوصیات کا مختصر تعارف"</string>
+    <string name="whats_new_show_setting_detail">"MLLS Music اپ ڈیٹ ہونے پر نئی خصوصیات کا مختصر تعارف"</string>
     <string name="whats_new_finish">"سننا شروع کریں"</string>
     <string name="whats_new_progress">"خصوصیت %1$d از %2$d"</string>
     <string name="whats_new_settings_summary">"پچھلی اپ ڈیٹس اور اپ ڈیٹ کا تعارف"</string>

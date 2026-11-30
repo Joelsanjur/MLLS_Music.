@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay

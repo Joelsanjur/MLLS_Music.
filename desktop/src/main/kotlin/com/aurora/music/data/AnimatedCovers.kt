@@ -1,4 +1,4 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

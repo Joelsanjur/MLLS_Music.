@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
@@ -16,10 +16,10 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.util.MotionTokens
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.util.MotionTokens
 import androidx.compose.foundation.background
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -70,13 +70,13 @@ import coil3.compose.LocalPlatformContext
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import com.aurora.music.R
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.cornerDp
-import com.aurora.music.ui.theme.auroraBackdrop
+import com.mlls.music.R
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.cornerDp
+import com.mlls.music.ui.theme.auroraBackdrop
 
 val LocalCoverHover = staticCompositionLocalOf { mutableStateOf<String?>(null) }
 
@@ -119,7 +119,7 @@ fun Artwork(
     ) {
         // the box already paints the placeholder, and a subcomposition per cover is what makes grids scroll heavily
         val context = LocalPlatformContext.current
-        val mix = url.startsWith(com.aurora.music.foryou.MIX_COVER_PREFIX)
+        val mix = url.startsWith(com.mlls.music.foryou.MIX_COVER_PREFIX)
         val picture = if (mix) url.substringAfter('|', "") else url
         if (!mix || picture.isNotBlank()) AsyncImage(
             model = remember(picture, context) { ImageRequest.Builder(context).data(picture).crossfade(MotionTokens.STANDARD).build() },
@@ -127,7 +127,7 @@ fun Artwork(
             contentScale = contentScale,
             modifier = Modifier.fillMaxSize(),
         )
-        if (mix) MixCover(url.removePrefix(com.aurora.music.foryou.MIX_COVER_PREFIX).substringBefore('|'), accent, Modifier.fillMaxSize(), picture.isNotBlank())
+        if (mix) MixCover(url.removePrefix(com.mlls.music.foryou.MIX_COVER_PREFIX).substringBefore('|'), accent, Modifier.fillMaxSize(), picture.isNotBlank())
         if (animated != null) AnimatedCoverLayer(animated, Modifier.fillMaxSize())
     }
 }
@@ -192,7 +192,7 @@ fun SectionHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // paper keys a section with a flat rose block instead of the gradient bar
-        if (com.aurora.music.ui.theme.isPaperTheme()) Box(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primary))
+        if (com.mlls.music.ui.theme.isPaperTheme()) Box(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primary))
         else Box(
             Modifier
                 .width(4.dp)
@@ -263,7 +263,7 @@ fun PageSection(
 @Composable
 fun Eyebrow(text: String, color: Color, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
     // paper's eyebrows are the site's mono labels: regular weight, no extra tracking
-    val paper = com.aurora.music.ui.theme.isPaperTheme()
+    val paper = com.mlls.music.ui.theme.isPaperTheme()
     Text(
         text = text,
         style = MaterialTheme.typography.labelSmall,
@@ -338,7 +338,7 @@ fun PlayPauseIcon(playing: Boolean, tint: Color, modifier: Modifier = Modifier) 
 // the now-playing mark: bars that move while music plays and rest when it stops
 @Composable
 fun PlayingBars(color: Color, modifier: Modifier = Modifier, playing: Boolean = true) {
-    val square = com.aurora.music.ui.theme.isPaperTheme()
+    val square = com.mlls.music.ui.theme.isPaperTheme()
     // the loop only exists while playing, and its value is read in the draw phase alone
     val phase = if (playing) rememberInfiniteTransition(label = "bars")
         .animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "phase") else null

@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"KI-DJ"</string>
     <string name="ai_dj_card_hint">"Stimmung beschreiben, Playlist erhalten"</string>
-    <string name="ai_dj_intro">"Beschreibe eine Stimmung, einen Moment oder ein Set. Aurora wählt echte Titel aus deiner Mediathek und deinen Quellen."</string>
+    <string name="ai_dj_intro">"Beschreibe eine Stimmung, einen Moment oder ein Set. MLLS Music wählt echte Titel aus deiner Mediathek und deinen Quellen."</string>
     <string name="ai_dj_hint">"Ruhiges Late-Night-Set ohne Gesang, am Ende mehr Energie"</string>
     <string name="ai_dj_example_night">"Ruhiges Nacht-Set ohne Gesang"</string>
     <string name="ai_dj_example_party">"Gut gelaunte 90er-Party für eine Stunde"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"Halte die KI-Taste im Player gedrückt, um zu sprechen."</string>
     <string name="ai_dj_voice_model">"Spracheingabe-Modell"</string>
     <string name="ai_dj_voice_missing">"Optionaler Download mit %1$s (Whisper base, MIT), damit du mit dem DJ sprechen kannst. Läuft auf diesem Gerät. Nur über WLAN."</string>
-    <string name="ai_dj_mic_denied">"Aurora braucht das Mikrofon, um deinen Wunsch zu hören."</string>
+    <string name="ai_dj_mic_denied">"MLLS Music braucht das Mikrofon, um deinen Wunsch zu hören."</string>
     <string name="ai_dj_control">"KI-DJ-Steuerung. Tippen zum Schreiben, halten zum Sprechen."</string>
     <string name="ai_dj_speaker_model">"Natürliche DJ-Stimme"</string>
     <string name="ai_dj_speaker_missing">"Optionaler Download mit %1$s (Supertonic 3): gibt dem DJ eine natürliche Stimme statt der Systemstimme. Läuft auf diesem Gerät. Nur über WLAN."</string>

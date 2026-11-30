@@ -1,6 +1,6 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
-import com.aurora.music.playback.Fft
+import com.mlls.music.playback.Fft
 import kotlin.math.cos
 import kotlin.math.ln
 import kotlin.math.log2

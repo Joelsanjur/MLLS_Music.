@@ -1,7 +1,7 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
-import com.aurora.music.mix.MixAnalyzer
-import com.aurora.music.model.Song
+import com.mlls.music.mix.MixAnalyzer
+import com.mlls.music.model.Song
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

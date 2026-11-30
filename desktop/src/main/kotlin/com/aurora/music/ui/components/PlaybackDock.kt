@@ -1,8 +1,8 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
-import com.aurora.music.ui.theme.likePop
-import com.aurora.music.data.LongForm
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.likePop
+import com.mlls.music.data.LongForm
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -88,25 +88,25 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
-import com.aurora.music.R
-import com.aurora.music.data.MiniProgress
-import com.aurora.music.data.MiniStyle
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.player.RepeatMode
-import com.aurora.music.localization.appString
-import com.aurora.music.model.accent
-import com.aurora.music.ui.screens.player.PlayerPane
-import com.aurora.music.ui.screens.player.volumeIcon
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.glassSheen
-import com.aurora.music.ui.theme.LocalGlass
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.glassEdge
+import com.mlls.music.R
+import com.mlls.music.data.MiniProgress
+import com.mlls.music.data.MiniStyle
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.player.RepeatMode
+import com.mlls.music.localization.appString
+import com.mlls.music.model.accent
+import com.mlls.music.ui.screens.player.PlayerPane
+import com.mlls.music.ui.screens.player.volumeIcon
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.glassSheen
+import com.mlls.music.ui.theme.LocalGlass
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.glassEdge
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 internal val DockButton = 48.dp
 private const val DockCenterShare = 1.4f / 3.4f
@@ -428,7 +428,7 @@ internal fun DockSeek(state: PlayerUiState, onSeek: (Float) -> Unit, showTimes: 
         return
     }
     val seekTarget = colors.primary
-    val seekBrush = com.aurora.music.ui.theme.rememberColorSweep(seekTarget)
+    val seekBrush = com.mlls.music.ui.theme.rememberColorSweep(seekTarget)
     val thumbColor by animateColorAsState(seekTarget, androidx.compose.animation.core.tween(750), label = "dockThumb")
     var dragging by remember(state.current.id) { mutableStateOf<Float?>(null) }
     var pending by remember(state.current.id) { mutableStateOf<Float?>(null) }

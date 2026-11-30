@@ -165,7 +165,7 @@ tasks.test {
 
 compose.desktop {
     application {
-        mainClass = "com.aurora.music.desktop.MainKt"
+        mainClass = "com.mlls.music.desktop.MainKt"
         jvmArgs += listOf("-XX:+UseZGC", "-XX:+ZGenerational", "-Xms64m", "-XX:SoftMaxHeapSize=512m", "-XX:ZUncommitDelay=30", "-Dfile.encoding=UTF-8")
         // compose draws through skiko; java2d's direct3d pipeline hangs on full-screen focus changes once chromium loads opengl
         jvmArgs += listOf("-Dsun.java2d.d3d=false", "-Dsun.java2d.noddraw=true")
@@ -211,7 +211,7 @@ compose.desktop {
             macOS {
                 // jpackage wants a mac version whose first number is at least 1, with at most three parts
                 packageVersion = appVersion.getProperty("versionName").split('.').take(3).joinToString(".")
-                bundleID = "com.aurora.music"
+                bundleID = "com.mlls.music"
                 dockName = "Aurora"
                 appCategory = "public.app-category.music"
                 iconFile.set(macPort.file("packaging/aurora.icns"))
@@ -284,7 +284,7 @@ abstract class GenerateAndroidStrings : DefaultTask() {
         val source = kotlinDir.get().asFile.apply { deleteRecursively() }.resolve("com/aurora/music/R.kt")
         source.parentFile.mkdirs()
         source.writeText(buildString {
-            appendLine("package com.aurora.music")
+            appendLine("package com.mlls.music")
             appendLine()
             appendLine("object R {")
             listOf(Triple("string", 0x7f010000, strings), Triple("plurals", 0x7f020000, plurals)).forEach { (type, base, names) ->
@@ -438,7 +438,7 @@ val generateBuildInfo by tasks.registering {
     doLast {
         output.get().file("com/aurora/music/desktop/platform/BuildInfo.kt").asFile.apply {
             parentFile.mkdirs()
-            writeText("package com.aurora.music.desktop.platform\n\nobject BuildInfo {\n    const val VERSION_NAME = \"$versionName\"\n    const val COMPOSE_VERSION = \"$composeVersion\"\n}\n")
+            writeText("package com.mlls.music.desktop.platform\n\nobject BuildInfo {\n    const val VERSION_NAME = \"$versionName\"\n    const val COMPOSE_VERSION = \"$composeVersion\"\n}\n")
         }
     }
 }

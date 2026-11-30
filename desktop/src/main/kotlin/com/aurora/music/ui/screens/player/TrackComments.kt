@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -43,7 +43,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,23 +65,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.CommentFeed
-import com.aurora.music.data.MergeFeatures
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.commentSourceName
-import com.aurora.music.data.compactCount
-import com.aurora.music.data.mayHaveComments
-import com.aurora.music.data.offeredCommentSources
-import com.aurora.music.data.shownCommentSource
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.model.Song
-import com.aurora.music.model.TrackComment
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.components.formatTime
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.Space
+import com.mlls.music.data.CommentFeed
+import com.mlls.music.data.MergeFeatures
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.commentSourceName
+import com.mlls.music.data.compactCount
+import com.mlls.music.data.mayHaveComments
+import com.mlls.music.data.offeredCommentSources
+import com.mlls.music.data.shownCommentSource
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.model.Song
+import com.mlls.music.model.TrackComment
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.components.formatTime
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Space
 import kotlinx.coroutines.launch
 
 @Stable
@@ -153,7 +153,7 @@ fun rememberTrackComments(song: Song): TrackComments {
         val result = runCatching { repository.postComment(song, source, body, if (source.timedComments) atMs else -1L) }
         val posted = result.getOrNull()
         state.failed = posted == null
-        state.needsVerify = result.exceptionOrNull() is com.aurora.music.data.remote.SoundCloudCheckException
+        state.needsVerify = result.exceptionOrNull() is com.mlls.music.data.remote.SoundCloudCheckException
         if (posted != null) {
             val feed = state.feeds[source] ?: CommentFeed(loaded = true)
             val list = if (source.timedComments) (feed.comments + posted).sortedBy { it.timestampMs } else listOf(posted) + feed.comments
@@ -243,7 +243,7 @@ fun CommentsSheet(comments: TrackComments, accent: Color, positionSec: Float, du
         val index = rows.indexOfFirst { it.id == focusId }
         if (index >= 0) list.scrollToItem(index)
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(0.8f).padding(horizontal = 24.dp)) {
             Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(appString(R.string.player_comments), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,

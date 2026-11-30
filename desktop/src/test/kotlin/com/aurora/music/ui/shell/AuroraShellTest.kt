@@ -1,10 +1,10 @@
-package com.aurora.music.ui.shell
+package com.mlls.music.ui.shell
 
 import androidx.compose.ui.input.pointer.PointerButton
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.testing.region
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.testing.region
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.mac
+package com.mlls.music.desktop.mac
 
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.HostPlatform
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Test

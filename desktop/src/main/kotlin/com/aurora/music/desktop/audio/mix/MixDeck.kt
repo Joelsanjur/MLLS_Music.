@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.audio.mix
+package com.mlls.music.desktop.audio.mix
 
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.decode.FfmpegDecoder
-import com.aurora.music.desktop.audio.decode.HttpOptions
-import com.aurora.music.mix.MixClip
-import com.aurora.music.playback.engine.BandlimitedResampler
-import com.aurora.music.playback.engine.BiquadCoefficients
-import com.aurora.music.playback.engine.PrecisionDspCoeffBuilder
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.decode.FfmpegDecoder
+import com.mlls.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.mix.MixClip
+import com.mlls.music.playback.engine.BandlimitedResampler
+import com.mlls.music.playback.engine.BiquadCoefficients
+import com.mlls.music.playback.engine.PrecisionDspCoeffBuilder
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.abs
 import kotlin.math.max

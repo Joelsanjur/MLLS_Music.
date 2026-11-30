@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.updates
+package com.mlls.music.desktop.updates
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first

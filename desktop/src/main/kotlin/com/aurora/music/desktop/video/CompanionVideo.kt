@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.video
+package com.mlls.music.desktop.video
 
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.decode.HttpOptions
-import com.aurora.music.desktop.platform.desktopFileUri
-import com.aurora.music.desktop.youtube.YoutubeResolver
-import com.aurora.music.model.Song
-import com.aurora.music.util.writeAtomically
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.desktop.platform.desktopFileUri
+import com.mlls.music.desktop.youtube.YoutubeResolver
+import com.mlls.music.model.Song
+import com.mlls.music.util.writeAtomically
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

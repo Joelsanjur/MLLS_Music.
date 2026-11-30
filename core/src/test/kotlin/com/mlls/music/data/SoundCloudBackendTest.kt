@@ -1,0 +1,404 @@
+package com.mlls.music.data
+
+import com.mlls.music.data.remote.*
+import com.mlls.music.model.Song
+import com.mlls.music.playback.PlaybackReportSnapshot
+import com.mlls.music.playback.PlaybackReportTracker
+import com.google.gson.JsonParser
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.Assert.*
+import org.junit.Test
+import java.util.Base64
+
+class SoundCloudBackendTest {
+    private val session = Session(SoundCloudClient.WEB, "listener", "", "opaque-reference", ServerType.SOUNDCLOUD, "42")
+    private fun track(id: Int, title: String = "Track $id") =
+        """{"id":$id,"title":"$title","duration":30000,"full_duration":322606,"artwork_url":"https://i1.sndcdn.com/artworks-a-large.jpg","user":{"id":7,"username":"uploader","avatar_url":"https://i1.sndcdn.com/avatars-b-large.jpg"},"publisher_metadata":{"artist":"Real Artist","album_title":"Record","explicit":true}}"""
+    private fun stub(id: Int) = """{"id":$id,"kind":"track","policy":"ALLOW"}"""
+
+    @Test fun mapsTracksWithPublisherArtistFullLengthAndLargeArt() {
+        val song = SoundCloudBackend.song(JsonParser.parseString(track(5)).asJsonObject)!!
+        assertEquals("Real Artist", song.artist)
+        assertEquals("Record", song.album)
+        assertEquals(322, song.durationSec)
+        assertEquals("https://i1.sndcdn.com/artworks-a-t500x500.jpg", song.artworkUrl)
+        assertEquals("aurora-sc://track/5", song.streamUrl)
+        assertEquals("7", song.artistId)
+        assertTrue(song.explicit)
+        assertNull(SoundCloudBackend.song(JsonParser.parseString(stub(6)).asJsonObject))
+    }
+
+    @Test fun playlistsHydrateIdStubsInOrder() = runBlocking {
+        val asked = mutableListOf<String>()
+        val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+            asked += path
+            JsonParser.parseString(when {
+                path.startsWith("/playlists/9") -> """{"id":9,"title":"Mix","is_album":false,"user":{"id":42,"username":"listener"},"tracks":[${track(1)},${stub(2)},${track(3)},${stub(4)}]}"""
+                path.startsWith("/tracks?ids=") -> "[${track(4)},${track(2)}]"
+                else -> error(path)
+            })
+        })
+        val detail = backend.detail("playlist", "9")!!
+        assertEquals(listOf("1", "2", "3", "4"), detail.tracks.map { it.id })
+        assertTrue(detail.info.editable)
+        assertEquals(listOf("/playlists/9", "/tracks?ids=2,4"), asked)
+    }
+
+    @Test fun libraryFollowsEveryPageAndSplitsAlbumsFromPlaylists() = runBlocking {
+        val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+            JsonParser.parseString(when (path) {
+                "/me/library/all?limit=200" -> """{"collection":[{"type":"playlist","playlist":{"id":1,"title":"Mine","track_count":3,"user":{"username":"listener"}}}],"next_href":"https://api-v2.soundcloud.com/me/library/all?offset=1"}"""
+                "https://api-v2.soundcloud.com/me/library/all?offset=1" -> """{"collection":[{"type":"album-like","playlist":{"id":2,"title":"LP","is_album":true,"track_count":9,"release_date":"2001-03-12T00:00:00Z","user":{"username":"band"}}},{"type":"system-playlist-like","system_playlist":{"urn":"soundcloud:system-playlists:weekly:42","title":"Weekly","tracks":[{"id":1}]}}],"next_href":null}"""
+                else -> error(path)
+            })
+        })
+        assertEquals(listOf("1", "soundcloud:system-playlists:weekly:42"), backend.allPlaylists().map { it.id })
+        assertEquals(listOf(2001), backend.allAlbums().map { it.year })
+    }
+
+    @Test fun coverlessPlaylistsBorrowTheirFirstTrackArtOnce() = runBlocking {
+        val asked = mutableListOf<String>()
+        val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+            asked += path
+            JsonParser.parseString(when (path) {
+                "/me/library/all?limit=200" -> """{"collection":[{"type":"playlist","playlist":{"id":1,"title":"Bare","artwork_url":null}},{"type":"playlist","playlist":{"id":2,"title":"Drawn","artwork_url":"https://i1.sndcdn.com/artworks-own-large.jpg"}}]}"""
+                "/playlists/1?representation=mini" -> """{"id":1,"tracks":[${stub(8)},${track(5)}]}"""
+                else -> error(path)
+            })
+        })
+        val first = backend.allPlaylists().associate { it.id to it.coverUrl }
+        assertEquals("https://i1.sndcdn.com/artworks-a-t500x500.jpg", first["1"])
+        assertEquals("https://i1.sndcdn.com/artworks-own-t500x500.jpg", first["2"])
+        backend.allPlaylists()
+        assertEquals(1, asked.count { it.startsWith("/playlists/") })
+    }
+
+    private class Recorder(private val reads: (String) -> String) : SoundCloudTransport {
+        val writes: MutableList<String> = java.util.Collections.synchronizedList(mutableListOf())
+        override suspend fun get(path: String) = JsonParser.parseString(reads(path))
+        override suspend fun send(method: String, path: String, body: com.google.gson.JsonObject?, form: Map<String, String>?): com.google.gson.JsonElement {
+            writes += "$method $path ${body ?: ""}".trim()
+            val tracks = body?.getAsJsonObject("playlist")?.getAsJsonArray("tracks")
+            return JsonParser.parseString(if (method == "PUT" && tracks != null) """{"track_count":${tracks.size()}}""" else """{"id":77}""")
+        }
+    }
+
+    @Test fun streamsSkipPreviewsAndDrmAndPreferHighQuality() {
+        fun coding(preset: String, protocol: String, quality: String = "sq", snipped: Boolean = false) =
+            """{"url":"https://api-v2.soundcloud.com/media/$preset/$protocol","preset":"$preset","snipped":$snipped,"quality":"$quality","format":{"protocol":"$protocol"}}"""
+        fun pick(vararg codings: String) = SoundCloudBackend.transcoding(JsonParser.parseString("""{"media":{"transcodings":[${codings.joinToString(",")}]}}""").asJsonObject)?.string("preset")
+        assertEquals("aac_160k", pick(coding("aac_96k", "hls"), coding("abr_sq", "hls"), coding("aac_160k", "hls")))
+        assertEquals("aac_96k", pick(coding("aac_160k", "ctr-encrypted-hls"), coding("aac_96k", "hls", "hq")))
+        assertNull(pick(coding("mp3_1_0", "hls", snipped = true), coding("aac_160k", "cbc-encrypted-hls")))
+    }
+
+    @Test fun playbackResolvesTheSignedLinkWithTheTrackAuthorization() = runBlocking {
+        val asked = mutableListOf<String>()
+        val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+            asked += path
+            JsonParser.parseString(when {
+                path == "/tracks/5" -> """{"track_authorization":"a+b","media":{"transcodings":[{"url":"https://api-v2.soundcloud.com/media/soundcloud:tracks:5/x/stream/hls","preset":"aac_160k","format":{"protocol":"hls"}}]}}"""
+                else -> """{"url":"https://playback.media-streaming.soundcloud.cloud/x/playlist.m3u8?expires=1"}"""
+            })
+        })
+        assertEquals("https://playback.media-streaming.soundcloud.cloud/x/playlist.m3u8?expires=1", backend.playbackUrl("5"))
+        assertEquals("https://api-v2.soundcloud.com/media/soundcloud:tracks:5/x/stream/hls?track_authorization=a%2Bb", asked[1])
+    }
+
+    @Test fun likesFollowsAndHistoryUseTheWebPlayersRoutes() = runBlocking {
+        val api = Recorder { error(it) }
+        val backend = SoundCloudBackend(session, api)
+        backend.setStarred("5", true, "song")
+        backend.setStarred("9", false, "playlist")
+        backend.setStarred("7", true, "artist")
+        backend.setStarred("soundcloud:system-playlists:weekly:42", true, "playlist")
+        backend.scrobble("5")
+        kotlinx.coroutines.withTimeout(5_000) { while (api.writes.size < 5) kotlinx.coroutines.delay(10) }
+        assertEquals(setOf("PUT /users/42/track_likes/5", "DELETE /users/42/playlist_likes/9", "POST /me/followings/7",
+            "PUT /users/42/system_playlist_likes/soundcloud:system-playlists:weekly:42",
+            """POST /me/play-history {"track_urn":"soundcloud:tracks:5"}"""), api.writes.toSet())
+    }
+
+    @Test fun repostsReadEveryIdPageAndUseTheWebPlayersRoutes() = runBlocking {
+        val api = Recorder { path -> when (path) {
+            "/me/track_reposts/ids?limit=200" -> """{"collection":[3,4],"next_href":"https://api-v2.soundcloud.com/me/track_reposts/ids?offset=2"}"""
+            "https://api-v2.soundcloud.com/me/track_reposts/ids?offset=2" -> """{"collection":[1234567890123],"next_href":null}"""
+            else -> error(path)
+        } }
+        val backend = SoundCloudBackend(session, api)
+        assertTrue(backend.isReposted("4"))
+        assertTrue(backend.isReposted("1234567890123"))
+        assertFalse(backend.isReposted("6"))
+        assertFalse(backend.supportsReposts("soundcloud:system-playlists:weekly:42"))
+        assertTrue(backend.setReposted("4", false))
+        assertTrue(backend.setReposted("6", true))
+        assertEquals(listOf("DELETE /me/track_reposts/4", "PUT /me/track_reposts/6"), api.writes)
+    }
+
+    @Test fun playlistEditsSendTheWholeTrackListBack() = runBlocking {
+        val api = Recorder { """{"id":9,"track_count":3,"tracks":[${track(1)},${stub(2)},${stub(1)}]}""" }
+        val backend = SoundCloudBackend(session, api)
+        assertTrue(backend.addToPlaylist("9", listOf("4")))
+        assertTrue(backend.removeFromPlaylist("9", listOf("1")))
+        assertFalse(backend.removeFromPlaylist("9", listOf("8")))
+        assertTrue(backend.updatePlaylist("9", "New", null))
+        assertEquals(listOf("""PUT /playlists/9 {"playlist":{"tracks":[1,2,1,4]}}""", """PUT /playlists/9 {"playlist":{"tracks":[2]}}""",
+            """PUT /playlists/9 {"playlist":{"title":"New","tracks":[1,2,1]}}"""), api.writes)
+        assertEquals("77", backend.createPlaylistWithId("Mix", listOf("5")))
+        assertEquals("""POST /playlists {"playlist":{"title":"Mix","sharing":"private","tracks":[5]}}""", api.writes.last())
+    }
+
+    @Test fun editsRefuseAPlaylistThatCameBackIncomplete() = runBlocking {
+        val backend = SoundCloudBackend(session, Recorder { """{"id":9,"track_count":4,"tracks":[${stub(1)}]}""" })
+        assertThrows(java.io.IOException::class.java) { runBlocking { backend.addToPlaylist("9", listOf("4")) } }
+        Unit
+    }
+
+    @Test fun commentsFollowEveryPageInTrackOrderAndPostAtAPosition() = runBlocking {
+        fun comment(id: Int, at: Int) = """{"id":$id,"body":" nice $id ","timestamp":$at,"user":{"username":"fan$id","avatar_url":"https://i1.sndcdn.com/avatars-x-large.jpg"}}"""
+        val api = object : SoundCloudTransport {
+            val writes = mutableListOf<String>()
+            override suspend fun get(path: String) = JsonParser.parseString(when (path) {
+                "/tracks/5/comments?threaded=0&filter_replies=0&limit=200" -> """{"collection":[${comment(1, 90000)},{"id":9,"body":""}],"next_href":"https://api-v2.soundcloud.com/tracks/5/comments?offset=2"}"""
+                "https://api-v2.soundcloud.com/tracks/5/comments?offset=2" -> """{"collection":[${comment(2, 1500)}],"next_href":null}"""
+                else -> error(path)
+            })
+            override suspend fun send(method: String, path: String, body: com.google.gson.JsonObject?, form: Map<String, String>?): com.google.gson.JsonElement {
+                writes += "$method $path $form"
+                return JsonParser.parseString(comment(3, 42000))
+            }
+        }
+        val backend = SoundCloudBackend(session, api)
+        val song = SoundCloudBackend.song(JsonParser.parseString(track(5)).asJsonObject)!!
+        val comments = backend.comments(song, ServerType.SOUNDCLOUD)!!.comments
+        assertEquals(listOf("2", "1"), comments.map { it.id })
+        assertEquals("nice 2", comments.first().body)
+        assertEquals("https://i1.sndcdn.com/avatars-x-t500x500.jpg", comments.first().avatarUrl)
+        assertEquals(42000L, backend.postComment(song, ServerType.SOUNDCLOUD, "wow", 42000)!!.timestampMs)
+        assertEquals(listOf("POST /tracks/5/comments {body=wow, timestamp=42000}"), api.writes)
+        assertNull(backend.comments(song.copy(id = "soundcloud:system-playlists:x"), ServerType.SOUNDCLOUD))
+        assertNull(backend.comments(song, ServerType.YOUTUBE_MUSIC))
+    }
+
+    @Test fun homeShelvesDropRepeatedItems() = runBlocking {
+        val user = """{"kind":"user","id":7,"username":"uploader"}"""
+        val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+            if (!path.startsWith("/mixed-selections")) error(path)
+            JsonParser.parseString("""{"collection":[{"id":"artists","title":"Artists","items":{"collection":[$user,$user]}}]}""")
+        })
+        assertEquals(listOf("artist:7"), backend.home().sections.single().items.map { it.key })
+    }
+
+    @Test fun nextLinksStayOnTheApiHost() {
+        assertEquals("api-v2.soundcloud.com", SoundCloudClient.url("/me").host)
+        assertThrows(IllegalArgumentException::class.java) { SoundCloudClient.url("https://evil.example/me") }
+        assertThrows(IllegalArgumentException::class.java) { SoundCloudClient.url("/me/../oauth") }
+    }
+
+    @Test fun sessionReadsTheTokenExpiryAndRotatesCookies() {
+        val payload = Base64.getUrlEncoder().withoutPadding().encodeToString("""{"exp":1792103236}""".toByteArray())
+        val web = SoundCloudWebSession("sc_anonymous_id=x; oauth_token=h.$payload.s; oauth_refresh_token=old", "UA")
+        assertEquals(1792103236L, web.expiresAt)
+        assertTrue(web.canRefresh)
+        val next = web.refreshed(listOf("oauth_token=fresh; Path=/; Secure", "oauth_refresh_token=new; HttpOnly", "sc_anonymous_id=; Max-Age=0"))
+        assertEquals("fresh", next.token)
+        assertEquals("oauth_token=fresh; oauth_refresh_token=new", next.cookie)
+        assertEquals(next.cookie, SoundCloudWebSession.decode(next.encode()).cookie)
+        assertEquals("https://soundcloud.com/n/api/refresh-token", web.refreshUrl)
+    }
+
+    @Test fun mobileLoginsKeepTheirSiteThroughRefreshAndStorage() {
+        val mobile = SoundCloudWebSession("oauth_token=a.b.c", "UA", SoundCloudWebSession.MOBILE)
+        assertEquals("https://m.soundcloud.com/-/refresh-token", mobile.refreshUrl)
+        assertEquals(SoundCloudWebSession.MOBILE, SoundCloudWebSession.decode(mobile.refreshed(listOf("oauth_token=d.e.f")).encode()).origin)
+        assertThrows(java.io.IOException::class.java) { SoundCloudWebSession.decode(SoundCloudWebSession("oauth_token=x", "", "https://evil.example").encode()) }
+    }
+
+    @Test fun likesCountHereStraightAwayWhileSoundCloudRefusesThem() = runBlocking {
+        val backend = SoundCloudBackend(session, object : SoundCloudTransport {
+            override suspend fun get(path: String) = JsonParser.parseString(when (path) {
+                "/users/42/track_likes?limit=200" -> """{"collection":[{"track":${track(5)}}]}"""
+                "/tracks?ids=9" -> "[${track(9)}]"
+                else -> error(path)
+            })
+            override suspend fun send(method: String, path: String, body: com.google.gson.JsonObject?, form: Map<String, String>?): com.google.gson.JsonElement =
+                throw SoundCloudCheckException()
+        })
+        assertTrue(backend.setStarred("9", true, "song"))
+        assertEquals(listOf("9", "5"), backend.allSongs().map { it.id })
+        backend.setStarred("5", false, "song")
+        assertEquals(listOf("9"), backend.allSongs().map { it.id })
+        backend.setStarred("9", false, "song")
+        assertEquals(emptyList<String>(), backend.allSongs().map { it.id })
+        backend.setStarred("5", true, "song")
+        assertEquals(listOf("5"), backend.allSongs().map { it.id })
+    }
+
+    @Test fun theLikeCountIsTheListNotSoundCloudsDriftingCounter() = runBlocking {
+        val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+            when (path) {
+                "/me" -> JsonParser.parseString("""{"id":42,"likes_count":14}""")
+                "/users/42/track_likes?limit=200" -> JsonParser.parseString("""{"collection":[{"track":${track(1)}},{"track":${track(2)}},{"track":${track(3)}}]}""")
+                else -> error(path)
+            }
+        })
+        assertEquals(3, backend.starredCount())
+        assertEquals(3, backend.starredSongs().size)
+    }
+
+    @Test fun pendingLikesSurviveARestartAndSettleOnceSoundCloudAgrees() = runBlocking {
+        val dir = java.nio.file.Files.createTempDirectory("aurora-sc-likes-").toFile()
+        try {
+            SoundCloudPendingLikes(dir).set("42", "track:9", PendingLike(true))
+            val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+                if (path != "/users/42/track_likes?limit=200") error(path)
+                JsonParser.parseString("""{"collection":[{"track":${track(9)}}]}""")
+            }, pending = SoundCloudPendingLikes(dir))
+            assertEquals(listOf("9"), backend.allSongs().map { it.id })
+            assertTrue(SoundCloudPendingLikes(dir).of("42").isEmpty())
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test fun onlyVerifyingCanOpenTheBotCheckAndOnlyOnce() {
+        val payload = Base64.getUrlEncoder().withoutPadding().encodeToString("""{"exp":4102444800}""".toByteArray())
+        val http = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            val text = if (chain.request().url.host == "soundcloud.com") """<script src="https://a-v2.sndcdn.com/assets/app.js">"""
+                else """client_id:"abcdefghijklmnopqrstuvwxyz012345""""
+            okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1).code(200).message("OK")
+                .body(text.toResponseBody()).build()
+        }.build()
+        val prompts = mutableListOf<Boolean>()
+        val client = SoundCloudClient({ SoundCloudWebSession("oauth_token=h.$payload.s") }, http = http, browser = SoundCloudBrowser { _, _, _, _, _, _, prompt ->
+            prompts += prompt
+            403 to """{"url":"https://geo.captcha-delivery.com/captcha/?cid=x"}"""
+        })
+        assertThrows(SoundCloudCheckException::class.java) { runBlocking { client.send("POST", "/tracks/9/comments") } }
+        assertThrows(SoundCloudCheckException::class.java) { runBlocking { client.sendWithCheck("PUT", "/users/42/track_likes/9") } }
+        assertEquals(listOf(false, true), prompts)
+    }
+
+    @Test fun followsWaitTooAndVerifyingSendsWhatWaited() = runBlocking {
+        val sent = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val backend = SoundCloudBackend(session, object : SoundCloudTransport {
+            override suspend fun get(path: String) = JsonParser.parseString(when (path) {
+                "/users/42/followings?limit=200" -> """{"collection":[]}"""
+                "/users/7" -> """{"id":7,"username":"uploader"}"""
+                else -> error(path)
+            })
+            override suspend fun send(method: String, path: String, body: com.google.gson.JsonObject?, form: Map<String, String>?): com.google.gson.JsonElement =
+                throw SoundCloudCheckException()
+            override suspend fun sendWithCheck(method: String, path: String): com.google.gson.JsonElement {
+                sent += "$method $path"
+                return JsonParser.parseString("{}")
+            }
+        })
+        backend.setStarred("7", true, "artist")
+        assertEquals(listOf("uploader"), backend.allArtists().map { it.name })
+        assertTrue(backend.verify())
+        assertEquals(listOf("POST /me/followings/7"), sent)
+    }
+    private val playable = """{"id":5,"policy":"ALLOW","monetization_model":"NOT_APPLICABLE","track_authorization":"auth-5","duration":30000,"full_duration":200000,"permalink_url":"https://soundcloud.com/uploader/track","user":{"id":7},"media":{"transcodings":[{"url":"https://api-v2.soundcloud.com/media/x","preset":"aac_160k","quality":"sq","format":{"protocol":"hls"}}]}}"""
+
+    @Test fun playEventsCarryTheTrackAuthorizationTheListenerAndTheOwner() {
+        val event = SoundCloudBackend.playEvent(JsonParser.parseString(playable).asJsonObject, "42", 1500, now = 99).getAsJsonArray("events").single().asJsonObject
+        assertEquals("audio", event.string("event"))
+        val payload = event.obj("payload")
+        listOf("action" to "play", "track" to "soundcloud:tracks:5", "track_owner" to "soundcloud:users:7", "user" to "soundcloud:users:42",
+            "track_authorization" to "auth-5", "policy" to "ALLOW", "preset" to "aac_160k", "url" to "https://soundcloud.com/uploader/track",
+        ).forEach { (key, value) -> assertEquals(key, value, payload.string(key)) }
+        assertEquals(200000, payload.get("track_length").asInt)
+        assertEquals(1500, payload.get("playhead_position").asLong)
+        assertEquals(46941, payload.get("client_id").asInt)
+        assertEquals(99, payload.get("ts").asLong)
+    }
+
+    @Test fun historyTakesEachPlayOnceAsItStartsOnTheAccountThatOwnsIt() = runBlocking {
+        val friend = Session(SoundCloudClient.WEB, "friend", "", "friend-reference", ServerType.SOUNDCLOUD, "43")
+        val mine = Recorder { if (it == "/tracks/5") playable else error(it) }
+        val theirs = Recorder { error(it) }
+        val merged = MergedBackend(listOf(SoundCloudBackend(friend, theirs), SoundCloudBackend(session, mine)), friend)
+        val song = Song(mergeNamespace(session) + MERGE_NAMESPACE_SEP + "5", "Track", "Artist", "", "", 200,
+            playbackSource = PlaybackSourceIdentity.fromSession(session, ""))
+        val reports = mutableListOf<Pair<PlaybackReportTarget, PlaybackReport>>()
+        val tracker = PlaybackReportTracker(merged::playbackReportTarget, { target, report -> reports += target to report })
+        fun at(second: Long, position: Long, state: PlaybackReportState = PlaybackReportState.PLAYING, from: Long? = null, again: Boolean = false) =
+            tracker.update(PlaybackReportSnapshot(song, position * 1000, 200_000, state), second * 1000, second * 1000, true,
+                discontinuity = from != null, newOccurrence = again, endingPositionMs = from?.times(1000))
+        (0L..40L).forEach { at(it, it) }
+        at(41, 41, PlaybackReportState.PAUSED)
+        at(50, 41)
+        at(51, 120, from = 42)
+        at(52, 121)
+        at(53, 0, from = 122, again = true)
+        reports.forEach { (target, report) -> target.send(report) }
+        assertTrue(PlaybackReportEvent.SCROBBLE in reports.map { it.second.event })
+        withTimeout(5_000) { while (mine.writes.size < 4) delay(10) }
+        delay(100)
+        assertEquals(List(2) { listOf("play", "POST /me/play-history {\"track_urn\":\"soundcloud:tracks:5\"}") }.flatten(),
+            mine.writes.map { if (it.startsWith("POST /me {") && "\"action\":\"play\"" in it && "soundcloud:tracks:5" in it) "play" else it })
+        assertTrue(theirs.writes.isEmpty())
+    }
+
+    @Test fun guestsLeaveNoHistory() = runBlocking {
+        val api = Recorder { error(it) }
+        SoundCloudBackend(Session.guest(ServerType.SOUNDCLOUD, "Guest"), api)
+            .reportPlayback(PlaybackReport(Song("5", "Track", "Artist", "", "", 200), "play", PlaybackReportEvent.START, PlaybackReportState.PLAYING, 0, 200_000, 0, 0))
+        delay(100)
+        assertTrue(api.writes.isEmpty())
+    }
+
+    @Test fun anExpiredLoginRefreshesBeforeThePlayIsSent() = runBlocking {
+        fun jwt(exp: Long) = "h." + Base64.getUrlEncoder().withoutPadding().encodeToString("""{"exp":$exp}""".toByteArray()) + ".s"
+        val stale = jwt(1)
+        val fresh = jwt(4102444800)
+        val http = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            val request = chain.request()
+            val response = okhttp3.Response.Builder().request(request).protocol(okhttp3.Protocol.HTTP_1_1).code(200).message("OK")
+            if (request.url.host == "api-v2.soundcloud.com") {
+                assertEquals("OAuth $fresh", request.header("Authorization"))
+                return@addInterceptor response.body(playable.toResponseBody()).build()
+            }
+            assertEquals("https://soundcloud.com/n/api/refresh-token", request.url.toString())
+            assertTrue("oauth_refresh_token=r1" in request.header("Cookie").orEmpty())
+            response.addHeader("Set-Cookie", "oauth_token=$fresh; Path=/").addHeader("Set-Cookie", "oauth_refresh_token=r2; Path=/")
+                .body("".toResponseBody()).build()
+        }.build()
+        val sent = java.util.Collections.synchronizedList(mutableListOf<String>())
+        var saved: SoundCloudWebSession? = null
+        val client = SoundCloudClient({ SoundCloudWebSession("oauth_token=$stale; oauth_refresh_token=r1") }, { saved = it }, http,
+            browser = SoundCloudBrowser { _, method, url, token, body, _, _ ->
+                sent += "$method ${url.substringBefore('?')} $body ${token == fresh}"
+                (if (token == fresh) 201 else 401) to "{}"
+            }, savedClientId = { "abcdefghijklmnopqrstuvwxyz012345" })
+        SoundCloudBackend(session, client)
+            .reportPlayback(PlaybackReport(Song("5", "Track", "Artist", "", "", 200), "play", PlaybackReportEvent.START, PlaybackReportState.PLAYING, 0, 200_000, 0, 0))
+        withTimeout(5_000) { while (sent.size < 2) delay(10) }
+        assertTrue(sent[0], sent[0].startsWith("POST https://api-v2.soundcloud.com/me {") && sent[0].endsWith("true"))
+        assertEquals("""POST https://api-v2.soundcloud.com/me/play-history {"track_urn":"soundcloud:tracks:5"} true""", sent[1])
+        assertEquals(fresh, saved?.token)
+    }
+
+    @Test fun verifyingAnExpiredLoginFailsInsteadOfThrowing() = runBlocking {
+        assertFalse(SoundCloudBackend(session, SoundCloudTransport { throw MediaAccountExpiredException() }).verify())
+    }
+
+    @Test fun followsAreTheAccountsFollowingsAndAGuestKeepsThemInAurora() = runBlocking {
+        val backend = SoundCloudBackend(session, SoundCloudTransport { path ->
+            JsonParser.parseString(when (path) {
+                "/users/42/followings?limit=200" -> """{"collection":[{"id":7,"username":"uploader","avatar_url":"https://i1.sndcdn.com/avatars-b-large.jpg"}],"next_href":null}"""
+                else -> error(path)
+            })
+        })
+        assertTrue(backend.followsOnServer("7"))
+        assertEquals(listOf("7" to "uploader"), backend.followedArtists().map { it.id to it.name })
+        val guest = SoundCloudBackend(Session.guest(ServerType.SOUNDCLOUD, "Guest"), SoundCloudTransport { error(it) })
+        assertFalse(guest.followsOnServer("7"))
+        assertTrue(guest.followedArtists().isEmpty())
+    }
+
+}

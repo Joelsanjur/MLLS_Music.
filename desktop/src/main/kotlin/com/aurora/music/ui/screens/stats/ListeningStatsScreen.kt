@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.stats
+package com.mlls.music.ui.screens.stats
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -32,9 +32,9 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import kotlinx.coroutines.launch
@@ -43,10 +43,10 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.rememberDatePickerState
-import com.aurora.music.data.RecapWindow
-import com.aurora.music.data.RecapPeriod
-import com.aurora.music.data.ListeningRecaps
-import com.aurora.music.data.RecapStories
+import com.mlls.music.data.RecapWindow
+import com.mlls.music.data.RecapPeriod
+import com.mlls.music.data.ListeningRecaps
+import com.mlls.music.data.RecapStories
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.runtime.Composable
@@ -62,27 +62,27 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.data.RankedItem
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.data.RecapRank
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.components.SectionHeader
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.util.accentFor
-import com.aurora.music.data.label
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.RankedItem
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.data.RecapRank
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.components.SectionHeader
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.util.accentFor
+import com.mlls.music.data.label
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 fun ListeningStatsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onPlay: (String) -> Unit, onOpenDetail: (String, String) -> Unit,
-    initialWindow: com.aurora.music.data.RecapWindow? = null, onOpenInsights: ((RecapWindow) -> Unit)? = null) {
+    initialWindow: com.mlls.music.data.RecapWindow? = null, onOpenInsights: ((RecapWindow) -> Unit)? = null) {
     val store = LocalDesktopContainer.current.playHistory
-    val insights by LocalDesktopContainer.current.settingsStore.insightsPrefs.collectAsStateWithLifecycle(com.aurora.music.data.InsightsPrefs())
+    val insights by LocalDesktopContainer.current.settingsStore.insightsPrefs.collectAsStateWithLifecycle(com.mlls.music.data.InsightsPrefs())
     val history by store.history.collectAsStateWithLifecycle()
     val settings = LocalDesktopContainer.current.settingsStore
     val earlierMs by settings.historicalListeningMs.collectAsStateWithLifecycle(0L)
@@ -217,7 +217,7 @@ fun ListeningStatsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onPl
         picking = false
         window = RecapWindow.containing(window.period, date)
     }
-    if (playingStory) RecapStoryDialog(window, { playingStory = false }, player = com.aurora.music.desktop.ui.LocalPlayer.current)
+    if (playingStory) RecapStoryDialog(window, { playingStory = false }, player = com.mlls.music.desktop.ui.LocalPlayer.current)
     if (editingEarlier) EarlierListeningDialog(earlierMs, onDismiss = { editingEarlier = false }) { ms ->
         editingEarlier = false
         scope.launch { settings.setHistoricalListeningMs(ms) }
@@ -235,7 +235,7 @@ private fun EarlierListeningDialog(earlierMs: Long, onDismiss: () -> Unit, onSav
     var hours by remember { mutableStateOf(if (earlierMs > 0) "${earlierMs / 3_600_000}" else "") }
     var minutes by remember { mutableStateOf(if (earlierMs > 0) "${earlierMs / 60_000 % 60}" else "") }
     val parsed = ListeningRecaps.historicalMillis(hours, minutes)
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
         onDismissRequest = onDismiss,
         title = { Text(appString(R.string.earlier_listening_title), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
@@ -274,8 +274,8 @@ private fun RecapDatePicker(initial: LocalDate, onDismiss: () -> Unit, onPick: (
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(appString(R.string.text_cancel_77dfd2)) } },
-        colors = androidx.compose.material3.DatePickerDefaults.colors(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh),
-    ) { DatePicker(state, colors = androidx.compose.material3.DatePickerDefaults.colors(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh)) }
+        colors = androidx.compose.material3.DatePickerDefaults.colors(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh),
+    ) { DatePicker(state, colors = androidx.compose.material3.DatePickerDefaults.colors(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh)) }
 }
 
 private fun utcDate(millis: Long): LocalDate = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()

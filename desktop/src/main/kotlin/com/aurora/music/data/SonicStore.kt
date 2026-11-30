@@ -1,4 +1,4 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject

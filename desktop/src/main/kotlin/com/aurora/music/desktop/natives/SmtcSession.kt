@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.natives
+package com.mlls.music.desktop.natives
 
 enum class SmtcButton { PLAY, PAUSE, STOP, RECORD, FAST_FORWARD, REWIND, NEXT, PREVIOUS, CHANNEL_UP, CHANNEL_DOWN }
 

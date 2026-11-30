@@ -1,10 +1,10 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.awt.ComposeWindow
-import com.aurora.music.util.AppLog
+import com.mlls.music.util.AppLog
 import com.sun.jna.Native
 import com.sun.jna.Pointer
 import com.sun.jna.Structure

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="match_change">"मिलान किया गया स्रोत बदलें"</string>
-    <string name="match_hint">"“%1$s” के लिए चलने वाला YouTube वीडियो चुनें। Aurora इसे हर जगह याद रखता है जहाँ यह ट्रैक दिखता है।"</string>
+    <string name="match_hint">"“%1$s” के लिए चलने वाला YouTube वीडियो चुनें। MLLS Music इसे हर जगह याद रखता है जहाँ यह ट्रैक दिखता है।"</string>
     <string name="match_search">"YouTube पर खोजें"</string>
     <string name="match_failed">"YouTube पर खोज नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"</string>
     <string name="match_none">"कोई वीडियो नहीं मिला।"</string>

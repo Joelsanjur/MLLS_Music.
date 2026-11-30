@@ -1,4 +1,4 @@
-package com.aurora.music.ui.settings.general
+package com.mlls.music.ui.settings.general
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -11,23 +11,23 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.aurora.music.data.PlaybackCollectionIdentity
-import com.aurora.music.data.SignalPath
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.desktop.ui.LocalPlayer
-import com.aurora.music.model.Song
-import com.aurora.music.ui.layout.LocalWindowLayout
-import com.aurora.music.ui.layout.WindowLayout
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.saveTo
-import com.aurora.music.ui.theme.AuroraTheme
+import com.mlls.music.data.PlaybackCollectionIdentity
+import com.mlls.music.data.SignalPath
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.desktop.ui.LocalPlayer
+import com.mlls.music.model.Song
+import com.mlls.music.ui.layout.LocalWindowLayout
+import com.mlls.music.ui.layout.WindowLayout
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.saveTo
+import com.mlls.music.ui.theme.AuroraTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -72,7 +72,7 @@ internal class FakePlayer(devices: List<AudioDevice> = SampleDevices) : PlayerCo
     override fun cycleRepeat() = Unit
     override fun toggleLikeCurrent() = Unit
     override fun refreshLikes(restart: Boolean) = Unit
-    override fun checkLiked(songs: List<com.aurora.music.model.Song>) = Unit
+    override fun checkLiked(songs: List<com.mlls.music.model.Song>) = Unit
     override fun toggleLike(id: String, kind: String) = Unit
     override fun setExpanded(value: Boolean) = Unit
     override fun setSpeed(value: Float) = Unit

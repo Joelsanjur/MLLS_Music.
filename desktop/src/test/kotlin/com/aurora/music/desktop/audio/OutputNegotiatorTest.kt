@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.playback.engine.OutputRateMode
-import com.aurora.music.playback.engine.OutputRatePolicy
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.playback.engine.OutputRateMode
+import com.mlls.music.playback.engine.OutputRatePolicy
 import org.junit.Assert.*
 import org.junit.Test
 

@@ -1,15 +1,15 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.R
-import com.aurora.music.desktop.natives.AlsaErrors
-import com.aurora.music.desktop.natives.AlsaException
-import com.aurora.music.desktop.natives.AlsaNative
-import com.aurora.music.desktop.natives.AlsaOutput
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceEvent
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.desktop.natives.AlsaErrors
+import com.mlls.music.desktop.natives.AlsaException
+import com.mlls.music.desktop.natives.AlsaNative
+import com.mlls.music.desktop.natives.AlsaOutput
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceEvent
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.localization.appString
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap

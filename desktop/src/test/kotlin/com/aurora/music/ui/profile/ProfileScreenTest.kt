@@ -1,24 +1,24 @@
-package com.aurora.music.ui.profile
+package com.mlls.music.ui.profile
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.aurora.music.data.LocalProfile
-import com.aurora.music.data.LocalProfileCodec
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.model.Artist
-import com.aurora.music.model.Playlist
-import com.aurora.music.ui.auth.AccountScene
-import com.aurora.music.ui.screens.profile.LocalProfileDialog
-import com.aurora.music.ui.screens.profile.ProfileImages
-import com.aurora.music.ui.screens.profile.ProfileScreen
-import com.aurora.music.ui.screens.profile.rememberProfileAppearance
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.distinctColors
-import com.aurora.music.viewmodel.LocalProfileViewModel
+import com.mlls.music.data.LocalProfile
+import com.mlls.music.data.LocalProfileCodec
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.model.Artist
+import com.mlls.music.model.Playlist
+import com.mlls.music.ui.auth.AccountScene
+import com.mlls.music.ui.screens.profile.LocalProfileDialog
+import com.mlls.music.ui.screens.profile.ProfileImages
+import com.mlls.music.ui.screens.profile.ProfileScreen
+import com.mlls.music.ui.screens.profile.rememberProfileAppearance
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.distinctColors
+import com.mlls.music.viewmodel.LocalProfileViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.skia.Color
@@ -166,7 +166,7 @@ class ProfileScreenTest {
         }.use { it.shot() }
         assertTrue(styled.differsFrom(plain))
         // paper squares the avatar, and its frame has to follow rather than ring a circle inside the square
-        val paper = AccountScene("profile-local-paper", prefs = com.aurora.music.data.UiPrefs(themeStyle = com.aurora.music.data.ThemeStyle.PAPER),
+        val paper = AccountScene("profile-local-paper", prefs = com.mlls.music.data.UiPrefs(themeStyle = com.mlls.music.data.ThemeStyle.PAPER),
             seed = { settingsStore.setLocalProfile(LocalProfile("Mara", avatar, banner)) }) {
             val appearance = rememberProfileAppearance(local)
             ProfileScreen(padding, appearance.name, local.server, "Local", appearance.avatarUrl, appearance.bannerUrl,

@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.AlsaErrors
-import com.aurora.music.desktop.natives.AlsaException
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.natives.OutputStatus
+import com.mlls.music.desktop.natives.AlsaErrors
+import com.mlls.music.desktop.natives.AlsaException
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.natives.OutputStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -82,7 +82,7 @@ class LinuxOutputBackendTest {
         assertFalse(backend.supportsExclusive(usb.id, 44_100, OutputEncoding.S24))
         assertFalse(backend.supportsExclusive(usb.id, 44_100, OutputEncoding.F32))
         assertEquals(listOf(usb.id), hardware.probes.toList())
-        val negotiated = OutputNegotiator(backend).negotiate(usb.id, true, 96_000, com.aurora.music.playback.engine.OutputRatePolicy())
+        val negotiated = OutputNegotiator(backend).negotiate(usb.id, true, 96_000, com.mlls.music.playback.engine.OutputRatePolicy())
         assertTrue(negotiated.exclusive)
         assertEquals(48_000, negotiated.sampleRate)
         assertEquals(OutputEncoding.S24_IN_32, negotiated.encoding)
@@ -95,7 +95,7 @@ class LinuxOutputBackendTest {
         assertFalse(backend.supportsExclusive(null, 48_000, OutputEncoding.S16))
         assertFalse(backend.supportsExclusive("default [default]", 48_000, OutputEncoding.S16))
         val reason = backend.exclusiveUnavailableReason("default [default]")!!
-        val negotiated = OutputNegotiator(backend).negotiate("default [default]", true, 44_100, com.aurora.music.playback.engine.OutputRatePolicy())
+        val negotiated = OutputNegotiator(backend).negotiate("default [default]", true, 44_100, com.mlls.music.playback.engine.OutputRatePolicy())
         assertFalse(negotiated.exclusive)
         assertEquals(reason, negotiated.fallbackReason)
         assertEquals(ExclusiveFormats.NoDevice, backend.formats(null))

@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.desktop.linux.SecretServiceStore
-import com.aurora.music.desktop.mac.KeychainStore
-import com.aurora.music.util.AppLog
+import com.mlls.music.desktop.linux.SecretServiceStore
+import com.mlls.music.desktop.mac.KeychainStore
+import com.mlls.music.util.AppLog
 import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.SecretKey

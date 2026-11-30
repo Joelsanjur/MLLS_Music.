@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.detail
+package com.mlls.music.ui.screens.detail
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,11 +22,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoFixHigh
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,19 +41,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.AudioTags
-import com.aurora.music.data.remote.MetadataMatch
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.screens.settings.SettingsTopBar
-import com.aurora.music.viewmodel.TagEditState
+import com.mlls.music.data.AudioTags
+import com.mlls.music.data.remote.MetadataMatch
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.screens.settings.SettingsTopBar
+import com.mlls.music.viewmodel.TagEditState
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.pressClickable
 
 // saving a local file goes through the mediastore write-consent dialog on android 11+
 @OptIn(ExperimentalLayoutApi::class)
@@ -69,8 +69,8 @@ fun TagEditScreen(
     onBack: () -> Unit,
     confirm: (String) -> Unit,
 ) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
-    val player = com.aurora.music.desktop.ui.LocalPlayer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
+    val player = com.mlls.music.desktop.ui.LocalPlayer.current
     val scope = rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
 

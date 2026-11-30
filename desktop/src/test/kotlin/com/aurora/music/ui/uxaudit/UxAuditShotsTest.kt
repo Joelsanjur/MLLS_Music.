@@ -1,10 +1,10 @@
-package com.aurora.music.ui.uxaudit
+package com.mlls.music.ui.uxaudit
 
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.model.LibraryFilter
-import com.aurora.music.navigation.Routes
-import com.aurora.music.viewmodel.LibraryViewModel
-import com.aurora.music.viewmodel.SearchViewModel
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.model.LibraryFilter
+import com.mlls.music.navigation.Routes
+import com.mlls.music.viewmodel.LibraryViewModel
+import com.mlls.music.viewmodel.SearchViewModel
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Before

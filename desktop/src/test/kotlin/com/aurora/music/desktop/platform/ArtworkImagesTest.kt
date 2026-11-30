@@ -1,13 +1,13 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import coil3.PlatformContext
 import coil3.request.ErrorResult
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
-import com.aurora.music.data.ArtistSeparators
-import com.aurora.music.data.artwork.ArtworkRepository
-import com.aurora.music.data.artwork.ArtworkRequest
-import com.aurora.music.data.artwork.ArtworkUrls
+import com.mlls.music.data.ArtistSeparators
+import com.mlls.music.data.artwork.ArtworkRepository
+import com.mlls.music.data.artwork.ArtworkRequest
+import com.mlls.music.data.artwork.ArtworkUrls
 import com.google.gson.Gson
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient

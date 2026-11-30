@@ -1,10 +1,10 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.PlayHistoryStore
-import com.aurora.music.desktop.audio.EnginePhase
-import com.aurora.music.desktop.audio.EngineState
-import com.aurora.music.desktop.audio.QueueEntry
-import com.aurora.music.model.Song
+import com.mlls.music.data.PlayHistoryStore
+import com.mlls.music.desktop.audio.EnginePhase
+import com.mlls.music.desktop.audio.EngineState
+import com.mlls.music.desktop.audio.QueueEntry
+import com.mlls.music.model.Song
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

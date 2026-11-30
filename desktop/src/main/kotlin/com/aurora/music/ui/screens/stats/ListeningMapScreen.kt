@@ -1,12 +1,12 @@
-package com.aurora.music.ui.screens.stats
+package com.mlls.music.ui.screens.stats
 
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 import androidx.compose.foundation.background
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,7 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,15 +46,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.DetailedPlay
-import com.aurora.music.data.RecapPeriod
-import com.aurora.music.data.RecapWindow
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.components.MapMarker
-import com.aurora.music.ui.components.MapPoint
-import com.aurora.music.ui.components.TileMap
+import com.mlls.music.R
+import com.mlls.music.data.DetailedPlay
+import com.mlls.music.data.RecapPeriod
+import com.mlls.music.data.RecapWindow
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.components.MapMarker
+import com.mlls.music.ui.components.MapPoint
+import com.mlls.music.ui.components.TileMap
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.time.LocalDate
@@ -75,7 +75,7 @@ private const val CELL = 0.0003
 
 @Composable
 fun ListeningMapScreen(contentPadding: PaddingValues, onBack: () -> Unit, songId: String? = null, at: Long? = null,
-    tiles: com.aurora.music.ui.components.MapTiles = LocalDesktopContainer.current.mapTiles) {
+    tiles: com.mlls.music.ui.components.MapTiles = LocalDesktopContainer.current.mapTiles) {
     val container = LocalDesktopContainer.current
     val scope = rememberCoroutineScope()
     var window by remember { mutableStateOf(RecapWindow.containing(RecapPeriod.MONTH, LocalDate.now())) }
@@ -146,7 +146,7 @@ fun ListeningMapScreen(contentPadding: PaddingValues, onBack: () -> Unit, songId
         }
         Spacer(Modifier.height(contentPadding.calculateBottomPadding()))
     }
-    if (confirmDelete) AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+    if (confirmDelete) AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
         onDismissRequest = { confirmDelete = false },
         title = { Text(appString(R.string.insights_delete_locations), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = { Text(appString(R.string.insights_delete_locations_body), style = MaterialTheme.typography.bodyMedium) },

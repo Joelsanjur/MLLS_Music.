@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.desktop.natives.SystemNative
+import com.mlls.music.desktop.natives.SystemNative
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow

@@ -1,13 +1,13 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.model.Song
-import com.aurora.music.playback.ImpulseResponse
-import com.aurora.music.playback.PcmLevelMeter
-import com.aurora.music.playback.VisualizerController
-import com.aurora.music.playback.chain.DspChainReport
-import com.aurora.music.playback.chain.DspChainSettings
-import com.aurora.music.playback.engine.RackNodeMeter
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.model.Song
+import com.mlls.music.playback.ImpulseResponse
+import com.mlls.music.playback.PcmLevelMeter
+import com.mlls.music.playback.VisualizerController
+import com.mlls.music.playback.chain.DspChainReport
+import com.mlls.music.playback.chain.DspChainSettings
+import com.mlls.music.playback.engine.RackNodeMeter
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -50,7 +50,7 @@ interface PlaybackEngine : AutoCloseable {
     fun applyDsp(settings: DspChainSettings)
     fun setLegacyImpulse(impulse: ImpulseResponse?, makeupDb: Float)
     fun setRackImpulses(impulses: Map<String, ImpulseResponse>)
-    fun setReverb(prefs: com.aurora.music.data.ReverbPrefs) {}
+    fun setReverb(prefs: com.mlls.music.data.ReverbPrefs) {}
     fun dspReport(): DspChainReport?
     fun rackMeters(): List<RackNodeMeter>
 }

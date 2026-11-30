@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,15 +42,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.R
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.appString
-import com.aurora.music.navigation.NavLayout
-import com.aurora.music.navigation.NavMenu
-import com.aurora.music.navigation.NavMenuItem
-import com.aurora.music.navigation.NavPlacement
-import com.aurora.music.ui.theme.auroraPanel
+import com.mlls.music.R
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.appString
+import com.mlls.music.navigation.NavLayout
+import com.mlls.music.navigation.NavMenu
+import com.mlls.music.navigation.NavMenuItem
+import com.mlls.music.navigation.NavPlacement
+import com.mlls.music.ui.theme.auroraPanel
 import kotlinx.coroutines.launch
 
 private val hand = Modifier.pointerHoverIcon(PointerIcon.Hand)
@@ -58,7 +58,7 @@ private val hand = Modifier.pointerHoverIcon(PointerIcon.Hand)
 @Composable
 fun NavigationMenuScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
     val store = LocalDesktopContainer.current.settingsStore
-    val prefs by store.uiPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.ui.theme.LocalUiPrefs.current)
+    val prefs by store.uiPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.ui.theme.LocalUiPrefs.current)
     val simpleMode by store.simpleMode.collectAsStateWithLifecycle(initialValue = false)
     val scope = rememberCoroutineScope()
     val layout = remember(prefs.navLayout) { NavMenu.parse(prefs.navLayout) }

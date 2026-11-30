@@ -1,9 +1,9 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.player.PlayerController
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.player.PlayerController
 
 val LocalDesktopContainer = staticCompositionLocalOf<DesktopContainer> { error("no desktop container") }
 

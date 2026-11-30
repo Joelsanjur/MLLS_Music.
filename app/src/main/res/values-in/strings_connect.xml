@@ -17,9 +17,9 @@
     <string name="connect_preset">"Preset"</string>
     <string name="connect_sources_note">"Lagu diputar dari sumber milik perangkat itu."</string>
     <string name="connect_reachable_at">"Dapat dijangkau di"</string>
-    <string name="connect_none_found">"Tidak ada perangkat Aurora lain. Aktifkan kontrol jarak jauh di sana, lalu cari lagi."</string>
-    <string name="connect_settings_title">"Aurora Connect"</string>
-    <string name="connect_settings_summary">"Kontrol perangkat Aurora lain atau biarkan mereka mengontrol perangkat ini"</string>
+    <string name="connect_none_found">"Tidak ada perangkat MLLS Music lain. Aktifkan kontrol jarak jauh di sana, lalu cari lagi."</string>
+    <string name="connect_settings_title">"MLLS Music Connect"</string>
+    <string name="connect_settings_summary">"Kontrol perangkat MLLS Music lain atau biarkan mereka mengontrol perangkat ini"</string>
     <string name="connect_continue">"Lanjut"</string>
     <string name="connect_this_key">"Kunci perangkat ini: %1$s"</string>
     <string name="connect_settings_link">"Kode penyandingan, alamat, dan perangkat"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"%1$s tidak dapat memutar lagu ini. Masuk ke layanan musik yang sama di sana."</string>
     <string name="connect_error_disabled">"Kontrol jarak jauh nonaktif di %1$s. Aktifkan di sana."</string>
     <string name="connect_error_unpaired">"%1$s tidak lagi menerima perangkat ini. Sandingkan lagi."</string>
-    <string name="connect_error_unreachable">"Tidak dapat menjangkau %1$s. Pastikan keduanya di jaringan yang sama dan Aurora terbuka di sana."</string>
+    <string name="connect_error_unreachable">"Tidak dapat menjangkau %1$s. Pastikan keduanya di jaringan yang sama dan MLLS Music terbuka di sana."</string>
     <string name="connect_error_lost">"Koneksi ke %1$s terputus."</string>
 </resources>

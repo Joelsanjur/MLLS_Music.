@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.home
+package com.mlls.music.ui.screens.home
 
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.animation.AnimatedVisibility
@@ -81,52 +81,52 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.HomeData
-import com.aurora.music.data.HomeFeedItem
-import com.aurora.music.data.HomeSection
-import com.aurora.music.data.TabletSetting
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.starredQueue
-import com.aurora.music.foryou.GeneratedMix
-import com.aurora.music.foryou.MIX_COVER_PREFIX
-import com.aurora.music.foryou.MIX_KIND
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.asPlaylist
-import com.aurora.music.localization.mixRowsOf
-import com.aurora.music.model.Album
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.AdaptiveShelf
-import com.aurora.music.ui.components.ArtistCircle
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.Eyebrow
-import com.aurora.music.ui.components.FeedSection
-import com.aurora.music.ui.components.LocalHiddenSongs
-import com.aurora.music.ui.components.LottieLoader
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.components.PageSection
-import com.aurora.music.ui.components.PlaylistCard
-import com.aurora.music.ui.components.SectionHeader
-import com.aurora.music.ui.components.coverHover
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.ui.screens.stats.RecapInboxButton
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.PaperTokens
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.isPaperTheme
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.paperFrame
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.util.MotionTokens
-import com.aurora.music.util.accentFor
-import com.aurora.music.util.rememberDominantColor
-import com.aurora.music.viewmodel.HomeUiState
+import com.mlls.music.R
+import com.mlls.music.data.HomeData
+import com.mlls.music.data.HomeFeedItem
+import com.mlls.music.data.HomeSection
+import com.mlls.music.data.TabletSetting
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.starredQueue
+import com.mlls.music.foryou.GeneratedMix
+import com.mlls.music.foryou.MIX_COVER_PREFIX
+import com.mlls.music.foryou.MIX_KIND
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.asPlaylist
+import com.mlls.music.localization.mixRowsOf
+import com.mlls.music.model.Album
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.AdaptiveShelf
+import com.mlls.music.ui.components.ArtistCircle
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.Eyebrow
+import com.mlls.music.ui.components.FeedSection
+import com.mlls.music.ui.components.LocalHiddenSongs
+import com.mlls.music.ui.components.LottieLoader
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.components.PageSection
+import com.mlls.music.ui.components.PlaylistCard
+import com.mlls.music.ui.components.SectionHeader
+import com.mlls.music.ui.components.coverHover
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.ui.screens.stats.RecapInboxButton
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.PaperTokens
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.isPaperTheme
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperFrame
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.util.MotionTokens
+import com.mlls.music.util.accentFor
+import com.mlls.music.util.rememberDominantColor
+import com.mlls.music.viewmodel.HomeUiState
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
@@ -340,7 +340,7 @@ internal fun Modifier.spotSurface(shape: Shape, outlined: Boolean = false): Modi
 
 @Composable
 internal fun SpotlightPill(label: String, selected: Boolean, modifier: Modifier = Modifier, accent: Boolean = false, icon: ImageVector? = null,
-    onLongClick: (() -> Unit)? = null, onClick: () -> Unit) = com.aurora.music.ui.components.HoldTip(onLongClick) {
+    onLongClick: (() -> Unit)? = null, onClick: () -> Unit) = com.mlls.music.ui.components.HoldTip(onLongClick) {
     val colors = MaterialTheme.colorScheme
     val on by animateFloatAsState(if (selected) 1f else 0f, Motion.state(), label = "pill")
     val fill = if (accent) colors.primary else colors.inverseSurface

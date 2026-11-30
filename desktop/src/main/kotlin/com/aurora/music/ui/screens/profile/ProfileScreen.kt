@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.profile
+package com.mlls.music.ui.screens.profile
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,7 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.outlined.Settings
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -46,18 +46,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.model.Artist
-import com.aurora.music.model.Playlist
-import com.aurora.music.ui.components.AdaptiveShelf
-import com.aurora.music.ui.components.ArtistCircle
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.PageSection
-import com.aurora.music.ui.components.PlaylistCard
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.TabletMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.model.Artist
+import com.mlls.music.model.Playlist
+import com.mlls.music.ui.components.AdaptiveShelf
+import com.mlls.music.ui.components.ArtistCircle
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.PageSection
+import com.mlls.music.ui.components.PlaylistCard
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.TabletMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.ui.theme.themedCorner
 
 private val WideProfile = 900.dp
 
@@ -178,7 +178,7 @@ private fun Avatar(identity: ProfileIdentity, size: Dp) {
     Box(
         Modifier.size(size).paperClip(CircleShape)
             .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary)))
-            .border(4.dp, MaterialTheme.colorScheme.background, com.aurora.music.ui.theme.paperSquare(CircleShape)),
+            .border(4.dp, MaterialTheme.colorScheme.background, com.mlls.music.ui.theme.paperSquare(CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
         if (identity.avatarUrl.isNotBlank()) {

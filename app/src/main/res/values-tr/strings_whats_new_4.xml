@@ -21,7 +21,7 @@
     <string name="whats_new_fix_glass">"Liquid Glass vurgu rengini, çubukları ve oynatıcı düzenini izler"</string>
     <string name="whats_new_fix_appearance">"Görünüm; Temalar, Düzenler, Metin, Oynatıcı ve Ana sayfa ve kitaplık olarak bölündü"</string>
     <string name="whats_new_fix_about">"Hakkında'da web sitesi ve Discord bağlantıları"</string>
-    <string name="whats_new_fix_swipe">"Aurora'yı kaydırarak kapattığında müzik çalmaya devam eder"</string>
+    <string name="whats_new_fix_swipe">"MLLS Music'yı kaydırarak kapattığında müzik çalmaya devam eder"</string>
     <string name="whats_new_fix_open_player">"Bildirim ve widget tam ekran oynatıcıyı açar"</string>
     <string name="whats_new_fix_back">"Geri önce tam ekran oynatıcıyı kapatır"</string>
     <string name="whats_new_fix_sd_card">"SD karttaki şarkılar, klasörünü seçtiğin anda görünür"</string>

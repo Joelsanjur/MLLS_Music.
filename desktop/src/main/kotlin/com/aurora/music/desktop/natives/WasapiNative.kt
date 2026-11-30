@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.natives
+package com.mlls.music.desktop.natives
 
 fun interface WasapiListener {
     fun onEvent(kind: Int, deviceId: String?, value: Long)

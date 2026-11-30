@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
 fun volumeGain(position: Float): Float {
     if (position.isNaN() || position <= 0f) return 0f

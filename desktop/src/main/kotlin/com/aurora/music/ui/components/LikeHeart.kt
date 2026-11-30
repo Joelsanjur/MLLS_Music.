@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -33,13 +33,13 @@ import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.LikeOption
-import com.aurora.music.data.LikedSource
-import com.aurora.music.data.likedSourcesId
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
+import com.mlls.music.R
+import com.mlls.music.data.LikeOption
+import com.mlls.music.data.LikedSource
+import com.mlls.music.data.likedSourcesId
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 

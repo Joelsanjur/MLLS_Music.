@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora diperbarui"</string>
+    <string name="whats_new_kicker">"MLLS Music diperbarui"</string>
     <string name="whats_new_title">"Yang baru"</string>
     <string name="whats_new_summary">"Fitur baru dan perbaikan. Sekitar satu menit."</string>
     <string name="whats_new_more">"+%1$d lainnya"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"Anda sudah terbaru"</string>
     <string name="whats_new_fixes">"Juga di pembaruan ini"</string>
     <string name="whats_new_show_setting">"Tampilkan yang baru setelah pembaruan"</string>
-    <string name="whats_new_show_setting_detail">"Tur singkat fitur baru saat Aurora diperbarui"</string>
+    <string name="whats_new_show_setting_detail">"Tur singkat fitur baru saat MLLS Music diperbarui"</string>
     <string name="whats_new_finish">"Mulai mendengarkan"</string>
     <string name="whats_new_progress">"Fitur %1$d dari %2$d"</string>
     <string name="whats_new_settings_summary">"Pembaruan sebelumnya dan tur pembaruan"</string>

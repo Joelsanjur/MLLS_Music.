@@ -17,9 +17,9 @@
     <string name="connect_preset">"Preset"</string>
     <string name="connect_sources_note">"Songs play from that device's own sources."</string>
     <string name="connect_reachable_at">"Reachable at"</string>
-    <string name="connect_none_found">"No other Aurora devices found. Turn on remote control there, then search again."</string>
-    <string name="connect_settings_title">"Aurora Connect"</string>
-    <string name="connect_settings_summary">"Control other Aurora devices or let them control this one"</string>
+    <string name="connect_none_found">"No other MLLS Music devices found. Turn on remote control there, then search again."</string>
+    <string name="connect_settings_title">"MLLS Music Connect"</string>
+    <string name="connect_settings_summary">"Control other MLLS Music devices or let them control this one"</string>
     <string name="connect_continue">"Continue"</string>
     <string name="connect_this_key">"This device's key: %1$s"</string>
     <string name="connect_settings_link">"Pairing code, addresses and devices"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"%1$s can't play these songs. Sign in to the same music service there."</string>
     <string name="connect_error_disabled">"Remote control is off on %1$s. Turn it on there."</string>
     <string name="connect_error_unpaired">"%1$s no longer accepts this device. Pair again."</string>
-    <string name="connect_error_unreachable">"Can't reach %1$s. Check that both are on the same network and Aurora is open there."</string>
+    <string name="connect_error_unreachable">"Can't reach %1$s. Check that both are on the same network and MLLS Music is open there."</string>
     <string name="connect_error_lost">"Lost the connection to %1$s."</string>
 </resources>

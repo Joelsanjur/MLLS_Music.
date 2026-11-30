@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -11,9 +11,9 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -26,20 +26,20 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.pressClickable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.AudioPrefs
-import com.aurora.music.data.DspMode
-import com.aurora.music.data.ProcessingRack
-import com.aurora.music.data.RackNodeKind
-import com.aurora.music.data.SignalPath
-import com.aurora.music.data.ir.*
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.playback.engine.SamplePrecision
-import com.aurora.music.util.writeAtomically
+import com.mlls.music.data.AudioPrefs
+import com.mlls.music.data.DspMode
+import com.mlls.music.data.ProcessingRack
+import com.mlls.music.data.RackNodeKind
+import com.mlls.music.data.SignalPath
+import com.mlls.music.data.ir.*
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.playback.engine.SamplePrecision
+import com.mlls.music.util.writeAtomically
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
@@ -189,7 +189,7 @@ fun ConvolutionLibraryScreen(contentPadding: PaddingValues, signalPath: StateFlo
         rename = null
         perform(appString(R.string.text_renaming_ir_4c7642)) { store.renameImpulse(entry.id, name).getOrThrow() }
     } }
-    delete?.let { entry -> AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) delete = null }, title = { AudioDialogTitle(appString(R.string.text_delete_137cdc, (entry.name))) },
+    delete?.let { entry -> AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) delete = null }, title = { AudioDialogTitle(appString(R.string.text_delete_137cdc, (entry.name))) },
         text = { Text(appString(R.string.text_removes_this_library_entry_selected_irs_and_saved_presets_stay_un_0fb84e)) },
         confirmButton = { TextButton(enabled = ready, onClick = { perform(appString(R.string.text_deleting_ir_794fb8)) {
             store.deleteImpulse(entry.id).getOrThrow()
@@ -300,7 +300,7 @@ private fun ImpulseDetails(entry: ImpulseLibraryEntry, enabled: Boolean, selecte
 @Composable
 private fun ImpulseNameDialog(initial: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     var name by remember { mutableStateOf(initial) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_rename_ir_350160)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_rename_ir_350160)) }, text = {
         OutlinedTextField(name, { name = it.take(80) }, label = { Text(appString(R.string.text_name_709a23)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
     }, confirmButton = { TextButton(enabled = name.isNotBlank(), onClick = { onSave(name.trim()) }) { Text(appString(R.string.text_save_efc007)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(appString(R.string.text_cancel_77dfd2)) } })

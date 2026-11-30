@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,18 +22,18 @@ import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material3.AlertDialog
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,15 +50,15 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.DspMode
-import com.aurora.music.data.ProcessingPreset
-import com.aurora.music.data.ProcessingPresetLibrary
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.util.writeAtomically
+import com.mlls.music.data.DspMode
+import com.mlls.music.data.ProcessingPreset
+import com.mlls.music.data.ProcessingPresetLibrary
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.util.writeAtomically
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -144,7 +144,7 @@ fun ProcessingPresetsScreen(
             SettingsTopBar(appString(R.string.text_saved_processing_presets_f22d4b), onBack)
             SettingsList(contentPadding, state = listState, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
-                    com.aurora.music.ui.theme.OutlinedButton(onClick = { showOutputBindings = true }, enabled = !busy,
+                    com.mlls.music.ui.theme.OutlinedButton(onClick = { showOutputBindings = true }, enabled = !busy,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).pointerHoverIcon(PointerIcon.Hand)) { Text(appString(R.string.text_output_presets_8523fd)) }
                 }
                 item {
@@ -263,7 +263,7 @@ fun ProcessingPresetsScreen(
         )
     }
     deleteTarget?.let { preset ->
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
             onDismissRequest = { deleteTarget = null },
             title = { AudioDialogTitle(appString(R.string.text_delete_preset_f004e2)) },
             text = { Text(appString(R.string.text_delete_your_current_audio_settings_will_stay_as_they_are_243d73, (preset.name))) },
@@ -349,7 +349,7 @@ private fun ProcessingPresetNameDialog(dialog: PresetNameDialog, onDismiss: () -
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     val title = when (dialog.mode) { PresetNameMode.SAVE -> appString(R.string.text_save_current_settings_0eaab9); PresetNameMode.RENAME -> appString(R.string.text_rename_preset_52abbe); PresetNameMode.DUPLICATE -> appString(R.string.text_duplicate_preset_27bc59) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = onDismiss,
         title = { AudioDialogTitle(title) },
         text = {

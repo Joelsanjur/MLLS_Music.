@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
@@ -17,7 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
-import com.aurora.music.ui.theme.AuroraRose
+import com.mlls.music.ui.theme.AuroraRose
 
 private val EqualizerEasing = CubicBezierEasing(0.58f, 0f, 0.42f, 1f)
 private val LoaderEasing = CubicBezierEasing(0.6f, 0f, 0.4f, 1f)

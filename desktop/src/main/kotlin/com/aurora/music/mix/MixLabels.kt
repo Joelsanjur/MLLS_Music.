@@ -1,7 +1,7 @@
-package com.aurora.music.mix
+package com.mlls.music.mix
 
-import com.aurora.music.R
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.localization.appString
 
 val FadeCurve.label: String get() = appString(when (this) {
     FadeCurve.SMOOTH -> R.string.text_smooth_7f93ca

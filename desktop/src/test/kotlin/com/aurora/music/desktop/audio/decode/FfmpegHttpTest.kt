@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.audio.decode
+package com.mlls.music.desktop.audio.decode
 
 import com.sun.net.httpserver.Headers
 import org.bytedeco.ffmpeg.global.avutil.AVERROR_HTTP_NOT_FOUND

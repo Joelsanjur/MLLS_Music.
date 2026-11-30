@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.library
+package com.mlls.music.ui.screens.library
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -6,7 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,7 +31,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,16 +46,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.ImportException
-import com.aurora.music.data.ImportFailure
-import com.aurora.music.data.ImportProgress
-import com.aurora.music.data.ImportResult
-import com.aurora.music.data.ImportSource
-import com.aurora.music.data.PlaylistImporter
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.R
+import com.mlls.music.data.ImportException
+import com.mlls.music.data.ImportFailure
+import com.mlls.music.data.ImportProgress
+import com.mlls.music.data.ImportResult
+import com.mlls.music.data.ImportSource
+import com.mlls.music.data.PlaylistImporter
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.Motion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -99,7 +99,7 @@ fun ImportPlaylistDialog(importer: PlaylistImporter, onOpen: (String) -> Unit, o
     }
     val done = result
 
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(done?.name ?: appString(R.string.import_title), fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {

@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
-import com.aurora.music.util.AppLog
+import com.mlls.music.util.AppLog
 import org.freedesktop.dbus.connections.impl.DBusConnection
 import org.freedesktop.dbus.connections.impl.DBusConnectionBuilder
 

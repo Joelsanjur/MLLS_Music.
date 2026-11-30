@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.visualizer
+package com.mlls.music.ui.screens.visualizer
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
-import com.aurora.music.playback.VisualizerController
+import com.mlls.music.playback.VisualizerController
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos

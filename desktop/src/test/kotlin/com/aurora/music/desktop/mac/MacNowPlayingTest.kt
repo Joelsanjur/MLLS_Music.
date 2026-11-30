@@ -1,9 +1,9 @@
-package com.aurora.music.desktop.mac
+package com.mlls.music.desktop.mac
 
-import com.aurora.music.desktop.natives.MediaSession
-import com.aurora.music.desktop.natives.SmtcRepeat
-import com.aurora.music.desktop.natives.SmtcStatus
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.natives.MediaSession
+import com.mlls.music.desktop.natives.SmtcRepeat
+import com.mlls.music.desktop.natives.SmtcStatus
+import com.mlls.music.desktop.platform.HostPlatform
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Test

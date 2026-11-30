@@ -2,10 +2,10 @@
 <resources>
     <string name="history_import_title">Importuj historię słuchania</string>
     <string name="history_import_summary">Odtworzenia z eksportów Spotify, Apple Music i YouTube Music</string>
-    <string name="history_import_intro">Poproś serwis o kopię swoich danych, a potem wybierz plik zip lub pliki, które od niego otrzymasz. Aurora dodaje dokładnie to, co zawiera eksport: nigdy nie zgaduje czasu odtwarzania, albumów, wykonawców ani miejsc.</string>
+    <string name="history_import_intro">Poproś serwis o kopię swoich danych, a potem wybierz plik zip lub pliki, które od niego otrzymasz. MLLS Music dodaje dokładnie to, co zawiera eksport: nigdy nie zgaduje czasu odtwarzania, albumów, wykonawców ani miejsc.</string>
     <string name="history_import_request">Poproś o swoje dane</string>
     <string name="history_import_spotify_steps">Na stronie prywatności Spotify poproś o „Extended streaming history” (wszystko od założenia konta, może to potrwać do 30 dni) lub „Account data” (mniej więcej ostatni rok, zwykle w ciągu 5 dni). Wybierz plik zip, który Spotify wyśle Ci e-mailem, albo znajdujące się w nim pliki Streaming_History_Audio lub StreamingHistory_music.</string>
-    <string name="history_import_apple_steps">Na privacy.apple.com wybierz „Request a copy of your data” i zaznacz „Apple Media Services information”. Wybierz plik zip, który przyśle Apple. Nowsze eksporty nie podają wykonawcy przy poszczególnych odtworzeniach, więc Aurora bierze go z dziennej listy utworów lub biblioteki z tego samego pliku zip, jeśli podają one dokładnie jednego; w przeciwnym razie odtworzenie pozostaje bez wykonawcy.</string>
+    <string name="history_import_apple_steps">Na privacy.apple.com wybierz „Request a copy of your data” i zaznacz „Apple Media Services information”. Wybierz plik zip, który przyśle Apple. Nowsze eksporty nie podają wykonawcy przy poszczególnych odtworzeniach, więc MLLS Music bierze go z dziennej listy utworów lub biblioteki z tego samego pliku zip, jeśli podają one dokładnie jednego; w przeciwnym razie odtworzenie pozostaje bez wykonawcy.</string>
     <string name="history_import_youtube_steps">W Google Takeout zaznacz tylko YouTube i YouTube Music, uwzględnij tylko historię i ustaw format historii na JSON. Wybierz plik zip z Takeout lub watch-history.json. Historia YouTube nie podaje czasu odtwarzania, więc te odtworzenia liczą się jako odtworzenia, ale nie dodają minut.</string>
     <string name="history_import_pick">Wybierz pliki</string>
     <string name="history_import_pick_hint">Plik zip, JSON, CSV lub HTML. Możesz wybrać kilka naraz.</string>
@@ -14,7 +14,7 @@
     <string name="history_import_saving">Importowanie…</string>
     <string name="history_import_preview_title">Gotowe do importu</string>
     <string name="history_import_range">%1$s – %2$s</string>
-    <string name="history_import_linked">Powiązane z utworami, które zna Aurora: %1$s</string>
+    <string name="history_import_linked">Powiązane z utworami, które zna MLLS Music: %1$s</string>
     <string name="history_import_unknown_time">Bez podanego czasu odtwarzania: %1$s. Liczą się jako odtworzenia, nie jako minuty.</string>
     <string name="history_import_unknown_artist">Bez wykonawcy w eksporcie: %1$s. Liczą się do utworów i albumów, nie do wykonawców.</string>
     <string name="history_import_left_out">Pominięte</string>
@@ -27,7 +27,7 @@
     <string name="history_import_record">%1$s · %2$s · zaimportowano %3$s</string>
     <string name="history_import_undo">Cofnij import</string>
     <string name="history_import_undo_title">Cofnąć ten import?</string>
-    <string name="history_import_undo_body">Spowoduje to usunięcie odtworzeń dodanych przez ten import. Odtworzenia zapisane przez aplikację Aurora i Twoje pozostałe importy zostaną zachowane.</string>
+    <string name="history_import_undo_body">Spowoduje to usunięcie odtworzeń dodanych przez ten import. Odtworzenia zapisane przez aplikację MLLS Music i Twoje pozostałe importy zostaną zachowane.</string>
     <string name="history_import_undone">Import cofnięty</string>
     <string name="history_import_insights_note">Szczegółowe statystyki są włączone, więc trafiają do nich też zaimportowane odtworzenia z podanym czasem trwania. Pora dnia pochodzi ze znaczników czasu samego eksportu; urządzenie, dźwięk i miejsca pozostają puste.</string>
     <string name="history_import_skip_podcast">Odcinki podcastów</string>
@@ -42,7 +42,7 @@
     <string name="history_import_skip_not_a_play">Zdarzenia, które nie są odtworzeniami</string>
     <string name="history_import_skip_duplicate">Występują dwa razy w tych plikach</string>
     <string name="history_import_skip_already">Już zaimportowane</string>
-    <string name="history_import_skip_aurora">Już w historii aplikacji Aurora</string>
+    <string name="history_import_skip_aurora">Już w historii aplikacji MLLS Music</string>
     <string name="history_import_skip_full">Powyżej limitu historii wynoszącego 250 000 odtworzeń</string>
     <string name="history_import_storage">Zaimportowana historia słuchania</string>
     <string name="history_import_manage">Zarządzaj</string>

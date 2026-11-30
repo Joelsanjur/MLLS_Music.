@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.youtube
+package com.mlls.music.ui.screens.youtube
 
 import androidx.compose.foundation.clickable
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,15 +52,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.R
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.desktop.youtube.YouTubeDownloader
-import com.aurora.music.desktop.youtube.YoutubeResolver
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.screens.settings.SettingsTopBar
+import com.mlls.music.R
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.desktop.youtube.YouTubeDownloader
+import com.mlls.music.desktop.youtube.YoutubeResolver
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.screens.settings.SettingsTopBar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -113,7 +113,7 @@ fun YouTubeDownloadScreen(contentPadding: PaddingValues, onBack: () -> Unit, onO
             placeholder = { Text(appString(R.string.youtube_download_search_hint)) },
             leadingIcon = { Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary) },
             singleLine = true,
-            shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(14.dp)),
+            shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(14.dp)),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { search() }),
             colors = TextFieldDefaults.colors(

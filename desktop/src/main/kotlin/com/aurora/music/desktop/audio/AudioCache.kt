@@ -1,13 +1,13 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.data.PlaybackSourceIdentity
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.cache.AudioCachePrefs
-import com.aurora.music.data.isRadio
-import com.aurora.music.data.rules.RuleSource
-import com.aurora.music.desktop.platform.desktopFileUri
-import com.aurora.music.model.Song
-import com.aurora.music.util.AppLog
+import com.mlls.music.data.PlaybackSourceIdentity
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.cache.AudioCachePrefs
+import com.mlls.music.data.isRadio
+import com.mlls.music.data.rules.RuleSource
+import com.mlls.music.desktop.platform.desktopFileUri
+import com.mlls.music.model.Song
+import com.mlls.music.util.AppLog
 import com.google.gson.Gson
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
@@ -107,8 +107,8 @@ class AudioCache(
     // record goes even when a player holds the audio open: without it the entry no longer counts as cached, and the
     // orphaned audio is swept on the next start
     fun forget(songId: String): kotlinx.coroutines.Job = scope.launch {
-        val id = com.aurora.music.data.stripMergeNamespace(songId)
-        fun same(recordId: String?) = recordId?.let { com.aurora.music.data.stripMergeNamespace(it) } == id
+        val id = com.mlls.music.data.stripMergeNamespace(songId)
+        fun same(recordId: String?) = recordId?.let { com.mlls.music.data.stripMergeNamespace(it) } == id
         downloads.values.filter { same(it.songId) }.forEach { it.cancel() }
         records().filter { (_, record) -> same(record.id) }.forEach { (key, _) ->
             File(root, "$key.$RECORD").delete()

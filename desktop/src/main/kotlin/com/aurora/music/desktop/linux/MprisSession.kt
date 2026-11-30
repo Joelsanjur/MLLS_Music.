@@ -1,9 +1,9 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
-import com.aurora.music.desktop.natives.MediaSession
-import com.aurora.music.desktop.natives.SmtcButton
-import com.aurora.music.desktop.natives.SmtcRepeat
-import com.aurora.music.desktop.natives.SmtcStatus
+import com.mlls.music.desktop.natives.MediaSession
+import com.mlls.music.desktop.natives.SmtcButton
+import com.mlls.music.desktop.natives.SmtcRepeat
+import com.mlls.music.desktop.natives.SmtcStatus
 import org.freedesktop.dbus.DBusPath
 import org.freedesktop.dbus.connections.impl.DBusConnection
 import org.freedesktop.dbus.interfaces.Properties

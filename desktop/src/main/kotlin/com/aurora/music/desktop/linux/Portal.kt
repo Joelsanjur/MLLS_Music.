@@ -1,7 +1,7 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
-import com.aurora.music.R
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.localization.appString
 import org.freedesktop.dbus.Struct
 import org.freedesktop.dbus.connections.impl.DBusConnection
 import org.freedesktop.dbus.types.UInt32

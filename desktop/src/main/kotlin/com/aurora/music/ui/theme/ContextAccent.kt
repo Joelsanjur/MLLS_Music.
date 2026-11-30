@@ -1,4 +1,4 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing

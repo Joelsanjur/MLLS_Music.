@@ -21,7 +21,7 @@
     <string name="whats_new_fix_glass">"Liquid Glass следует цвету акцента, панелям и макету плеера"</string>
     <string name="whats_new_fix_appearance">"«Оформление» разделено на «Темы», «Макеты», «Текст», «Плеер» и «Главная и медиатека»"</string>
     <string name="whats_new_fix_about">"Ссылки на сайт и Discord в разделе «Описание»"</string>
-    <string name="whats_new_fix_swipe">"Музыка продолжает играть, когда вы смахиваете Aurora"</string>
+    <string name="whats_new_fix_swipe">"Музыка продолжает играть, когда вы смахиваете MLLS Music"</string>
     <string name="whats_new_fix_open_player">"Уведомление и виджет открывают полноэкранный плеер"</string>
     <string name="whats_new_fix_back">"«Назад» сначала закрывает полноэкранный плеер"</string>
     <string name="whats_new_fix_sd_card">"Треки на SD-карте появляются, как только вы выберете их папку"</string>

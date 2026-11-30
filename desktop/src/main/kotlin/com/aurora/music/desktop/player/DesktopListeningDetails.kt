@@ -1,19 +1,19 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.AudioPrefs
-import com.aurora.music.data.DetailedListeningRecorder
-import com.aurora.music.data.DetailedPlaySink
-import com.aurora.music.data.DspMode
-import com.aurora.music.data.InsightsPrefs
-import com.aurora.music.data.PlayContext
-import com.aurora.music.data.PlayedTrack
-import com.aurora.music.data.ProcessingRack
-import com.aurora.music.desktop.audio.EngineState
-import com.aurora.music.desktop.audio.OutputInfo
+import com.mlls.music.data.AudioPrefs
+import com.mlls.music.data.DetailedListeningRecorder
+import com.mlls.music.data.DetailedPlaySink
+import com.mlls.music.data.DspMode
+import com.mlls.music.data.InsightsPrefs
+import com.mlls.music.data.PlayContext
+import com.mlls.music.data.PlayedTrack
+import com.mlls.music.data.ProcessingRack
+import com.mlls.music.desktop.audio.EngineState
+import com.mlls.music.desktop.audio.OutputInfo
 import java.util.Locale
 
 internal class DesktopListeningDetails(sink: DetailedPlaySink, platform: String,
-    private val location: (zone: Boolean, point: Boolean) -> Pair<String?, com.aurora.music.desktop.platform.LocationFix?> = { _, _ -> null to null }) {
+    private val location: (zone: Boolean, point: Boolean) -> Pair<String?, com.mlls.music.desktop.platform.LocationFix?> = { _, _ -> null to null }) {
     @Volatile var crossfadeMs = 0L
     private val recorder = DetailedListeningRecorder(sink, platform, crossfadeMs = { crossfadeMs })
     @Volatile var prefs = InsightsPrefs()

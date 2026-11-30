@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

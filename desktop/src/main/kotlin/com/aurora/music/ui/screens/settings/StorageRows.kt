@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.background
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,9 +21,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,15 +34,15 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.StorageUsage
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.StorageUsage
+import com.mlls.music.localization.appString
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.ui.text.style.TextOverflow
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 
 internal class StorageConfirm(val title: String, val message: String, val confirm: String, val action: () -> Unit)
 
@@ -148,7 +148,7 @@ internal fun StorageOverview(usage: StorageUsage, clearing: Boolean, notice: Str
 internal fun StorageConfirmDialog(request: StorageConfirm?, onDismiss: () -> Unit) {
     if (request == null) return
     AlertDialog(
-        containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+        containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
         onDismissRequest = onDismiss,
         title = { Text(request.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = { Text(request.message) },

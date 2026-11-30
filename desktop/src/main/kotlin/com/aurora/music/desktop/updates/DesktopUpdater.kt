@@ -1,10 +1,10 @@
-package com.aurora.music.desktop.updates
+package com.mlls.music.desktop.updates
 
-import com.aurora.music.R
-import com.aurora.music.data.updates.AppRelease
-import com.aurora.music.data.updates.AppVersion
-import com.aurora.music.data.updates.GitHubRelease
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.updates.AppRelease
+import com.mlls.music.data.updates.AppVersion
+import com.mlls.music.data.updates.GitHubRelease
+import com.mlls.music.localization.appString
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import kotlinx.coroutines.CancellationException

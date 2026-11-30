@@ -11,8 +11,8 @@
     <string name="followed_artists">"Obserwowani wykonawcy"</string>
     <string name="followed_artists_empty">"Tu pojawią się wykonawcy, których obserwujesz."</string>
     <string name="follows_move_title">"Obserwować w %1$s?"</string>
-    <string name="follows_move_body">"Aurora przechowała %1$s, gdy %2$s nie mogło. Obserwować ich teraz w %2$s?"</string>
+    <string name="follows_move_body">"MLLS Music przechowała %1$s, gdy %2$s nie mogło. Obserwować ich teraz w %2$s?"</string>
     <string name="follows_move_confirm">"Obserwuj"</string>
     <string name="follows_moved">"Obserwujesz w %2$s: %1$s"</string>
-    <string name="follows_move_left">"Jeszcze się nie udało: %1$s; na razie przechowuje ich Aurora"</string>
+    <string name="follows_move_left">"Jeszcze się nie udało: %1$s; na razie przechowuje ich MLLS Music"</string>
 </resources>

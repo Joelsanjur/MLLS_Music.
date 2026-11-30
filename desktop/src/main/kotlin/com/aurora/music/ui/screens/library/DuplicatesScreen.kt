@@ -1,11 +1,11 @@
-package com.aurora.music.ui.screens.library
+package com.mlls.music.ui.screens.library
 
-import com.aurora.music.localization.appPlural
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.fade
+import com.mlls.music.localization.appPlural
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.fade
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
@@ -41,19 +41,19 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.DuplicateGroup
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LottieLoader
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.model.accent
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.data.DuplicateGroup
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LottieLoader
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.model.accent
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 fun DuplicatesScreen(

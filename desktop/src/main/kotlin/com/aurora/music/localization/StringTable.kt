@@ -1,4 +1,4 @@
-package com.aurora.music.localization
+package com.mlls.music.localization
 
 import java.io.DataInputStream
 import java.util.Locale

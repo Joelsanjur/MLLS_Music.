@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"AI DJ"</string>
     <string name="ai_dj_card_hint">"気分を伝えてプレイリストを作成"</string>
-    <string name="ai_dj_intro">"気分やシーン、セットを言葉で伝えてください。Aurora がライブラリとソースから実在の曲を選びます。"</string>
+    <string name="ai_dj_intro">"気分やシーン、セットを言葉で伝えてください。MLLS Music がライブラリとソースから実在の曲を選びます。"</string>
     <string name="ai_dj_hint">"深夜のチルなセット、ボーカルなし、最後に盛り上げて"</string>
     <string name="ai_dj_example_night">"深夜のチル、ボーカルなし"</string>
     <string name="ai_dj_example_party">"1時間のノリのいい90年代パーティー"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"プレーヤーの AI ボタンを長押しして話しかけます。"</string>
     <string name="ai_dj_voice_model">"音声入力モデル"</string>
     <string name="ai_dj_voice_missing">"DJ に話しかけるためのオプションのダウンロード %1$s（Whisper base、MIT）。この端末で動作します。Wi-Fi のみ。"</string>
-    <string name="ai_dj_mic_denied">"リクエストを聞き取るには Aurora にマイクの許可が必要です。"</string>
+    <string name="ai_dj_mic_denied">"リクエストを聞き取るには MLLS Music にマイクの許可が必要です。"</string>
     <string name="ai_dj_control">"AI DJ コントロール。押すと入力、長押しで音声入力。"</string>
     <string name="ai_dj_speaker_model">"自然な DJ ボイス"</string>
     <string name="ai_dj_speaker_missing">"オプションのダウンロード %1$s（Supertonic 3）。システム音声の代わりに自然な DJ ボイスを使います。この端末で動作します。Wi-Fi のみ。"</string>

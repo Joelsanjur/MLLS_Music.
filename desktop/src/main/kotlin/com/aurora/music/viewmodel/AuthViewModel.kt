@@ -1,22 +1,22 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.auth.AccountAuthenticator
-import com.aurora.music.desktop.platform.WebCredentials
-import com.aurora.music.R
-import com.aurora.music.data.SoundCloudBackend
-import com.aurora.music.data.SpotifyWebBackend
-import com.aurora.music.data.SpotifyWebProfile
-import com.aurora.music.data.YouTubeMusicBackend
-import com.aurora.music.data.remote.SoundCloudClient
-import com.aurora.music.data.remote.SoundCloudWebSession
-import com.aurora.music.data.remote.YouTubeMusicClient
-import com.aurora.music.data.remote.YouTubeMusicWebSession
-import com.aurora.music.localization.appString
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.auth.AccountAuthenticator
+import com.mlls.music.desktop.platform.WebCredentials
+import com.mlls.music.R
+import com.mlls.music.data.SoundCloudBackend
+import com.mlls.music.data.SpotifyWebBackend
+import com.mlls.music.data.SpotifyWebProfile
+import com.mlls.music.data.YouTubeMusicBackend
+import com.mlls.music.data.remote.SoundCloudClient
+import com.mlls.music.data.remote.SoundCloudWebSession
+import com.mlls.music.data.remote.YouTubeMusicClient
+import com.mlls.music.data.remote.YouTubeMusicWebSession
+import com.mlls.music.localization.appString
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -98,12 +98,12 @@ class AuthViewModel(private val container: DesktopContainer) : ViewModel() {
 
     fun connectAppleMusic(webSession: String, onDone: () -> Unit = {}) = connectWeb(container.appleMusicCredentials, onDone,
         failure = R.string.apple_music_connect_failed) { save ->
-        val login = com.aurora.music.data.remote.AppleMusicWebSession.decode(webSession)
-        val client = com.aurora.music.data.remote.AppleMusicClient({ login }, container.http,
+        val login = com.mlls.music.data.remote.AppleMusicWebSession.decode(webSession)
+        val client = com.mlls.music.data.remote.AppleMusicClient({ login }, container.http,
             { container.settingsStore.appleMusicToken.first() }, { container.settingsStore.setAppleMusicToken(it) })
-        val profile = com.aurora.music.data.AppleMusicBackend.profile(client, login)
-        Session(com.aurora.music.data.remote.AppleMusicClient.WEB, profile.name, "",
-            save(com.aurora.music.data.remote.AppleMusicWebSession(login.userToken, profile.storefront).encode()),
+        val profile = com.mlls.music.data.AppleMusicBackend.profile(client, login)
+        Session(com.mlls.music.data.remote.AppleMusicClient.WEB, profile.name, "",
+            save(com.mlls.music.data.remote.AppleMusicWebSession(login.userToken, profile.storefront).encode()),
             ServerType.APPLE_MUSIC, userId = profile.userId, imageUrl = profile.imageUrl)
     }
 

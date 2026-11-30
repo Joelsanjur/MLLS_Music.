@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"الموسيقى الموجودة في المجلدات التي تختارها فقط"</string>
     <string name="local_folders_add">"إضافة مجلد"</string>
     <string name="local_folders_exclude">"استبعاد مجلد"</string>
-    <string name="local_folders_exclude_summary">"تُتخطّى المجلدات المستبعدة في الوضعين. تبقى الأغاني التي يحفظها Aurora في Music/Aurora ما لم تستبعد هذا المجلد نفسه."</string>
+    <string name="local_folders_exclude_summary">"تُتخطّى المجلدات المستبعدة في الوضعين. تبقى الأغاني التي يحفظها MLLS Music في Music/MLLS Music ما لم تستبعد هذا المجلد نفسه."</string>
     <string name="local_folders_unsupported">"اختر مجلدًا في مساحة تخزين الجهاز أو بطاقة SD."</string>
 </resources>

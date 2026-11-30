@@ -1,10 +1,10 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
-import com.aurora.music.localization.appPlural
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.localization.appPlural
+import com.mlls.music.ui.theme.paperClip
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -20,10 +20,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.Switch
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.FilledTonalButton
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Switch
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.FilledTonalButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,16 +42,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.mix.*
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.viewmodel.MixViewModel
+import com.mlls.music.mix.*
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.viewmodel.MixViewModel
 import java.util.Locale
 import kotlin.math.*
 import kotlinx.coroutines.launch
-import com.aurora.music.model.accent
+import com.mlls.music.model.accent
 
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
@@ -118,7 +118,7 @@ fun MixScreen(vm: MixViewModel, queue: List<Song>, onClose: () -> Unit) {
                             FilledIconButton(onClick = { if (active && playback.error == null) vm.toggle() else vm.play(position) }, enabled = project.clips.size >= 2 && !state.busy && !state.building,
                                 modifier = Modifier.size(56.dp).semantics { contentDescription = if (active && playback.playing) appString(R.string.text_pause_mix_cf2e8e) else appString(R.string.text_play_mix_7ae7ed) }) {
                                 if (active && playback.buffering) CircularProgressIndicator(Modifier.size(24.dp), color = LocalContentColor.current, strokeWidth = 2.dp)
-                                else com.aurora.music.ui.components.PlayPauseIcon(active && playback.playing, LocalContentColor.current, Modifier.size(24.dp))
+                                else com.mlls.music.ui.components.PlayPauseIcon(active && playback.playing, LocalContentColor.current, Modifier.size(24.dp))
                             }
                             IconButton(onClick = { vm.edit { it.copy(loop = !it.loop) } }) {
                                 Icon(Icons.Default.Repeat, appString(R.string.text_loop_mix_721c7e, (if (project.loop) appString(R.string.text_on_e0049a) else appString(R.string.text_off_e3de5a))), tint = if (project.loop) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -205,7 +205,7 @@ fun MixScreen(vm: MixViewModel, queue: List<Song>, onClose: () -> Unit) {
             }
         }
     }
-    if (autoConfirm) AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { autoConfirm = false }, title = { Text(appString(R.string.text_create_automatic_transitions_c31cb5)) },
+    if (autoConfirm) AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { autoConfirm = false }, title = { Text(appString(R.string.text_create_automatic_transitions_c31cb5)) },
         text = { Column {
             Text(appString(R.string.text_rebuild_timing_and_fades_from_sonic_analysis_keeping_track_order_bb56e7))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -213,7 +213,7 @@ fun MixScreen(vm: MixViewModel, queue: List<Song>, onClose: () -> Unit) {
             }
         } }, confirmButton = { TextButton(onClick = { autoConfirm = false; vm.autoMix() }) { Text(appString(R.string.text_create_transitions_47dcdf)) } },
         dismissButton = { TextButton(onClick = { autoConfirm = false }) { Text(appString(R.string.text_cancel_77dfd2)) } })
-    if (trackList) ModalBottomSheet(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { trackList = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    if (trackList) ModalBottomSheet(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { trackList = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Text(appString(R.string.text_mix_tracklist_a8a9ff), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(20.dp))
         LazyColumn(Modifier.fillMaxHeight(.8f)) {
             items(project.clips, key = { it.id }) { clip ->
@@ -224,7 +224,7 @@ fun MixScreen(vm: MixViewModel, queue: List<Song>, onClose: () -> Unit) {
             }
         }
     }
-    if (picker) ModalBottomSheet(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { picker = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    if (picker) ModalBottomSheet(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { picker = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(0.85f).padding(horizontal = 20.dp)) {
             Text(appString(R.string.text_add_to_your_mix_927f93), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -251,7 +251,7 @@ fun MixScreen(vm: MixViewModel, queue: List<Song>, onClose: () -> Unit) {
             }
         }
     }
-    if (saved) ModalBottomSheet(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { saved = false }) {
+    if (saved) ModalBottomSheet(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { saved = false }) {
         LazyColumn(contentPadding = PaddingValues(20.dp)) {
             item { Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(appString(R.string.text_your_mixes_7e74f6), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -265,7 +265,7 @@ fun MixScreen(vm: MixViewModel, queue: List<Song>, onClose: () -> Unit) {
             }
         }
     }
-    if (master) ModalBottomSheet(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { master = false }) {
+    if (master) ModalBottomSheet(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { master = false }) {
         Column(Modifier.padding(24.dp)) {
             Text(appString(R.string.text_master_controls_1c46ae), style = MaterialTheme.typography.titleLarge)
             ValueSlider(appString(R.string.text_master_level_2293c4), project.masterDb, -36f..0f, appString(R.string.text_db_e44622)) { value -> vm.edit { it.copy(masterDb = value) } }
@@ -281,16 +281,16 @@ fun MixScreen(vm: MixViewModel, queue: List<Song>, onClose: () -> Unit) {
     }
     if (rename) {
         var name by remember { mutableStateOf(project.name) }
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { rename = false }, title = { Text(appString(R.string.text_name_your_mix_039c07)) },
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { rename = false }, title = { Text(appString(R.string.text_name_your_mix_039c07)) },
             text = { OutlinedTextField(name, { name = it }, label = { Text(appString(R.string.text_mix_name_dff04e)) }, singleLine = true) },
             confirmButton = { TextButton(onClick = { vm.edit { it.copy(name = name) }; rename = false }) { Text(appString(R.string.text_done_e9b450)) } },
             dismissButton = { TextButton(onClick = { rename = false }) { Text(appString(R.string.text_cancel_77dfd2)) } })
     }
-    if (replace != null || newConfirm) AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { replace = null; newConfirm = false },
+    if (replace != null || newConfirm) AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { replace = null; newConfirm = false },
         title = { Text(appString(R.string.text_replace_unsaved_edits_8ff8f2)) }, text = { Text(appString(R.string.text_save_this_mix_first_if_you_want_to_keep_your_changes_655e48)) },
         confirmButton = { TextButton(onClick = { replace?.let(vm::open) ?: vm.newMix(); replace = null; newConfirm = false }) { Text(appString(R.string.text_replace_a7cf7b)) } },
         dismissButton = { TextButton(onClick = { replace = null; newConfirm = false }) { Text(appString(R.string.text_keep_editing_d4d9e3)) } })
-    delete?.let { mix -> AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { delete = null }, title = { Text(appString(R.string.text_delete_137cdc, (mix.name)), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+    delete?.let { mix -> AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { delete = null }, title = { Text(appString(R.string.text_delete_137cdc, (mix.name)), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = { Text(appString(R.string.text_this_removes_the_saved_mix_your_songs_stay_in_your_library_1951d2)) },
         confirmButton = { TextButton(onClick = { vm.delete(mix); delete = null }) { Text(appString(R.string.text_delete_f6fdbe), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton(onClick = { delete = null }) { Text(appString(R.string.text_cancel_77dfd2)) } }) }
@@ -320,7 +320,7 @@ private fun MixTimeline(project: MixProject, analyses: Map<String, MixAnalysis>,
             val analysis = analyses[clip.song.id]
             val audibleClip = remember(clip) { clip.copy(muted = false) }
             Column(Modifier.fillMaxWidth().paperClip(RoundedCornerShape(8.dp)).clickable { onSelect(clip.id) }.pointerHoverIcon(PointerIcon.Hand)
-                .then(if (clip.id == selected) Modifier.border(1.dp, color, com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(8.dp))) else Modifier)
+                .then(if (clip.id == selected) Modifier.border(1.dp, color, com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(8.dp))) else Modifier)
                 .padding(horizontal = 8.dp, vertical = 6.dp)) {
                 Text("${index + 1}  ${clip.song.title}${if (clip.muted) appString(R.string.text_muted_b6a778) else if (clip.solo) appString(R.string.text_solo_6d717d) else ""}",
                     style = MaterialTheme.typography.labelMedium, color = if (clip.id == selected) color else foreground,
@@ -361,7 +361,7 @@ private fun ClipEditor(clip: MixClip, project: MixProject, analyses: Map<String,
     onChange: (MixClip) -> Unit, onAnalyze: () -> Unit, onCancelAnalysis: () -> Unit, onRemove: () -> Unit,
     onPreview: () -> Unit, onTempoMatch: () -> Unit, onBars: (Int) -> Unit) {
     var tab by remember(clip.id) { mutableIntStateOf(0) }
-    Surface(shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(20.dp)), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+    Surface(shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(20.dp)), color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Artwork(clip.song.artworkUrl, MaterialTheme.colorScheme.primary, Modifier.size(56.dp), corner = 10.dp)
@@ -491,7 +491,7 @@ private fun ValueSlider(label: String, value: Float, range: ClosedFloatingPointR
     if (edit) {
         var text by remember { mutableStateOf(number(value, decimals)) }
         val parsed = text.replace(',', '.').toFloatOrNull()?.takeIf { it.isFinite() && it in range }
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { edit = false }, title = { Text(label) },
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { edit = false }, title = { Text(label) },
             text = { OutlinedTextField(text, { text = it }, singleLine = true, label = { Text(unit.ifBlank { appString(R.string.text_value_8dce17) }) },
                 supportingText = { Text(appString(R.string.text_to_e8d7f8, (number(range.start)), (number(range.endInclusive)))) },
                 isError = parsed == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)) },

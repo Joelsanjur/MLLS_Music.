@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -17,10 +17,10 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.FollowPlace
-import com.aurora.music.data.Follows
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.FollowPlace
+import com.mlls.music.data.Follows
+import com.mlls.music.localization.appString
 
 // an artist page's follow: service names where the follow lives, null keeps it in aurora, unknown while offline
 @Immutable
@@ -50,6 +50,6 @@ fun FollowButton(ui: FollowUi, onClick: () -> Unit, modifier: Modifier = Modifie
         Text(followLabel(ui), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     val padding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
-    if (ui.followed) com.aurora.music.ui.theme.FilledTonalButton(onClick, modifier, contentPadding = padding, content = content)
-    else com.aurora.music.ui.theme.OutlinedButton(onClick, modifier, contentPadding = padding, content = content)
+    if (ui.followed) com.mlls.music.ui.theme.FilledTonalButton(onClick, modifier, contentPadding = padding, content = content)
+    else com.mlls.music.ui.theme.OutlinedButton(onClick, modifier, contentPadding = padding, content = content)
 }

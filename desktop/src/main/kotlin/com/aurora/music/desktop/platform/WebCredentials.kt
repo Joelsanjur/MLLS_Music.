@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import com.sun.jna.platform.win32.Crypt32Util
 import java.io.File

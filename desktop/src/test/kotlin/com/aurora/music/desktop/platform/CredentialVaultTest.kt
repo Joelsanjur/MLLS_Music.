@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals

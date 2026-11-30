@@ -1,12 +1,12 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.CornerStyle
-import com.aurora.music.data.ThemeStyle
+import com.mlls.music.data.CornerStyle
+import com.mlls.music.data.ThemeStyle
 
 fun cornerScale(style: Int): Float = when (style) {
     CornerStyle.SHARP -> 0.15f

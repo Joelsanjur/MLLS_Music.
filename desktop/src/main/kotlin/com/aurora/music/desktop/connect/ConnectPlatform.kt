@@ -1,13 +1,13 @@
-package com.aurora.music.desktop.connect
+package com.mlls.music.desktop.connect
 
-import com.aurora.music.desktop.platform.WebCredentials
-import com.aurora.music.playback.network.endpoint.ControllerTrust
-import com.aurora.music.playback.network.endpoint.DiscoveredRenderer
-import com.aurora.music.playback.network.endpoint.EndpointAdvertiser
-import com.aurora.music.playback.network.endpoint.EndpointAddress
-import com.aurora.music.playback.network.endpoint.EndpointTls
-import com.aurora.music.playback.network.endpoint.PairedController
-import com.aurora.music.playback.network.endpoint.PairedRenderer
+import com.mlls.music.desktop.platform.WebCredentials
+import com.mlls.music.playback.network.endpoint.ControllerTrust
+import com.mlls.music.playback.network.endpoint.DiscoveredRenderer
+import com.mlls.music.playback.network.endpoint.EndpointAdvertiser
+import com.mlls.music.playback.network.endpoint.EndpointAddress
+import com.mlls.music.playback.network.endpoint.EndpointTls
+import com.mlls.music.playback.network.endpoint.PairedController
+import com.mlls.music.playback.network.endpoint.PairedRenderer
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -137,5 +137,5 @@ internal fun deviceName(): String {
     val host = System.getenv("COMPUTERNAME") ?: System.getenv("HOSTNAME")
         ?: runCatching { java.io.File("/proc/sys/kernel/hostname").readText().trim() }.getOrNull()?.takeIf { it.isNotEmpty() }
         ?: runCatching { InetAddress.getLocalHost().hostName }.getOrNull()
-    return "Aurora · ${host?.substringBefore('.')?.takeIf { it.isNotBlank() } ?: com.aurora.music.desktop.platform.HostPlatform.name}".take(64)
+    return "Aurora · ${host?.substringBefore('.')?.takeIf { it.isNotBlank() } ?: com.mlls.music.desktop.platform.HostPlatform.name}".take(64)
 }

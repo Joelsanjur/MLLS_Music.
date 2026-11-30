@@ -1,19 +1,19 @@
-package com.aurora.music.ui.screens.library
+package com.mlls.music.ui.screens.library
 
 import androidx.compose.material.icons.outlined.LibraryMusic
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.paperFrame
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperFrame
 import androidx.compose.material.icons.outlined.Album
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.PlayCircle
-import com.aurora.music.localization.localizedMediaType
-import com.aurora.music.ui.theme.fade
+import com.mlls.music.localization.localizedMediaType
+import com.mlls.music.ui.theme.fade
 
-import com.aurora.music.localization.appPlural
+import com.mlls.music.localization.appPlural
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -105,7 +105,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -146,36 +146,36 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.sp
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.model.LibraryFilter
-import com.aurora.music.model.LibraryLayout
-import com.aurora.music.model.LibrarySort
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.HoverTooltip
-import com.aurora.music.ui.components.AdaptiveShelf
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.components.PageSection
-import com.aurora.music.ui.components.SongListHeader
-import com.aurora.music.ui.components.SongRow
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.screenEnter
-import com.aurora.music.ui.theme.PressScaleIndication
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.util.accentFor
-import com.aurora.music.viewmodel.LibraryUiState
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.model.LibraryFilter
+import com.mlls.music.model.LibraryLayout
+import com.mlls.music.model.LibrarySort
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.HoverTooltip
+import com.mlls.music.ui.components.AdaptiveShelf
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.components.PageSection
+import com.mlls.music.ui.components.SongListHeader
+import com.mlls.music.ui.components.SongRow
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.screenEnter
+import com.mlls.music.ui.theme.PressScaleIndication
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.util.accentFor
+import com.mlls.music.viewmodel.LibraryUiState
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
-import com.aurora.music.data.accent
-import com.aurora.music.model.accent
-import com.aurora.music.model.label
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.data.accent
+import com.mlls.music.model.accent
+import com.mlls.music.model.label
+import com.mlls.music.ui.theme.themedCorner
 
 internal val LocalLibrarySelection = androidx.compose.runtime.compositionLocalOf<String?> { null }
 
@@ -261,7 +261,7 @@ fun LibraryScreen(
     currentSongId: String,
     isPlaying: Boolean,
     onFilter: (LibraryFilter) -> Unit,
-    onTabs: (com.aurora.music.data.LibraryTabs) -> Unit = {},
+    onTabs: (com.mlls.music.data.LibraryTabs) -> Unit = {},
     onSort: (LibrarySort) -> Unit,
     onToggleLayout: () -> Unit,
     onOpenDrawer: () -> Unit,
@@ -276,7 +276,7 @@ fun LibraryScreen(
     onOpenSearch: () -> Unit,
     onOpenMix: (() -> Unit)? = null,
     onCreatePlaylist: suspend (name: String, description: String, target: String?) -> Boolean,
-    playlistTargets: () -> List<com.aurora.music.data.PlaylistTarget> = { emptyList() },
+    playlistTargets: () -> List<com.mlls.music.data.PlaylistTarget> = { emptyList() },
     onSelectView: (String) -> Unit = {},
     onCreateSmart: () -> Unit,
     onEditSmart: (String) -> Unit,
@@ -295,7 +295,7 @@ fun LibraryScreen(
     onToggleLikeKind: (String, String) -> Unit,
     onDeletePlaylist: (String) -> Unit,
     canDownload: Boolean = true,
-    pins: List<com.aurora.music.data.Pin> = emptyList(),
+    pins: List<com.mlls.music.data.Pin> = emptyList(),
     onEditTags: ((Song) -> Unit)? = null,
     serverTagEditing: Boolean = false,
     onLoadMoreSongs: () -> Unit = {},
@@ -307,9 +307,9 @@ fun LibraryScreen(
     onSignIn: () -> Unit = {},
     sourceLabel: String = "",
     // every source's followed artists, one row each
-    followed: List<com.aurora.music.model.Artist> = emptyList(),
+    followed: List<com.mlls.music.model.Artist> = emptyList(),
     followedIds: Set<String> = emptySet(),
-    onToggleFollow: (com.aurora.music.model.Artist) -> Unit = {},
+    onToggleFollow: (com.mlls.music.model.Artist) -> Unit = {},
 ) {
     val gutter = LocalPageGutter.current
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -321,7 +321,7 @@ fun LibraryScreen(
     val tabPrefs = LocalUiPrefs.current.libraryTabs
     val visibleTabs = tabPrefs.visible.filter { canDownload || it != LibraryFilter.DOWNLOADED }.ifEmpty { listOf(LibraryFilter.ALL) }
     val pageLayout = LocalUiPrefs.current.pageLayout
-    val console = pageLayout == com.aurora.music.data.PageLayout.CONSOLE
+    val console = pageLayout == com.mlls.music.data.PageLayout.CONSOLE
     // console's pane of tabs needs the room classic's labelled tabs do
     val browser = console && !compact
     // a hidden tab never stays on screen; console's hub is the all tab, so that one always can
@@ -355,7 +355,7 @@ fun LibraryScreen(
             prompt = { prompt = it },
             folderOf = { id -> tree?.folderOf(id)?.id },
             isFollowed = { id -> id in followedIds },
-            onToggleFollow = { r -> onToggleFollow(com.aurora.music.model.Artist(r.id, r.title, r.art, 0)) },
+            onToggleFollow = { r -> onToggleFollow(com.mlls.music.model.Artist(r.id, r.title, r.art, 0)) },
         )
     }
     if (folderEdits != null) prompt?.let { FolderPromptDialog(it, tree, folderEdits) { prompt = null } }
@@ -380,11 +380,11 @@ fun LibraryScreen(
         }.joinToString("  ·  ")
         // each page layout brings its own header and tab control
         when (pageLayout) {
-            com.aurora.music.data.PageLayout.SPOTLIGHT -> LibrarySpotlightHeader(state, stats, paneWidth, compact, filter, sort, layout, canDownload, tabPrefs, visibleTabs,
+            com.mlls.music.data.PageLayout.SPOTLIGHT -> LibrarySpotlightHeader(state, stats, paneWidth, compact, filter, sort, layout, canDownload, tabPrefs, visibleTabs,
                 onFilter, onSort, onToggleLayout, onTabs, onSelectView, onOpenSearch, onOpenMix, onCreate = { showCreate = true })
-            com.aurora.music.data.PageLayout.CONSOLE -> LibraryConsoleHeader(state, sourceLabel, browser, paneWidth >= 1000.dp, filter, sort, layout, canDownload, tabPrefs,
+            com.mlls.music.data.PageLayout.CONSOLE -> LibraryConsoleHeader(state, sourceLabel, browser, paneWidth >= 1000.dp, filter, sort, layout, canDownload, tabPrefs,
                 onFilter, onSort, onToggleLayout, onTabs, onSelectView, onOpenSearch, onCreate = { showCreate = true })
-            com.aurora.music.data.PageLayout.DRIFT -> LibraryDriftHeader(state, stats, paneWidth, compact, filter, sort, layout, canDownload, tabPrefs, visibleTabs,
+            com.mlls.music.data.PageLayout.DRIFT -> LibraryDriftHeader(state, stats, paneWidth, compact, filter, sort, layout, canDownload, tabPrefs, visibleTabs,
                 onFilter, onSort, onToggleLayout, onTabs, onSelectView, onOpenSearch, onOpenMix, onCreate = { showCreate = true })
             else -> {
                 PageHeader(
@@ -416,26 +416,26 @@ fun LibraryScreen(
 
         if (state.loading && state.albums.isEmpty() && state.playlists.isEmpty() && state.songs.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                com.aurora.music.ui.components.LottieLoader(modifier = Modifier.size(72.dp))
+                com.mlls.music.ui.components.LottieLoader(modifier = Modifier.size(72.dp))
             }
             return@LibraryConsoleFrame
         }
 
         when (filter) {
             LibraryFilter.ALL -> when (pageLayout) {
-                com.aurora.music.data.PageLayout.SPOTLIGHT -> LibrarySpotlightAll(
+                com.mlls.music.data.PageLayout.SPOTLIGHT -> LibrarySpotlightAll(
                     state = state, pins = pins, width = paneWidth, compact = compact, bottom = bottom, cardMin = cardMin, actions = actions,
                     // a folder opens where the playlists tab shows it
                     tree = tree.takeIf { LibraryFilter.PLAYLISTS in visibleTabs },
                     tiles = collectionTiles(state, canDownload, onFilter, onOpenFolders, onOpenRadio, onOpenPodcasts, onOpenYouTubeDownload, onAiDj, aiDjDetail, followed.size, openFollowed),
                     onOpen = { row -> open(row); if (row.kind == "folder") onFilter(LibraryFilter.PLAYLISTS) }, onSignIn = onSignIn,
                 )
-                com.aurora.music.data.PageLayout.CONSOLE -> LibraryConsoleAll(
+                com.mlls.music.data.PageLayout.CONSOLE -> LibraryConsoleAll(
                     state = state, pins = pins, browser = browser, bottom = bottom, tabs = visibleTabs, actions = actions,
                     tree = tree.takeIf { LibraryFilter.PLAYLISTS in visibleTabs }, tiles = consoleTiles(), onFilter = onFilter,
                     onOpen = { row -> open(row); if (row.kind == "folder") onFilter(LibraryFilter.PLAYLISTS) }, onOpenMix = onOpenMix, onSignIn = onSignIn,
                 )
-                com.aurora.music.data.PageLayout.DRIFT -> LibraryDriftAll(
+                com.mlls.music.data.PageLayout.DRIFT -> LibraryDriftAll(
                     state = state, pins = pins, width = paneWidth, bottom = bottom, tabs = visibleTabs, actions = actions,
                     tree = tree.takeIf { LibraryFilter.PLAYLISTS in visibleTabs }, tiles = consoleTiles(), onFilter = onFilter,
                     onOpen = { row -> open(row); if (row.kind == "folder") onFilter(LibraryFilter.PLAYLISTS) }, onSignIn = onSignIn,
@@ -526,7 +526,7 @@ internal fun tabIcon(f: LibraryFilter): ImageVector = when (f) {
 
 // a merged library keeps each streaming catalogue in a view of its own
 @Composable
-private fun LibraryViewTabs(views: List<com.aurora.music.data.LibraryViewChoice>, selected: String, onSelect: (String) -> Unit) {
+private fun LibraryViewTabs(views: List<com.mlls.music.data.LibraryViewChoice>, selected: String, onSelect: (String) -> Unit) {
     val insets = LocalLibInsets.current
     LazyRow(
         Modifier.fillMaxWidth().height(48.dp),
@@ -558,9 +558,9 @@ private fun LibraryToolbar(
     onFilter: (LibraryFilter) -> Unit,
     onSort: (LibrarySort) -> Unit,
     onToggleLayout: () -> Unit,
-    tabs: com.aurora.music.data.LibraryTabs,
+    tabs: com.mlls.music.data.LibraryTabs,
     visibleTabs: List<LibraryFilter>,
-    onTabs: (com.aurora.music.data.LibraryTabs) -> Unit,
+    onTabs: (com.mlls.music.data.LibraryTabs) -> Unit,
 ) {
     val insets = LocalLibInsets.current
     Row(
@@ -589,7 +589,7 @@ private fun LibraryToolbar(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun LibraryTabsMenu(initial: com.aurora.music.data.LibraryTabs, canDownload: Boolean, onChange: (com.aurora.music.data.LibraryTabs) -> Unit) {
+internal fun LibraryTabsMenu(initial: com.mlls.music.data.LibraryTabs, canDownload: Boolean, onChange: (com.mlls.music.data.LibraryTabs) -> Unit) {
     var open by remember { mutableStateOf(false) }
     var tabs by remember(initial) { mutableStateOf(initial) }
     val label = appString(R.string.library_tabs_customize)
@@ -609,7 +609,7 @@ internal fun LibraryTabsMenu(initial: com.aurora.music.data.LibraryTabs, canDown
                 val shown = tabs.order.filter { canDownload || it != LibraryFilter.DOWNLOADED }
                 shown.forEachIndexed { i, tab ->
                     val visible = tab !in tabs.hidden
-                    fun update(next: com.aurora.music.data.LibraryTabs) { tabs = next; onChange(next) }
+                    fun update(next: com.mlls.music.data.LibraryTabs) { tabs = next; onChange(next) }
                     Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
                         androidx.compose.material3.Checkbox(checked = visible, onCheckedChange = { update(tabs.toggle(tab)) },
                             enabled = !visible || tabs.visible.count { canDownload || it != LibraryFilter.DOWNLOADED } > 1)
@@ -720,7 +720,7 @@ private fun LibTab(label: String, icon: ImageVector, selected: Boolean, iconOnly
 @Composable
 private fun AllOverview(
     state: LibraryUiState,
-    pins: List<com.aurora.music.data.Pin>,
+    pins: List<com.mlls.music.data.Pin>,
     canDownload: Boolean,
     compact: Boolean,
     bottom: Dp,
@@ -951,7 +951,7 @@ private fun SongsTab(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val accent = MaterialTheme.colorScheme.primary
-        val onAccent = if (com.aurora.music.ui.theme.isPaperTheme()) com.aurora.music.ui.theme.PaperTokens.ink else if (accent.luminance() > 0.6f) Color.Black else Color.White
+        val onAccent = if (com.mlls.music.ui.theme.isPaperTheme()) com.mlls.music.ui.theme.PaperTokens.ink else if (accent.luminance() > 0.6f) Color.Black else Color.White
         Row(
             Modifier.paperFrame(RoundedCornerShape(50), { background(Brush.horizontalGradient(listOf(accent, MaterialTheme.colorScheme.tertiary))) }, fill = accent)
                 .clickable(enabled = songs.isNotEmpty()) { onPlayAllSongs(false) }
@@ -1020,7 +1020,7 @@ private fun SongsTab(
             if (state.songsLoadingMore) {
                 item {
                     Box(Modifier.fillMaxWidth().padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
-                        com.aurora.music.ui.components.LottieLoader(modifier = Modifier.size(36.dp))
+                        com.mlls.music.ui.components.LottieLoader(modifier = Modifier.size(36.dp))
                     }
                 }
             }
@@ -1190,7 +1190,7 @@ private fun jumpIndex(titles: List<String>, c: Char): Int? {
 }
 
 private fun sortedSongs(songs: List<Song>, sort: LibrarySort, localPlayCounts: Map<String, Int>): List<Song> =
-    com.aurora.music.viewmodel.sortLibrarySongs(songs, sort, localPlayCounts)
+    com.mlls.music.viewmodel.sortLibrarySongs(songs, sort, localPlayCounts)
 
 internal fun kindLabel(kind: String): String = when (kind) {
     "album" -> appString(R.string.text_album_dfb4c9)
@@ -1199,7 +1199,7 @@ internal fun kindLabel(kind: String): String = when (kind) {
     else -> kind.replaceFirstChar { it.uppercase() }
 }
 
-internal fun albumRow(album: com.aurora.music.model.Album): LibRow {
+internal fun albumRow(album: com.mlls.music.model.Album): LibRow {
     val label = album.typeLabel.localizedMediaType()
     val year = album.year.takeIf { it > 0 }?.toString().orEmpty()
     return LibRow(
@@ -1210,21 +1210,21 @@ internal fun albumRow(album: com.aurora.music.model.Album): LibRow {
     )
 }
 
-internal fun artistRow(artist: com.aurora.music.model.Artist, albums: Int, plays: Int = 0, recency: Long = 0): LibRow = LibRow(
+internal fun artistRow(artist: com.mlls.music.model.Artist, albums: Int, plays: Int = 0, recency: Long = 0): LibRow = LibRow(
     artist.name, if (albums > 0) appPlural(R.plurals.album_count, albums) else appString(R.string.text_artist_6c3f3d), artist.imageUrl,
     accentFor(artist.id), artist.id, "artist", circle = true, sortPlayCount = plays, sortRecencySec = recency,
     detail = appString(R.string.text_artist_6c3f3d), cells = listOf(albums.takeIf { it > 0 }?.toString().orEmpty()),
 )
 
 // tree is the view's playlist folders; an open folder lists only what is filed in it, the top level leaves those out
-internal fun buildRows(state: LibraryUiState, filter: LibraryFilter, sort: LibrarySort, pins: List<com.aurora.music.data.Pin>,
-    tree: com.aurora.music.data.PlaylistFolder? = null, folder: com.aurora.music.data.PlaylistFolder? = null,
-    artists: List<com.aurora.music.model.Artist>? = null): List<LibRow> {
-    fun playlistRow(it: com.aurora.music.model.Playlist) = LibRow(
+internal fun buildRows(state: LibraryUiState, filter: LibraryFilter, sort: LibrarySort, pins: List<com.mlls.music.data.Pin>,
+    tree: com.mlls.music.data.PlaylistFolder? = null, folder: com.mlls.music.data.PlaylistFolder? = null,
+    artists: List<com.mlls.music.model.Artist>? = null): List<LibRow> {
+    fun playlistRow(it: com.mlls.music.model.Playlist) = LibRow(
         it.title, if (it.songCount < 0) appString(R.string.text_playlist_cd95b4) else appString(R.string.playlist_track_count, appPlural(R.plurals.track_count, (it.songCount))), it.coverUrl, it.accent, it.id, "playlist",
         detail = appString(R.string.text_playlist_cd95b4), cells = listOf(it.songCount.takeIf { n -> n >= 0 }?.toString().orEmpty()),
     )
-    fun folderRow(f: com.aurora.music.data.PlaylistFolder): LibRow {
+    fun folderRow(f: com.mlls.music.data.PlaylistFolder): LibRow {
         val count = f.playlistIds.size + f.nestedPlaylistIds().size
         return LibRow(f.name.ifBlank { appString(R.string.playlist_folder_untitled) }, appPlural(R.plurals.playlist_count, count), "", accentFor(f.id), f.id, "folder",
             detail = appString(R.string.playlist_folder), cells = listOf(count.toString()), icon = Icons.Filled.Folder)
@@ -1234,8 +1234,8 @@ internal fun buildRows(state: LibraryUiState, filter: LibraryFilter, sort: Libra
             val byId = state.playlists.associateBy { it.id }
             folder.entries.mapNotNull { entry ->
                 when (entry) {
-                    is com.aurora.music.data.PlaylistFolderEntry.Folder -> folderRow(entry.folder)
-                    is com.aurora.music.data.PlaylistFolderEntry.Item -> byId[entry.playlistId]?.let(::playlistRow)
+                    is com.mlls.music.data.PlaylistFolderEntry.Folder -> folderRow(entry.folder)
+                    is com.mlls.music.data.PlaylistFolderEntry.Item -> byId[entry.playlistId]?.let(::playlistRow)
                 }
             }
         } else {
@@ -1281,7 +1281,7 @@ internal fun buildRows(state: LibraryUiState, filter: LibraryFilter, sort: Libra
 
 @Composable
 private fun CreatePlaylistDialog(
-    targets: List<com.aurora.music.data.PlaylistTarget>,
+    targets: List<com.mlls.music.data.PlaylistTarget>,
     onCreate: suspend (name: String, description: String, target: String?) -> Boolean,
     onCreateSmart: () -> Unit,
     onImportM3u: () -> Unit,
@@ -1294,7 +1294,7 @@ private fun CreatePlaylistDialog(
     var saving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = { if (!saving) onDismiss() },
         title = { Text(appString(R.string.text_new_playlist_a5474a), fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
@@ -1473,7 +1473,7 @@ internal fun LibCard(row: LibRow, actions: LibActions, onClick: () -> Unit) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
             if (row.icon != null) IconTile(row.icon, Modifier.fillMaxSize())
             else Artwork(row.art, row.accent, Modifier.fillMaxSize(), corner = if (row.circle) 400.dp else 14.dp)
-            if (selected) Box(Modifier.matchParentSize().border(3.dp, MaterialTheme.colorScheme.primary, com.aurora.music.ui.theme.paperSquare(artShape(row))))
+            if (selected) Box(Modifier.matchParentSize().border(3.dp, MaterialTheme.colorScheme.primary, com.mlls.music.ui.theme.paperSquare(artShape(row))))
             if (row.badge.isNotBlank()) Badge(row.badge, Modifier.align(Alignment.TopStart))
             if (showActions) {
                 Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) {
@@ -1517,9 +1517,9 @@ internal fun LibCard(row: LibRow, actions: LibActions, onClick: () -> Unit) {
 // right-clicking liked songs picks which sources' likes to open when more than one has any
 @Composable
 internal fun ContextMenu(row: LibRow, actions: LibActions, onDismiss: () -> Unit) {
-    val likeMenu = com.aurora.music.ui.components.LocalLikeMenu.current
+    val likeMenu = com.mlls.music.ui.components.LocalLikeMenu.current
     val sources = remember { if (row.kind == "liked") likeMenu?.likedSources?.invoke().orEmpty() else emptyList() }
-    if (sources.size > 1) com.aurora.music.ui.components.LikedSourcesMenu(sources, onDismiss) { id -> onDismiss(); actions.onOpenLiked(id) }
+    if (sources.size > 1) com.mlls.music.ui.components.LikedSourcesMenu(sources, onDismiss) { id -> onDismiss(); actions.onOpenLiked(id) }
     else CollectionMenu(row, actions, expanded = true, onDismiss = onDismiss)
 }
 
@@ -1562,7 +1562,7 @@ internal fun CollectionMenu(row: LibRow, actions: LibActions, expanded: Boolean,
                 leadingIcon = { Icon(if (followed) Icons.Filled.PersonRemove else Icons.Filled.PersonAdd, null) },
             )
         } else if (!isVirtual && !isSmart) {
-            if (com.aurora.music.ui.components.LocalCanLike.current(row.id)) DropdownMenuItem(
+            if (com.mlls.music.ui.components.LocalCanLike.current(row.id)) DropdownMenuItem(
                 text = { Text(if (liked) appString(R.string.text_unlike_e4fc40) else appString(R.string.text_like_c7e02c)) },
                 onClick = { onDismiss(); actions.onToggleLike(row) },
                 leadingIcon = { Icon(if (liked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, null) },
@@ -1606,7 +1606,7 @@ private fun FolderMenu(id: String, name: String, actions: LibActions, expanded: 
 
 // the open folder's title bar inside the playlists tab; back goes up one level
 @Composable
-private fun FolderHeader(folder: com.aurora.music.data.PlaylistFolder, actions: LibActions, onBack: () -> Unit) {
+private fun FolderHeader(folder: com.mlls.music.data.PlaylistFolder, actions: LibActions, onBack: () -> Unit) {
     var menuOpen by remember { mutableStateOf(false) }
     val insets = LocalLibInsets.current
     Row(Modifier.fillMaxWidth().padding(start = insets.start, end = insets.end, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {

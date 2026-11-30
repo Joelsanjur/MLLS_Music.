@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.R
-import com.aurora.music.data.PlaybackCollectionIdentity
-import com.aurora.music.data.SignalPath
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.platform.DesktopSettings
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
+import com.mlls.music.R
+import com.mlls.music.data.PlaybackCollectionIdentity
+import com.mlls.music.data.SignalPath
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.platform.DesktopSettings
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -57,7 +57,7 @@ data class PlayerUiState(
 ) {
     val durationSec: Int get() = if (isLive) 0 else timelineDurationSec.takeIf { it > 0 } ?: current.durationSec
     val skipButtons: Boolean get() = longFormSkipButtons && !isMix && !isLive &&
-        com.aurora.music.data.LongForm.skips(current.id, maxOf(current.durationSec, durationSec), current.genre)
+        com.mlls.music.data.LongForm.skips(current.id, maxOf(current.durationSec, durationSec), current.genre)
     val progress: Float get() = if (durationSec == 0) 0f else (positionSec / durationSec).coerceIn(0f, 1f)
     val isCurrentLiked: Boolean get() = likedIds.contains(current.id)
     val hasTrack: Boolean get() = current.id.isNotEmpty()
@@ -79,7 +79,7 @@ interface PlayerController {
     val volume: StateFlow<Float>
     val signalPath: StateFlow<SignalPath> get() = IdleSignalPath
     val messages: Flow<String> get() = emptyFlow()
-    val video: StateFlow<com.aurora.music.desktop.video.VideoPlayer?> get() = kotlinx.coroutines.flow.MutableStateFlow(null)
+    val video: StateFlow<com.mlls.music.desktop.video.VideoPlayer?> get() = kotlinx.coroutines.flow.MutableStateFlow(null)
 
     fun requestMusicVideo(canvas: Boolean, onResult: (String) -> Unit) {}
     fun setVideoVisible(visible: Boolean) {}
@@ -95,7 +95,7 @@ interface PlayerController {
     fun shufflePlay(songs: List<Song>, collection: PlaybackCollectionIdentity? = null)
     fun startSonicRadio(seed: Song = state.value.current, onResult: (String) -> Unit = {})
     fun startAutoDj(seed: Song = state.value.current, onResult: (String) -> Unit = {})
-    val aiDj: com.aurora.music.ai.DjMode? get() = null
+    val aiDj: com.mlls.music.ai.DjMode? get() = null
     fun startAiDj(onResult: (String) -> Unit = {}) {}
     fun steerAiDj(text: String) {}
     fun switchAiDj() {}
@@ -130,9 +130,9 @@ interface PlayerController {
     fun refreshLikes(restart: Boolean = false)
     fun checkLiked(songs: List<Song>)
     fun toggleLike(id: String, kind: String = "song")
-    suspend fun likeOptions(song: Song): List<com.aurora.music.data.LikeOption> = emptyList()
-    suspend fun setLikedOn(song: Song, option: com.aurora.music.data.LikeOption, liked: Boolean): List<com.aurora.music.data.LikeOption> = emptyList()
-    fun likedSources(): List<com.aurora.music.data.LikedSource> = emptyList()
+    suspend fun likeOptions(song: Song): List<com.mlls.music.data.LikeOption> = emptyList()
+    suspend fun setLikedOn(song: Song, option: com.mlls.music.data.LikeOption, liked: Boolean): List<com.mlls.music.data.LikeOption> = emptyList()
+    fun likedSources(): List<com.mlls.music.data.LikedSource> = emptyList()
     fun setExpanded(value: Boolean)
     fun setSpeed(value: Float)
     fun resetSpeedPitch()

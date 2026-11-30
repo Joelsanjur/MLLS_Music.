@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.explore
+package com.mlls.music.ui.screens.explore
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -38,24 +38,24 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.ExploreCategory
-import com.aurora.music.data.ExploreData
-import com.aurora.music.data.HomeData
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.FeedSection
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.components.SectionHeader
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.data.ExploreCategory
+import com.mlls.music.data.ExploreData
+import com.mlls.music.data.HomeData
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.FeedSection
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.components.SectionHeader
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.ui.theme.themedCorner
 import kotlinx.coroutines.CancellationException
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudOff
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.pressClickable
 
 private sealed interface Loaded<out T> {
     data object Loading : Loaded<Nothing>

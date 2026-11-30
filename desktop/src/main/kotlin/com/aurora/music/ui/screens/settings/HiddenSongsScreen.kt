@@ -1,13 +1,13 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,11 +17,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.VisibilityOff
-import com.aurora.music.ui.components.EmptyState
+import com.mlls.music.ui.components.EmptyState
 
 @Composable
 fun HiddenSongsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
-    val store = com.aurora.music.desktop.ui.LocalDesktopContainer.current.settingsStore
+    val store = com.mlls.music.desktop.ui.LocalDesktopContainer.current.settingsStore
     val hidden by store.hiddenSongs.collectAsStateWithLifecycle(initialValue = emptyList())
     val blocked by store.blockedArtists.collectAsStateWithLifecycle(initialValue = emptyList())
     val scope = rememberCoroutineScope()

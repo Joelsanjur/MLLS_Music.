@@ -2,7 +2,7 @@
 <resources>
     <string name="storage_description">다운로드, 캐시, 분석 및 기록</string>
     <string name="storage_summary">%1$s 사용 중 · 다운로드, 캐시 및 기록</string>
-    <string name="storage_used">Aurora 사용량 %1$s</string>
+    <string name="storage_used">MLLS Music 사용량 %1$s</string>
     <string name="storage_free">이 기기의 여유 공간 %1$s</string>
     <string name="storage_measuring">저장공간 측정 중…</string>
     <string name="storage_part_downloads">다운로드</string>

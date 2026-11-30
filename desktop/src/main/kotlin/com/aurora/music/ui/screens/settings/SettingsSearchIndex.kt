@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.R
-import com.aurora.music.navigation.Routes
+import com.mlls.music.R
+import com.mlls.music.navigation.Routes
 
 // every settings row by its title and description and the page it lives on, null being the main settings page
 // SettingsSearchIndexTest in core fails when a settings row is added without an entry here

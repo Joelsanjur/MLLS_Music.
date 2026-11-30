@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.radio
+package com.mlls.music.ui.screens.radio
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -40,7 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -57,19 +57,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.aurora.music.data.RadioStation
-import com.aurora.music.data.toSong
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.util.accentFor
-import com.aurora.music.viewmodel.RadioViewModel
+import com.mlls.music.data.RadioStation
+import com.mlls.music.data.toSong
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.util.accentFor
+import com.mlls.music.viewmodel.RadioViewModel
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.Motion
 
 private val GENRE_TAGS = listOf(
     "pop", "rock", "jazz", "classical", "news", "electronic", "hip hop",
@@ -82,7 +82,7 @@ fun RadioScreen(
     onBack: () -> Unit,
     onPlay: (Song) -> Unit,
 ) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val vm: RadioViewModel = viewModel { RadioViewModel(container) }
     val state by vm.state.collectAsStateWithLifecycle()
     val favorites by vm.favorites.collectAsStateWithLifecycle()
@@ -127,7 +127,7 @@ fun RadioScreen(
                 placeholder = { Text(appString(R.string.text_search_radio_stations_be278b)) },
                 leadingIcon = { Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary) },
                 singleLine = true,
-                shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(14.dp)),
+                shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(14.dp)),
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -262,7 +262,7 @@ private fun StationRow(
 private fun AddStreamDialog(onAdd: (String, String) -> Unit, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var url by remember { mutableStateOf("") }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = onDismiss,
         title = { Text(appString(R.string.text_add_radio_stream_48fecc), fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {

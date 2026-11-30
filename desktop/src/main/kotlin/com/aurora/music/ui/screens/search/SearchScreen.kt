@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.search
+package com.mlls.music.ui.screens.search
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -88,41 +88,41 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.PageLayout
-import com.aurora.music.data.SearchResults
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.localizedMediaType
-import com.aurora.music.model.Album
-import com.aurora.music.model.Artist
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.AdaptiveShelf
-import com.aurora.music.ui.components.AlbumCard
-import com.aurora.music.ui.components.ArtistCircle
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LottieLoader
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.components.PageSection
-import com.aurora.music.ui.components.PlaylistCard
-import com.aurora.music.ui.components.SectionHeader
-import com.aurora.music.ui.components.SongListHeader
-import com.aurora.music.ui.components.SongRow
-import com.aurora.music.ui.components.shelfColumns
-import com.aurora.music.ui.components.shelfItemWidth
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.isPaperTheme
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.util.accentFor
-import com.aurora.music.viewmodel.SearchUiState
+import com.mlls.music.data.PageLayout
+import com.mlls.music.data.SearchResults
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.localizedMediaType
+import com.mlls.music.model.Album
+import com.mlls.music.model.Artist
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.AdaptiveShelf
+import com.mlls.music.ui.components.AlbumCard
+import com.mlls.music.ui.components.ArtistCircle
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LottieLoader
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.components.PageSection
+import com.mlls.music.ui.components.PlaylistCard
+import com.mlls.music.ui.components.SectionHeader
+import com.mlls.music.ui.components.SongListHeader
+import com.mlls.music.ui.components.SongRow
+import com.mlls.music.ui.components.shelfColumns
+import com.mlls.music.ui.components.shelfItemWidth
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.isPaperTheme
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.util.accentFor
+import com.mlls.music.viewmodel.SearchUiState
 import kotlin.math.roundToInt
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 internal enum class Pane { ERROR, HINT, RECENTS, LOADING, NONE, RESULTS }
 
@@ -329,7 +329,7 @@ fun SearchScreen(
                         .clickable { onQuery("") }.pointerHoverIcon(PointerIcon.Hand).padding(7.dp))
                 }),
                 singleLine = true,
-                shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp))),
+                shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp))),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { onCommitSearch() }),
                 colors = TextFieldDefaults.colors(
@@ -674,7 +674,7 @@ internal fun TopRow(card: @Composable () -> Unit, list: @Composable () -> Unit) 
 
 @Composable
 private fun TopResultCard(hit: TopHit, onOpen: () -> Unit, onPlay: (() -> Unit)?) {
-    val shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(24.dp)))
+    val shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(24.dp)))
     Box(
         Modifier.fillMaxSize().auroraPanel(shape)
             .background(Brush.linearGradient(listOf(Color.Transparent, hit.accent.copy(alpha = 0.18f))))

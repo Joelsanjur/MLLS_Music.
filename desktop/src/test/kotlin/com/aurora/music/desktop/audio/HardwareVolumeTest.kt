@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
 import org.junit.After
 import org.junit.Assert.assertEquals

@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.data.DetailedPlay
-import com.aurora.music.data.JsonLinesDetailedListeningStore
-import com.aurora.music.data.Place
-import com.aurora.music.data.PlaceZones
-import com.aurora.music.data.PlayContext
-import com.aurora.music.data.PlayedTrack
+import com.mlls.music.data.DetailedPlay
+import com.mlls.music.data.JsonLinesDetailedListeningStore
+import com.mlls.music.data.Place
+import com.mlls.music.data.PlaceZones
+import com.mlls.music.data.PlayContext
+import com.mlls.music.data.PlayedTrack
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

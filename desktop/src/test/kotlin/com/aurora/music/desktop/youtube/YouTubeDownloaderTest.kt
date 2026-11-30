@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.youtube
+package com.mlls.music.desktop.youtube
 
-import com.aurora.music.data.YouTubeAudioOption
-import com.aurora.music.data.YouTubeDownloadFormat
-import com.aurora.music.data.YouTubeDownloadPrefs
-import com.aurora.music.data.YouTubeTrackTags
-import com.aurora.music.desktop.audio.decode.FfmpegInput
-import com.aurora.music.desktop.audio.decode.HttpOptions
-import com.aurora.music.desktop.audio.decode.encodedTone
+import com.mlls.music.data.YouTubeAudioOption
+import com.mlls.music.data.YouTubeDownloadFormat
+import com.mlls.music.data.YouTubeDownloadPrefs
+import com.mlls.music.data.YouTubeTrackTags
+import com.mlls.music.desktop.audio.decode.FfmpegInput
+import com.mlls.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.desktop.audio.decode.encodedTone
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

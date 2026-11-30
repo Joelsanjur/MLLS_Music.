@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.audio.decode
+package com.mlls.music.desktop.audio.decode
 
-import com.aurora.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.platform.DesktopPaths
 import org.bytedeco.ffmpeg.global.avcodec
 import org.bytedeco.ffmpeg.global.avformat
 import org.bytedeco.ffmpeg.global.avutil

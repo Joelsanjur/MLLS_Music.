@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.web
+package com.mlls.music.desktop.web
 
-import com.aurora.music.data.remote.SoundCloudBrowser
-import com.aurora.music.data.remote.SoundCloudWebSession
-import com.aurora.music.util.AppLog
+import com.mlls.music.data.remote.SoundCloudBrowser
+import com.mlls.music.data.remote.SoundCloudWebSession
+import com.mlls.music.util.AppLog
 import com.google.gson.Gson
 import com.google.gson.JsonParser
 import kotlinx.coroutines.CompletableDeferred

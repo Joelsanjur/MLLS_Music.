@@ -1,15 +1,15 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.PlaybackReport
-import com.aurora.music.data.PlaybackReportState
-import com.aurora.music.data.PlaybackReportTarget
-import com.aurora.music.desktop.audio.EngineEvent
-import com.aurora.music.desktop.audio.EnginePhase
-import com.aurora.music.desktop.audio.EngineState
-import com.aurora.music.desktop.audio.TransitionReason
-import com.aurora.music.model.Song
-import com.aurora.music.playback.PlaybackReportSnapshot
-import com.aurora.music.playback.PlaybackReportTracker
+import com.mlls.music.data.PlaybackReport
+import com.mlls.music.data.PlaybackReportState
+import com.mlls.music.data.PlaybackReportTarget
+import com.mlls.music.desktop.audio.EngineEvent
+import com.mlls.music.desktop.audio.EnginePhase
+import com.mlls.music.desktop.audio.EngineState
+import com.mlls.music.desktop.audio.TransitionReason
+import com.mlls.music.model.Song
+import com.mlls.music.playback.PlaybackReportSnapshot
+import com.mlls.music.playback.PlaybackReportTracker
 
 internal class PlaybackReporting(
     targetFor: (Song) -> PlaybackReportTarget?,

@@ -17,9 +17,9 @@
     <string name="connect_preset">"⁧پری سیٹ⁩"</string>
     <string name="connect_sources_note">"⁧گانے اس آلے کے اپنے ذرائع سے چلتے ہیں۔⁩"</string>
     <string name="connect_reachable_at">"⁧یہاں دستیاب⁩"</string>
-    <string name="connect_none_found">"⁧کوئی دوسرا Aurora آلہ نہیں ملا۔ وہاں ریموٹ کنٹرول آن کریں، پھر دوبارہ تلاش کریں۔⁩"</string>
-    <string name="connect_settings_title">"⁧Aurora Connect⁩"</string>
-    <string name="connect_settings_summary">"⁧دوسرے Aurora آلات کو کنٹرول کریں یا انہیں اس آلے کو کنٹرول کرنے دیں⁩"</string>
+    <string name="connect_none_found">"⁧کوئی دوسرا MLLS Music آلہ نہیں ملا۔ وہاں ریموٹ کنٹرول آن کریں، پھر دوبارہ تلاش کریں۔⁩"</string>
+    <string name="connect_settings_title">"⁧MLLS Music Connect⁩"</string>
+    <string name="connect_settings_summary">"⁧دوسرے MLLS Music آلات کو کنٹرول کریں یا انہیں اس آلے کو کنٹرول کرنے دیں⁩"</string>
     <string name="connect_continue">"⁧جاری رکھیں⁩"</string>
     <string name="connect_this_key">"⁧اس آلے کی کلید: %1$s⁩"</string>
     <string name="connect_settings_link">"⁧جوڑنے کا کوڈ، پتے اور آلات⁩"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"⁧%1$s یہ گانے نہیں چلا سکتا۔ وہاں اسی موسیقی سروس میں سائن ان کریں۔⁩"</string>
     <string name="connect_error_disabled">"⁧%1$s پر ریموٹ کنٹرول بند ہے۔ اسے وہاں آن کریں۔⁩"</string>
     <string name="connect_error_unpaired">"⁧%1$s اب اس آلے کو قبول نہیں کرتا۔ دوبارہ جوڑیں۔⁩"</string>
-    <string name="connect_error_unreachable">"⁧%1$s تک رسائی نہیں ہو رہی۔ دیکھیں کہ دونوں ایک ہی نیٹ ورک پر ہوں اور وہاں Aurora کھلا ہو۔⁩"</string>
+    <string name="connect_error_unreachable">"⁧%1$s تک رسائی نہیں ہو رہی۔ دیکھیں کہ دونوں ایک ہی نیٹ ورک پر ہوں اور وہاں MLLS Music کھلا ہو۔⁩"</string>
     <string name="connect_error_lost">"⁧%1$s سے رابطہ ٹوٹ گیا۔⁩"</string>
 </resources>

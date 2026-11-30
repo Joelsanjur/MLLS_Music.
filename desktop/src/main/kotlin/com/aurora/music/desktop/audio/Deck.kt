@@ -1,13 +1,13 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.audio.decode.AudioTags
-import com.aurora.music.desktop.audio.decode.FfmpegDecoder
-import com.aurora.music.desktop.audio.decode.SampleKind
-import com.aurora.music.desktop.audio.decode.StreamInfo
-import com.aurora.music.playback.PcmLevelMeter
-import com.aurora.music.playback.chain.ChainFormat
-import com.aurora.music.playback.chain.DspChain
-import com.aurora.music.playback.engine.SamplePrecision
+import com.mlls.music.desktop.audio.decode.AudioTags
+import com.mlls.music.desktop.audio.decode.FfmpegDecoder
+import com.mlls.music.desktop.audio.decode.SampleKind
+import com.mlls.music.desktop.audio.decode.StreamInfo
+import com.mlls.music.playback.PcmLevelMeter
+import com.mlls.music.playback.chain.ChainFormat
+import com.mlls.music.playback.chain.DspChain
+import com.mlls.music.playback.engine.SamplePrecision
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean

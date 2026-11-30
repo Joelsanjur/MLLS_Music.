@@ -1,4 +1,4 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -23,11 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
-import com.aurora.music.data.AccentMode
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.util.rememberDominantColor
+import com.mlls.music.data.AccentMode
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.util.rememberDominantColor
 
 private val DarkColors = darkColorScheme(
     primary = AuroraRose,

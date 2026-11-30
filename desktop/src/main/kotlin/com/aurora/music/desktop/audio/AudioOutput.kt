@@ -1,14 +1,14 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.AudioDevices
-import com.aurora.music.desktop.natives.DeviceEvent
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.natives.OutputStatus
-import com.aurora.music.desktop.natives.SystemNative
-import com.aurora.music.desktop.natives.WasapiNative
-import com.aurora.music.desktop.natives.WasapiOutput
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.AudioDevices
+import com.mlls.music.desktop.natives.DeviceEvent
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.natives.OutputStatus
+import com.mlls.music.desktop.natives.SystemNative
+import com.mlls.music.desktop.natives.WasapiNative
+import com.mlls.music.desktop.natives.WasapiOutput
+import com.mlls.music.desktop.platform.HostPlatform
 
 interface AudioOutput : AutoCloseable {
     val id: Long

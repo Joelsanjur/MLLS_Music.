@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora がアップデートされました"</string>
+    <string name="whats_new_kicker">"MLLS Music がアップデートされました"</string>
     <string name="whats_new_title">"新機能"</string>
     <string name="whats_new_summary">"新機能と修正点です。1 分ほどで見終わります。"</string>
     <string name="whats_new_more">"ほか %1$d 件"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"最新の状態です"</string>
     <string name="whats_new_fixes">"このアップデートのその他の変更"</string>
     <string name="whats_new_show_setting">"アップデート後に新機能を表示"</string>
-    <string name="whats_new_show_setting_detail">"Aurora のアップデート時に新機能を短く紹介します"</string>
+    <string name="whats_new_show_setting_detail">"MLLS Music のアップデート時に新機能を短く紹介します"</string>
     <string name="whats_new_finish">"聴き始める"</string>
     <string name="whats_new_progress">"機能 %1$d / %2$d"</string>
     <string name="whats_new_settings_summary">"過去のアップデートと新機能ツアー"</string>

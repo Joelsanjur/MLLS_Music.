@@ -1,10 +1,10 @@
-package com.aurora.music.ui.settings.general
+package com.mlls.music.ui.settings.general
 
-import com.aurora.music.navigation.NavMenu
-import com.aurora.music.navigation.NavPlacement
-import com.aurora.music.navigation.Routes
-import com.aurora.music.navigation.topLevelDestinations
-import com.aurora.music.ui.screens.settings.SettingsDestinations
+import com.mlls.music.navigation.NavMenu
+import com.mlls.music.navigation.NavPlacement
+import com.mlls.music.navigation.Routes
+import com.mlls.music.navigation.topLevelDestinations
+import com.mlls.music.ui.screens.settings.SettingsDestinations
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

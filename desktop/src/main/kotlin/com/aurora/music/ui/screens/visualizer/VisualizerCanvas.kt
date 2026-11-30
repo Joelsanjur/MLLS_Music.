@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.visualizer
+package com.mlls.music.ui.screens.visualizer
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
@@ -9,9 +9,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import com.aurora.music.data.VisualizerPrefs
-import com.aurora.music.data.VisualizerStyle
-import com.aurora.music.playback.VisualizerController
+import com.mlls.music.data.VisualizerPrefs
+import com.mlls.music.data.VisualizerStyle
+import com.mlls.music.playback.VisualizerController
 
 @Composable
 fun VisualizerCanvas(

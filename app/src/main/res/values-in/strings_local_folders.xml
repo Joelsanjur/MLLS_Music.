@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Hanya musik di dalam folder yang kamu pilih"</string>
     <string name="local_folders_add">"Tambah folder"</string>
     <string name="local_folders_exclude">"Kecualikan folder"</string>
-    <string name="local_folders_exclude_summary">"Folder yang dikecualikan dilewati di kedua mode. Lagu yang disimpan Aurora di Music/Aurora tetap ada kecuali kamu mengecualikan folder itu sendiri."</string>
+    <string name="local_folders_exclude_summary">"Folder yang dikecualikan dilewati di kedua mode. Lagu yang disimpan MLLS Music di Music/MLLS Music tetap ada kecuali kamu mengecualikan folder itu sendiri."</string>
     <string name="local_folders_unsupported">"Pilih folder di penyimpanan perangkat atau kartu SD."</string>
 </resources>

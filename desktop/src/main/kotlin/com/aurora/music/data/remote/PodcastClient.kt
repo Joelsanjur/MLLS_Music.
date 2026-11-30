@@ -1,7 +1,7 @@
-package com.aurora.music.data.remote
+package com.mlls.music.data.remote
 
-import com.aurora.music.data.Podcast
-import com.aurora.music.data.PodcastEpisode
+import com.mlls.music.data.Podcast
+import com.mlls.music.data.PodcastEpisode
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import kotlinx.coroutines.Dispatchers

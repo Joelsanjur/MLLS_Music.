@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,13 +27,13 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.TextFields
-import com.aurora.music.navigation.Routes
+import com.mlls.music.navigation.Routes
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -54,30 +54,30 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.AccentMode
-import com.aurora.music.data.AppTypeface
-import com.aurora.music.data.CornerStyle
-import com.aurora.music.data.HomeSection
-import com.aurora.music.data.SeekStyle
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.data.TabletSetting
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.desktop.ui.LocalBackdropAvailable
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.ui.theme.AccentPresets
-import com.aurora.music.ui.theme.GlassLook
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.ThemeIdentities
-import com.aurora.music.ui.theme.ThemeIdentity
-import com.aurora.music.ui.theme.accentSeed
-import com.aurora.music.ui.theme.auroraBackdrop
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.auroraShapes
-import com.aurora.music.ui.theme.auroraFontFamily
-import com.aurora.music.ui.theme.auroraTypography
-import com.aurora.music.ui.theme.styleColorScheme
+import com.mlls.music.data.AccentMode
+import com.mlls.music.data.AppTypeface
+import com.mlls.music.data.CornerStyle
+import com.mlls.music.data.HomeSection
+import com.mlls.music.data.SeekStyle
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.data.TabletSetting
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.ui.LocalBackdropAvailable
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.ui.theme.AccentPresets
+import com.mlls.music.ui.theme.GlassLook
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.ThemeIdentities
+import com.mlls.music.ui.theme.ThemeIdentity
+import com.mlls.music.ui.theme.accentSeed
+import com.mlls.music.ui.theme.auroraBackdrop
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.auroraShapes
+import com.mlls.music.ui.theme.auroraFontFamily
+import com.mlls.music.ui.theme.auroraTypography
+import com.mlls.music.ui.theme.styleColorScheme
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -90,9 +90,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.PressScaleIndication
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.PressScaleIndication
+import com.mlls.music.ui.theme.pressClickable
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -100,7 +100,7 @@ import kotlin.math.roundToInt
 fun AppearanceScreen(contentPadding: PaddingValues, onBack: () -> Unit, page: String = Routes.SETTINGS_APPEARANCE, onOpen: (String) -> Unit = {}) {
     val desktopSettings = LocalDesktopContainer.current.desktopSettings
     val store = LocalDesktopContainer.current.settingsStore
-    val prefs by store.uiPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.ui.theme.LocalUiPrefs.current)
+    val prefs by store.uiPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.ui.theme.LocalUiPrefs.current)
     val followPlaying by desktopSettings.accentFollowsPlaying.collectAsStateWithLifecycle(initialValue = false)
     val translucentWindow by desktopSettings.translucentWindow.collectAsStateWithLifecycle(initialValue = true)
     val backdropAvailable = LocalBackdropAvailable.current
@@ -538,7 +538,7 @@ private fun AccentPresetGrid(selected: Int, onSelect: (Int) -> Unit) {
                     Box(
                         Modifier.weight(1f).height(56.dp).paperClip(RoundedCornerShape(16.dp))
                             .background(preset.seed)
-                            .border(3.dp, ring, com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp)))
+                            .border(3.dp, ring, com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp)))
                             .pointerHoverIcon(PointerIcon.Hand)
                             .pressClickable { onSelect(index) },
                         contentAlignment = Alignment.Center,
@@ -575,7 +575,7 @@ private fun CustomColorPicker(initialArgb: Int, onChange: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.size(56.dp).paperClip(CircleShape).background(preview).border(2.dp, MaterialTheme.colorScheme.outline, com.aurora.music.ui.theme.paperSquare(CircleShape)))
+            Box(Modifier.size(56.dp).paperClip(CircleShape).background(preview).border(2.dp, MaterialTheme.colorScheme.outline, com.mlls.music.ui.theme.paperSquare(CircleShape)))
             Text(appString(R.string.text_live_preview_d44c24), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

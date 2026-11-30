@@ -1,14 +1,14 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
@@ -16,10 +16,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
-import com.aurora.music.data.*
-import com.aurora.music.data.ir.ImpulseLibraryEntry
-import com.aurora.music.playback.engine.RackNodeMeter
-import com.aurora.music.playback.engine.EqResponseCalculator
+import com.mlls.music.data.*
+import com.mlls.music.data.ir.ImpulseLibraryEntry
+import com.mlls.music.playback.engine.RackNodeMeter
+import com.mlls.music.playback.engine.EqResponseCalculator
 
 @Composable
 internal fun RackAdvancedControls(node: ProcessingRackNode, onEdit: ((ProcessingRackNode) -> ProcessingRackNode) -> Unit,
@@ -216,7 +216,7 @@ internal fun RackRoutingDialog(title: String, available: List<ProcessingRackNode
     onSave: (List<RackInput>?) -> Unit) {
     var inputs by remember { mutableStateOf(initial ?: listOf(RackInput(available.lastOrNull()?.id ?: RackInput.INPUT))) }
     var error by remember { mutableStateOf<String?>(null) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(title) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             inputs.forEachIndexed { index, edge ->
                 var sourceMenu by remember(index) { mutableStateOf(false) }

@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.natives.OutputEncoding
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
 import org.junit.Test

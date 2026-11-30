@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.auth
+package com.mlls.music.desktop.auth
 
-import com.aurora.music.R
-import com.aurora.music.data.ServerType
-import com.aurora.music.desktop.platform.BuildInfo
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.desktop.platform.desktopClientInfo
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.ServerType
+import com.mlls.music.desktop.platform.BuildInfo
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.desktopClientInfo
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.localization.appString
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -119,8 +119,8 @@ class AccountAuthenticatorTest {
             failure { authenticator.signIn(ServerType.SPOTIFY, base, "a", "b") })
         assertEquals(setOf(ServerType.SUBSONIC, ServerType.JELLYFIN, ServerType.PLEX, ServerType.LOCAL,
             ServerType.YOUTUBE_MUSIC, ServerType.SPOTIFY, ServerType.SOUNDCLOUD), AccountAuthenticator.SUPPORTED)
-        val oauthSpotify = com.aurora.music.data.Session("https://api.spotify.com", "me", "refresh", "access", ServerType.SPOTIFY)
+        val oauthSpotify = com.mlls.music.data.Session("https://api.spotify.com", "me", "refresh", "access", ServerType.SPOTIFY)
         assertFalse(AccountAuthenticator.supports(oauthSpotify))
-        assertTrue(AccountAuthenticator.supports(oauthSpotify.copy(salt = com.aurora.music.data.SpotifyWebBackend.WEB_PLAYER)))
+        assertTrue(AccountAuthenticator.supports(oauthSpotify.copy(salt = com.mlls.music.data.SpotifyWebBackend.WEB_PLAYER)))
     }
 }

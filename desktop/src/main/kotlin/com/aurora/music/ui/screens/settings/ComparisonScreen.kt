@@ -1,18 +1,18 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.Switch
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Switch
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -21,10 +21,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.ProcessingPreset
-import com.aurora.music.data.ProcessingPresetLibrary
-import com.aurora.music.playback.compare.ComparisonSelection
-import com.aurora.music.viewmodel.ComparisonViewModel
+import com.mlls.music.data.ProcessingPreset
+import com.mlls.music.data.ProcessingPresetLibrary
+import com.mlls.music.playback.compare.ComparisonSelection
+import com.mlls.music.viewmodel.ComparisonViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -32,8 +32,8 @@ import java.util.Locale
 
 @Composable
 fun ComparisonScreen(contentPadding: PaddingValues, onBack: () -> Unit,
-    onOpenPresets: () -> Unit, currentSong: com.aurora.music.model.Song? = null, model: ComparisonViewModel) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    onOpenPresets: () -> Unit, currentSong: com.mlls.music.model.Song? = null, model: ComparisonViewModel) {
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val store = container.settingsStore
     val currentSource = currentSong?.takeIf { it.id.isNotEmpty() }?.let { CURRENT }.orEmpty()
     val currentTitle = currentSong?.takeIf { it.id.isNotEmpty() }?.let { "${it.title} · ${it.artist}" }.orEmpty()
@@ -48,13 +48,13 @@ fun ComparisonScreen(contentPadding: PaddingValues, onBack: () -> Unit,
     var exportMessage by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val pick = {
-        com.aurora.music.desktop.ui.FilePickers.openFile(appString(R.string.text_choose_audio_ea6db7))?.let { file ->
+        com.mlls.music.desktop.ui.FilePickers.openFile(appString(R.string.text_choose_audio_ea6db7))?.let { file ->
             source = file.path
             sourceLabel = file.name
         }
     }
     val export = { name: String ->
-        val target = com.aurora.music.desktop.ui.FilePickers.saveFile(appString(R.string.text_export_result_efc657), name)
+        val target = com.mlls.music.desktop.ui.FilePickers.saveFile(appString(R.string.text_export_result_efc657), name)
         if (target != null) state.result?.let { result ->
             scope.launch {
                 exportMessage = runCatching {
@@ -119,7 +119,7 @@ fun ComparisonScreen(contentPadding: PaddingValues, onBack: () -> Unit,
                     Button(onClick = {
                         val a = library.presets.first { it.id == aId }; val b = library.presets.first { it.id == bId }
                         val stream = if (source == CURRENT && currentSong != null) container.sourceFor(currentSong)
-                            else com.aurora.music.desktop.audio.ResolvedStream(com.aurora.music.desktop.platform.desktopFileUri(source))
+                            else com.mlls.music.desktop.audio.ResolvedStream(com.mlls.music.desktop.platform.desktopFileUri(source))
                         model.start(stream, start.toIntOrNull() ?: 0, a, b, blind)
                     }, enabled = source.isNotBlank() && aId.isNotBlank() && bId.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
                         Text(if (blind) appString(R.string.text_start_abx_d3d188) else appString(R.string.text_start_a_b_6348cf))

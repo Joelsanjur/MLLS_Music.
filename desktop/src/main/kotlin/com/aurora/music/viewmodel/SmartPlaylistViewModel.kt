@@ -1,13 +1,13 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.data.SmartPlaylist
-import com.aurora.music.data.SmartRule
-import com.aurora.music.desktop.DesktopContainer
+import com.mlls.music.data.SmartPlaylist
+import com.mlls.music.data.SmartRule
+import com.mlls.music.desktop.DesktopContainer
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -1,9 +1,9 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.combinedClickable
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -50,17 +50,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.HomeFeedItem
-import com.aurora.music.data.HomeFeedSection
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.data.HomeFeedItem
+import com.mlls.music.data.HomeFeedSection
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.themedCorner
 
 private const val GridRows = 4
 private val GridRowHeight = 60.dp

@@ -1,7 +1,7 @@
-package com.aurora.music.desktop.web
+package com.mlls.music.desktop.web
 
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.util.AppLog
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.util.AppLog
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser

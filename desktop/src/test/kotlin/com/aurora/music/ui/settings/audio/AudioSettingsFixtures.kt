@@ -1,15 +1,15 @@
-package com.aurora.music.ui.settings.audio
+package com.mlls.music.ui.settings.audio
 
-import com.aurora.music.data.AudioMeasurements
-import com.aurora.music.data.AudioPrefs
-import com.aurora.music.data.AudioSpectrum
-import com.aurora.music.data.ParamBand
-import com.aurora.music.data.PcmLevels
-import com.aurora.music.data.Preservation
-import com.aurora.music.data.SignalFormat
-import com.aurora.music.data.SignalPath
-import com.aurora.music.data.SignalStage
-import com.aurora.music.playback.engine.RackNodeMeter
+import com.mlls.music.data.AudioMeasurements
+import com.mlls.music.data.AudioPrefs
+import com.mlls.music.data.AudioSpectrum
+import com.mlls.music.data.ParamBand
+import com.mlls.music.data.PcmLevels
+import com.mlls.music.data.Preservation
+import com.mlls.music.data.SignalFormat
+import com.mlls.music.data.SignalPath
+import com.mlls.music.data.SignalStage
+import com.mlls.music.playback.engine.RackNodeMeter
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

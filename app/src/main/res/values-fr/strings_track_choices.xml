@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="match_change">"Changer la source associée"</string>
-    <string name="match_hint">"Choisissez la vidéo YouTube à lire pour « %1$s ». Aurora s’en souvient partout où ce titre apparaît."</string>
+    <string name="match_hint">"Choisissez la vidéo YouTube à lire pour « %1$s ». MLLS Music s’en souvient partout où ce titre apparaît."</string>
     <string name="match_search">"Rechercher sur YouTube"</string>
     <string name="match_failed">"Impossible de rechercher sur YouTube. Vérifiez votre connexion et réessayez."</string>
     <string name="match_none">"Aucune vidéo trouvée."</string>

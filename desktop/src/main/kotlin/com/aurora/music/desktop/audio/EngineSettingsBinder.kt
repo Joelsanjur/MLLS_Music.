@@ -1,10 +1,10 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.ir.ImpulseLibraryFiles
-import com.aurora.music.playback.ImpulseResponse
-import com.aurora.music.playback.chain.DspChainSettings
-import com.aurora.music.util.AppLog
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.ir.ImpulseLibraryFiles
+import com.mlls.music.playback.ImpulseResponse
+import com.mlls.music.playback.chain.DspChainSettings
+import com.mlls.music.util.AppLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

@@ -1,14 +1,14 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.routes.OutputDeviceCategory
-import com.aurora.music.data.routes.ProcessingRoute
-import com.aurora.music.data.routes.ProcessingRouteKind
-import com.aurora.music.data.rules.PresetPlaybackContext
-import com.aurora.music.data.rules.RuleSource
-import com.aurora.music.desktop.audio.EngineState
-import com.aurora.music.desktop.audio.OutputInfo
-import com.aurora.music.desktop.platform.WindowsAudioEndpoints
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.routes.OutputDeviceCategory
+import com.mlls.music.data.routes.ProcessingRoute
+import com.mlls.music.data.routes.ProcessingRouteKind
+import com.mlls.music.data.rules.PresetPlaybackContext
+import com.mlls.music.data.rules.RuleSource
+import com.mlls.music.desktop.audio.EngineState
+import com.mlls.music.desktop.audio.OutputInfo
+import com.mlls.music.desktop.platform.WindowsAudioEndpoints
 import java.util.Locale
 
 // the output device and the playing track, published for preset rules and output bindings the same way android does;

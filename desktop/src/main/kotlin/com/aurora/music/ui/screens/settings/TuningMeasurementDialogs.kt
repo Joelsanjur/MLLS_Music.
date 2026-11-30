@@ -1,19 +1,19 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.tuning.*
+import com.mlls.music.data.tuning.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -58,7 +58,7 @@ internal fun TuningMeasurementImportDialog(slot: TuningMeasurementSlot, previous
         }
     }
     val picker: () -> Unit = {
-        com.aurora.music.desktop.ui.FilePickers.openFile(appString(R.string.text_open_measurement_file_30741a))?.let { file ->
+        com.mlls.music.desktop.ui.FilePickers.openFile(appString(R.string.text_open_measurement_file_30741a))?.let { file ->
             busy = true
             scope.launch {
                 try {
@@ -72,7 +72,7 @@ internal fun TuningMeasurementImportDialog(slot: TuningMeasurementSlot, previous
             }
         }
     }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(if (correctionImport) appString(R.string.text_import_correction_curve_1f6dae) else appString(R.string.text_import_1219ef, (slot.label.lowercase()))) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(if (correctionImport) appString(R.string.text_import_correction_curve_1f6dae) else appString(R.string.text_import_1219ef, (slot.label.lowercase()))) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val preview = parsed
             if (preview == null) {
@@ -118,7 +118,7 @@ internal fun TuningProvenanceDialog(curve: MeasurementCurve, onDismiss: () -> Un
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(appString(R.string.text_measurement_details_edeee9)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(appString(R.string.text_measurement_details_edeee9)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(name, { name = it.take(80) }, label = { Text(appString(R.string.text_name_709a23)) }, modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !busy)
             OutlinedTextField(rig, { rig = it.take(1024) }, label = { Text(appString(R.string.text_rig_microphone_coupler_ccd9a6)) }, modifier = Modifier.fillMaxWidth(), maxLines = 3, enabled = !busy)

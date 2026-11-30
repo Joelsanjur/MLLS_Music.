@@ -1,11 +1,11 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.material.icons.filled.Waves
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.localization.appPlural
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.localization.appPlural
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -51,9 +51,9 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import com.aurora.music.ui.theme.Switch
+import com.mlls.music.ui.theme.Switch
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -79,23 +79,23 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.data.AudioPrefs
-import com.aurora.music.data.DEFAULT_SQUIG_BASE
-import com.aurora.music.data.DEFAULT_SQUIG_TARGET
-import com.aurora.music.data.DspMode
-import com.aurora.music.data.EqProfile
-import com.aurora.music.data.ParamBand
-import com.aurora.music.data.PlaybackPrefs
-import com.aurora.music.data.ProcessingRack
-import com.aurora.music.data.SQUIG_INSTANCES
-import com.aurora.music.data.SQUIG_TARGETS
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.playback.DspBand
-import com.aurora.music.playback.DspCoeffBuilder
-import com.aurora.music.playback.DspParams
-import com.aurora.music.ui.components.LottieLoader
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.data.AudioPrefs
+import com.mlls.music.data.DEFAULT_SQUIG_BASE
+import com.mlls.music.data.DEFAULT_SQUIG_TARGET
+import com.mlls.music.data.DspMode
+import com.mlls.music.data.EqProfile
+import com.mlls.music.data.ParamBand
+import com.mlls.music.data.PlaybackPrefs
+import com.mlls.music.data.ProcessingRack
+import com.mlls.music.data.SQUIG_INSTANCES
+import com.mlls.music.data.SQUIG_TARGETS
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.playback.DspBand
+import com.mlls.music.playback.DspCoeffBuilder
+import com.mlls.music.playback.DspParams
+import com.mlls.music.ui.components.LottieLoader
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
@@ -106,7 +106,7 @@ import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.math.roundToInt
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 fun EqualizerScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpenLoudness: () -> Unit,
@@ -115,7 +115,7 @@ fun EqualizerScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpenLou
     val prefs by store.audioPrefs.collectAsStateWithLifecycle(initialValue = AudioPrefs())
     val playbackPrefs by store.playbackPrefs.collectAsStateWithLifecycle(initialValue = PlaybackPrefs())
     val rack by store.processingRack.collectAsStateWithLifecycle(initialValue = ProcessingRack())
-    val reverb by store.reverbPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.data.ReverbPrefs())
+    val reverb by store.reverbPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.data.ReverbPrefs())
     val scope = rememberCoroutineScope()
     val draft = remember { EqDraft(store) }
     LaunchedEffect(draft) { draft.run() }
@@ -406,7 +406,7 @@ private fun AutoEqPanel(prefs: AudioPrefs, store: SettingsStore, scope: Coroutin
             leadingIcon = { Icon(Icons.Filled.Search, null, tint = MaterialTheme.colorScheme.primary) },
             trailingIcon = { if (query.isNotEmpty()) Icon(Icons.Filled.Close, appString(R.string.text_clear_719ea3), modifier = Modifier.paperClip(RoundedCornerShape(50)).pointerHoverIcon(PointerIcon.Hand).clickable { query = "" }.padding(8.dp)) },
             singleLine = true,
-            shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
+            shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

@@ -1,4 +1,4 @@
-package com.aurora.music.data.remote
+package com.mlls.music.data.remote
 
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse

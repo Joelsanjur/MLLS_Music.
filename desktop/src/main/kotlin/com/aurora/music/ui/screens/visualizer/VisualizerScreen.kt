@@ -1,12 +1,12 @@
-package com.aurora.music.ui.screens.visualizer
+package com.mlls.music.ui.screens.visualizer
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
@@ -60,16 +60,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.VisualizerPrefs
-import com.aurora.music.data.VisualizerStyle
-import com.aurora.music.data.VizBackground
-import com.aurora.music.data.VizColor
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.wheelScrollsHorizontally
-import com.aurora.music.util.rememberDominantColor
+import com.mlls.music.data.VisualizerPrefs
+import com.mlls.music.data.VisualizerStyle
+import com.mlls.music.data.VizBackground
+import com.mlls.music.data.VizColor
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.wheelScrollsHorizontally
+import com.mlls.music.util.rememberDominantColor
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

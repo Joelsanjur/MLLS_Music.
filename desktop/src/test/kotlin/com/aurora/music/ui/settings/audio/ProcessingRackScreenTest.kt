@@ -1,14 +1,14 @@
-package com.aurora.music.ui.settings.audio
+package com.mlls.music.ui.settings.audio
 
 import androidx.compose.foundation.layout.PaddingValues
-import com.aurora.music.data.ProcessingRack
-import com.aurora.music.data.ProcessingRackNode
-import com.aurora.music.data.RackNodeKind
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.SignalPath
-import com.aurora.music.ui.screens.settings.ProcessingRackScreen
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.distinctColors
+import com.mlls.music.data.ProcessingRack
+import com.mlls.music.data.ProcessingRackNode
+import com.mlls.music.data.RackNodeKind
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.SignalPath
+import com.mlls.music.ui.screens.settings.ProcessingRackScreen
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.distinctColors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals

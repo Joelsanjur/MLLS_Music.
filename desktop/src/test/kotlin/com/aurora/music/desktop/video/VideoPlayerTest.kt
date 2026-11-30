@@ -1,7 +1,7 @@
-package com.aurora.music.desktop.video
+package com.mlls.music.desktop.video
 
 import androidx.compose.ui.graphics.toAwtImage
-import com.aurora.music.desktop.platform.desktopFileUri
+import com.mlls.music.desktop.platform.desktopFileUri
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -81,7 +81,7 @@ class VideoPlayerTest {
 
     @Test fun reportsSourcesWithoutVideo() {
         val wav = temp.newFile("silence.wav")
-        wav.writeBytes(com.aurora.music.desktop.audio.decode.wavBytes(8_000, 1, 16, 8_000) { _, _ -> 0 })
+        wav.writeBytes(com.mlls.music.desktop.audio.decode.wavBytes(8_000, 1, 16, 8_000) { _, _ -> 0 })
         VideoPlayer(desktopFileUri(wav.path)).use { player ->
             assertTrue(await { player.failed.value })
         }

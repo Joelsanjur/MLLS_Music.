@@ -1,10 +1,10 @@
-package com.aurora.music.ui.screens.stats
+package com.mlls.music.ui.screens.stats
 
 import androidx.compose.material.icons.filled.Place
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.shape.CircleShape
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -23,7 +23,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
-import com.aurora.music.ui.components.EmptyState
+import com.mlls.music.ui.components.EmptyState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,24 +39,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.util.accentFor
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.util.accentFor
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 fun ListeningHistoryScreen(contentPadding: PaddingValues, onBack: () -> Unit, onPlay: (String) -> Unit, onShowOnMap: ((String, Long) -> Unit)? = null) {
     val container = LocalDesktopContainer.current
     val history by container.playHistory.history.collectAsStateWithLifecycle()
-    val insights by container.settingsStore.insightsPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.data.InsightsPrefs())
+    val insights by container.settingsStore.insightsPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.data.InsightsPrefs())
     // an entry gets a map button when it falls inside a located play of the same song
     val located by androidx.compose.runtime.produceState(emptyMap<String, List<LongRange>>(), history.size, insights.enabled) {
         value = if (!insights.enabled || onShowOnMap == null) emptyMap()
@@ -84,7 +84,7 @@ fun ListeningHistoryScreen(contentPadding: PaddingValues, onBack: () -> Unit, on
                 items(events.size) { i ->
                     val e = events[i]
                     Row(
-                        Modifier.fillMaxWidth().heightIn(min = PageMetrics.SongRowHeight).paperClip(RoundedCornerShape(themedCorner(12.dp))).clickable(enabled = !com.aurora.music.data.isImportedSongId(e.songId)) { onPlay(e.songId) }
+                        Modifier.fillMaxWidth().heightIn(min = PageMetrics.SongRowHeight).paperClip(RoundedCornerShape(themedCorner(12.dp))).clickable(enabled = !com.mlls.music.data.isImportedSongId(e.songId)) { onPlay(e.songId) }
                             .pointerHoverIcon(PointerIcon.Hand).padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
@@ -20,13 +20,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.HomeData
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.FeedSection
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.data.HomeData
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.FeedSection
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.Motion
 import kotlinx.coroutines.CancellationException
 
 // youtube music's related picks for the playing song: similar songs, similar artists and more from the artist

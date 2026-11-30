@@ -1,13 +1,13 @@
-package com.aurora.music.ui
+package com.mlls.music.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.fade
-import com.aurora.music.ui.theme.glassEdge
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.fade
+import com.mlls.music.ui.theme.glassEdge
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
-import com.aurora.music.ui.theme.LocalGlass
+import com.mlls.music.ui.theme.LocalGlass
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
@@ -52,11 +52,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import com.aurora.music.desktop.platform.BuildInfo
-import com.aurora.music.ui.whatsnew.WhatsNewCatalog
-import com.aurora.music.ui.whatsnew.WhatsNewLauncher
-import com.aurora.music.ui.whatsnew.WhatsNewReturnPill
-import com.aurora.music.ui.whatsnew.WhatsNewTour
+import com.mlls.music.desktop.platform.BuildInfo
+import com.mlls.music.ui.whatsnew.WhatsNewCatalog
+import com.mlls.music.ui.whatsnew.WhatsNewLauncher
+import com.mlls.music.ui.whatsnew.WhatsNewReturnPill
+import com.mlls.music.ui.whatsnew.WhatsNewTour
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -98,116 +98,116 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable as navComposable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.screenEnter
-import com.aurora.music.util.MotionTokens
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.screenEnter
+import com.mlls.music.util.MotionTokens
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.savedstate.read
-import com.aurora.music.R
-import com.aurora.music.data.BarStyle
-import com.aurora.music.data.DownloadState
-import com.aurora.music.data.GesturePrefs
-import com.aurora.music.data.Pin
-import com.aurora.music.data.RecapPeriod
-import com.aurora.music.data.RecapWindow
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.TabletSetting
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.player.settledState
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.desktop.ui.LocalPlayer
-import com.aurora.music.desktop.ui.BackDispatcher
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.localizedMediaType
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.navigation.NavLayout
-import com.aurora.music.navigation.NavMenu
-import com.aurora.music.navigation.NavMenuItem
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.components.AmbientBackground
-import com.aurora.music.ui.components.LottieLoader
-import com.aurora.music.ui.components.PaneDivider
-import com.aurora.music.ui.components.StyledDock
-import com.aurora.music.ui.components.TabletNavigationRail
-import com.aurora.music.ui.components.TabletSidebar
-import com.aurora.music.ui.components.rememberPaneWidth
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.LocalWindowLayout
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.TabletMetrics
-import com.aurora.music.ui.layout.shell
-import com.aurora.music.ui.screens.auth.SignInScreen
-import com.aurora.music.ui.screens.detail.DetailScreen
-import com.aurora.music.ui.screens.home.HomeScreen
-import com.aurora.music.ui.screens.library.DuplicatesScreen
-import com.aurora.music.ui.screens.library.FolderScreen
-import com.aurora.music.ui.screens.library.LibraryScreen
-import com.aurora.music.ui.screens.library.SmartPlaylistEditScreen
-import com.aurora.music.ui.screens.player.LyricsPane
-import com.aurora.music.ui.screens.player.NowPlayingSidePanel
-import com.aurora.music.ui.screens.player.OutputDeviceSheet
-import com.aurora.music.ui.screens.player.PlayerPane
-import com.aurora.music.ui.screens.player.PlayerScreen
-import com.aurora.music.ui.screens.player.QueueActions
-import com.aurora.music.ui.screens.player.QueueContent
-import com.aurora.music.ui.screens.player.SleepTimerSheet
-import com.aurora.music.ui.screens.player.SpeedPitchSheet
-import com.aurora.music.ui.screens.profile.LocalProfileDialog
-import com.aurora.music.ui.screens.profile.ProfileScreen
-import com.aurora.music.ui.screens.profile.rememberProfileAppearance
-import com.aurora.music.ui.screens.search.SearchScreen
-import com.aurora.music.ui.screens.settings.AboutSettingsScreen
-import com.aurora.music.ui.screens.settings.AccountsScreen
-import com.aurora.music.ui.screens.settings.AdvancedAudioSettingsScreen
-import com.aurora.music.ui.screens.settings.ConnectSettingsScreen
-import com.aurora.music.ui.screens.settings.AppearanceScreen
-import com.aurora.music.ui.screens.settings.ArtistInfoIntegrationScreen
-import com.aurora.music.ui.screens.settings.AudioOutputSettingsScreen
-import com.aurora.music.ui.screens.settings.BackupScreen
-import com.aurora.music.ui.screens.settings.ConvolutionLibraryScreen
-import com.aurora.music.ui.screens.settings.EqualizerScreen
-import com.aurora.music.ui.screens.settings.IntegrationsSettingsScreen
-import com.aurora.music.ui.screens.settings.LanguageSettingsScreen
-import com.aurora.music.ui.screens.settings.LastfmIntegrationScreen
-import com.aurora.music.ui.screens.settings.ListenBrainzIntegrationScreen
-import com.aurora.music.ui.screens.settings.LocalSelectedSettingsRoute
-import com.aurora.music.ui.screens.settings.LocalSettingsPaneExpand
-import com.aurora.music.ui.screens.settings.LocalSettingsPaneRoots
-import com.aurora.music.ui.screens.settings.LoudnessSettingsScreen
-import com.aurora.music.ui.screens.settings.LyricsIntegrationScreen
-import com.aurora.music.ui.screens.settings.NavigationMenuScreen
-import com.aurora.music.ui.screens.settings.PlaybackSettingsScreen
-import com.aurora.music.ui.screens.settings.ProcessingPresetsScreen
-import com.aurora.music.ui.screens.settings.ProcessingRackScreen
-import com.aurora.music.ui.screens.settings.SettingsScreen
-import com.aurora.music.ui.screens.settings.SignalPathScreen
-import com.aurora.music.ui.screens.settings.SourcesSettingsScreen
-import com.aurora.music.ui.screens.settings.StorageSettingsScreen
-import com.aurora.music.ui.screens.settings.VisualizerSettingsScreen
-import com.aurora.music.ui.screens.stats.ListeningHistoryScreen
-import com.aurora.music.ui.screens.stats.ListeningStatsScreen
-import com.aurora.music.ui.screens.stats.RecapInboxScreen
-import com.aurora.music.ui.screens.visualizer.VisualizerScreen
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.PlayerTheme
-import com.aurora.music.viewmodel.AuthViewModel
-import com.aurora.music.viewmodel.DetailViewModel
-import com.aurora.music.viewmodel.DuplicatesViewModel
-import com.aurora.music.viewmodel.FolderViewModel
-import com.aurora.music.viewmodel.HomeViewModel
-import com.aurora.music.viewmodel.LibraryViewModel
-import com.aurora.music.viewmodel.SearchViewModel
-import com.aurora.music.viewmodel.SmartPlaylistViewModel
+import com.mlls.music.R
+import com.mlls.music.data.BarStyle
+import com.mlls.music.data.DownloadState
+import com.mlls.music.data.GesturePrefs
+import com.mlls.music.data.Pin
+import com.mlls.music.data.RecapPeriod
+import com.mlls.music.data.RecapWindow
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.TabletSetting
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.player.settledState
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.desktop.ui.LocalPlayer
+import com.mlls.music.desktop.ui.BackDispatcher
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.localizedMediaType
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.navigation.NavLayout
+import com.mlls.music.navigation.NavMenu
+import com.mlls.music.navigation.NavMenuItem
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.components.AmbientBackground
+import com.mlls.music.ui.components.LottieLoader
+import com.mlls.music.ui.components.PaneDivider
+import com.mlls.music.ui.components.StyledDock
+import com.mlls.music.ui.components.TabletNavigationRail
+import com.mlls.music.ui.components.TabletSidebar
+import com.mlls.music.ui.components.rememberPaneWidth
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.LocalWindowLayout
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.TabletMetrics
+import com.mlls.music.ui.layout.shell
+import com.mlls.music.ui.screens.auth.SignInScreen
+import com.mlls.music.ui.screens.detail.DetailScreen
+import com.mlls.music.ui.screens.home.HomeScreen
+import com.mlls.music.ui.screens.library.DuplicatesScreen
+import com.mlls.music.ui.screens.library.FolderScreen
+import com.mlls.music.ui.screens.library.LibraryScreen
+import com.mlls.music.ui.screens.library.SmartPlaylistEditScreen
+import com.mlls.music.ui.screens.player.LyricsPane
+import com.mlls.music.ui.screens.player.NowPlayingSidePanel
+import com.mlls.music.ui.screens.player.OutputDeviceSheet
+import com.mlls.music.ui.screens.player.PlayerPane
+import com.mlls.music.ui.screens.player.PlayerScreen
+import com.mlls.music.ui.screens.player.QueueActions
+import com.mlls.music.ui.screens.player.QueueContent
+import com.mlls.music.ui.screens.player.SleepTimerSheet
+import com.mlls.music.ui.screens.player.SpeedPitchSheet
+import com.mlls.music.ui.screens.profile.LocalProfileDialog
+import com.mlls.music.ui.screens.profile.ProfileScreen
+import com.mlls.music.ui.screens.profile.rememberProfileAppearance
+import com.mlls.music.ui.screens.search.SearchScreen
+import com.mlls.music.ui.screens.settings.AboutSettingsScreen
+import com.mlls.music.ui.screens.settings.AccountsScreen
+import com.mlls.music.ui.screens.settings.AdvancedAudioSettingsScreen
+import com.mlls.music.ui.screens.settings.ConnectSettingsScreen
+import com.mlls.music.ui.screens.settings.AppearanceScreen
+import com.mlls.music.ui.screens.settings.ArtistInfoIntegrationScreen
+import com.mlls.music.ui.screens.settings.AudioOutputSettingsScreen
+import com.mlls.music.ui.screens.settings.BackupScreen
+import com.mlls.music.ui.screens.settings.ConvolutionLibraryScreen
+import com.mlls.music.ui.screens.settings.EqualizerScreen
+import com.mlls.music.ui.screens.settings.IntegrationsSettingsScreen
+import com.mlls.music.ui.screens.settings.LanguageSettingsScreen
+import com.mlls.music.ui.screens.settings.LastfmIntegrationScreen
+import com.mlls.music.ui.screens.settings.ListenBrainzIntegrationScreen
+import com.mlls.music.ui.screens.settings.LocalSelectedSettingsRoute
+import com.mlls.music.ui.screens.settings.LocalSettingsPaneExpand
+import com.mlls.music.ui.screens.settings.LocalSettingsPaneRoots
+import com.mlls.music.ui.screens.settings.LoudnessSettingsScreen
+import com.mlls.music.ui.screens.settings.LyricsIntegrationScreen
+import com.mlls.music.ui.screens.settings.NavigationMenuScreen
+import com.mlls.music.ui.screens.settings.PlaybackSettingsScreen
+import com.mlls.music.ui.screens.settings.ProcessingPresetsScreen
+import com.mlls.music.ui.screens.settings.ProcessingRackScreen
+import com.mlls.music.ui.screens.settings.SettingsScreen
+import com.mlls.music.ui.screens.settings.SignalPathScreen
+import com.mlls.music.ui.screens.settings.SourcesSettingsScreen
+import com.mlls.music.ui.screens.settings.StorageSettingsScreen
+import com.mlls.music.ui.screens.settings.VisualizerSettingsScreen
+import com.mlls.music.ui.screens.stats.ListeningHistoryScreen
+import com.mlls.music.ui.screens.stats.ListeningStatsScreen
+import com.mlls.music.ui.screens.stats.RecapInboxScreen
+import com.mlls.music.ui.screens.visualizer.VisualizerScreen
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.PlayerTheme
+import com.mlls.music.viewmodel.AuthViewModel
+import com.mlls.music.viewmodel.DetailViewModel
+import com.mlls.music.viewmodel.DuplicatesViewModel
+import com.mlls.music.viewmodel.FolderViewModel
+import com.mlls.music.viewmodel.HomeViewModel
+import com.mlls.music.viewmodel.LibraryViewModel
+import com.mlls.music.viewmodel.SearchViewModel
+import com.mlls.music.viewmodel.SmartPlaylistViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -220,7 +220,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import kotlin.math.floor
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 private val unportedRoutes = emptySet<String>()
 private val splitKinds = listOf("album", "artist", "playlist", "liked", "smart")
@@ -312,7 +312,7 @@ private fun Shell(
     val serverTagEditing = session?.let { repository.supportsServerTagEdit } ?: false
     var showMix by remember { mutableStateOf(false) }
     var mixQueue by remember { mutableStateOf<List<Song>>(emptyList()) }
-    val mixVM = viewModel(viewModelStoreOwner = rootOwner, key = "mix-${session?.server}-${session?.username}") { com.aurora.music.viewmodel.MixViewModel(container) }
+    val mixVM = viewModel(viewModelStoreOwner = rootOwner, key = "mix-${session?.server}-${session?.username}") { com.mlls.music.viewmodel.MixViewModel(container) }
     val openMix: () -> Unit = {
         player.setExpanded(false)
         mixQueue = player.state.value.queue.filterNot { it.id.startsWith("aurora-mix:") }
@@ -343,7 +343,7 @@ private fun Shell(
     val savedPanelWidth by desktopSettings.sidePanelWidth.collectAsStateWithLifecycle(initialValue = null)
 
     val snackbarHostState = remember { SnackbarHostState() }
-    val connect = com.aurora.music.desktop.connect.LocalConnect.current
+    val connect = com.mlls.music.desktop.connect.LocalConnect.current
     LaunchedEffect(container, player, connect) {
         val mixSaves = container.madeForYou.saved.map { appString(if (it) R.string.foryou_saved else R.string.foryou_removed) }
         merge(container.sourceErrors, player.messages, mixSaves, connect?.messages ?: kotlinx.coroutines.flow.emptyFlow()).collect { message ->
@@ -360,13 +360,13 @@ private fun Shell(
         if (whatsNew != null) return@LaunchedEffect
         val current = BuildInfo.VERSION_NAME
         val lastSeen = store.whatsNewSeen.first()
-        val unseen = com.aurora.music.data.WhatsNew.unseen(WhatsNewCatalog.releases, lastSeen, current) { it.version }
+        val unseen = com.mlls.music.data.WhatsNew.unseen(WhatsNewCatalog.releases, lastSeen, current) { it.version }
         // no record and no accounts yet reads as a new install, which gets no tour
         val fresh = lastSeen == null && store.savedSessions.first().isEmpty()
-        when (com.aurora.music.data.WhatsNew.onLaunch(fresh, store.whatsNewEnabled.first(), lastSeen, current, unseen.isNotEmpty())) {
-            com.aurora.music.data.WhatsNew.Launch.SHOW -> { whatsNew = unseen.map { it.version }; whatsNewPage = 0 }
-            com.aurora.music.data.WhatsNew.Launch.MARK_SEEN -> store.setWhatsNewSeen(current)
-            com.aurora.music.data.WhatsNew.Launch.NOTHING -> Unit
+        when (com.mlls.music.data.WhatsNew.onLaunch(fresh, store.whatsNewEnabled.first(), lastSeen, current, unseen.isNotEmpty())) {
+            com.mlls.music.data.WhatsNew.Launch.SHOW -> { whatsNew = unseen.map { it.version }; whatsNewPage = 0 }
+            com.mlls.music.data.WhatsNew.Launch.MARK_SEEN -> store.setWhatsNewSeen(current)
+            com.mlls.music.data.WhatsNew.Launch.NOTHING -> Unit
         }
     }
     LaunchedEffect(Unit) {
@@ -395,9 +395,9 @@ private fun Shell(
             updater.state.first { !it.checking && (it.checked || it.error != null) }
         } ?: return@LaunchedEffect
         val tag = checked.release?.tag
-        if (com.aurora.music.data.updates.UpdateNotice.shouldAnnounce(checked.updateAvailable, tag, store.updateAnnounced.first()) && tag != null) {
+        if (com.mlls.music.data.updates.UpdateNotice.shouldAnnounce(checked.updateAvailable, tag, store.updateAnnounced.first()) && tag != null) {
             store.setUpdateAnnounced(tag)
-            snackbarHostState.showSnackbar(appString(R.string.update_available_toast, com.aurora.music.data.WhatsNew.shortVersion(tag)),
+            snackbarHostState.showSnackbar(appString(R.string.update_available_toast, com.mlls.music.data.WhatsNew.shortVersion(tag)),
                 duration = SnackbarDuration.Long)
         }
         // the one-time star ask follows the update notice and this version's tour; sign-in holds it further down
@@ -656,7 +656,7 @@ private fun Shell(
         }
     }
     LaunchedEffect(shortcuts) { shortcuts.collect { onShortcut(it) } }
-    if (showShortcuts) com.aurora.music.ui.components.ShortcutsDialog(onDismiss = { showShortcuts = false })
+    if (showShortcuts) com.mlls.music.ui.components.ShortcutsDialog(onDismiss = { showShortcuts = false })
     var lyricsFullscreen by remember { mutableStateOf(false) }
     LaunchedEffect(playerState.expanded, fullscreen) {
         if (fullscreen && !player.state.value.expanded) onFullscreenChange(false)
@@ -674,16 +674,16 @@ private fun Shell(
         else if (!player.aiDjListen()) confirm(appString(R.string.ai_dj_mic_denied))
     }
     val aiDjControl: (@Composable () -> Unit)? = if (aiDjState?.active == true) ({
-        com.aurora.music.ui.screens.aidj.AiDjPlayerButton(aiDjState, { showAiDjSheet = true }, holdAiDj, player::aiDjHear)
+        com.mlls.music.ui.screens.aidj.AiDjPlayerButton(aiDjState, { showAiDjSheet = true }, holdAiDj, player::aiDjHear)
     }) else null
     val aiDjStage: (@Composable (Modifier) -> Unit)? = if (aiDjState != null && (aiDjState.speech != null || aiDjState.listening || aiDjState.thinking)) ({ modifier ->
-        com.aurora.music.ui.screens.aidj.AiDjStage(aiDjState, modifier)
+        com.mlls.music.ui.screens.aidj.AiDjStage(aiDjState, modifier)
     }) else null
     LaunchedEffect(aiDjState?.missed) { if (aiDjState?.missed == true) confirm(appString(R.string.ai_dj_missed)) }
-    if (showAiDjSheet && aiDjState?.active == true) com.aurora.music.ui.screens.aidj.AiDjSheet(
+    if (showAiDjSheet && aiDjState?.active == true) com.mlls.music.ui.screens.aidj.AiDjSheet(
         state = aiDjState,
         spoken = aiDjSpoken,
-        speakerModels = container.aiDjSpeakerModels.takeIf { com.aurora.music.ai.speakerLanguage(com.aurora.music.localization.AppStrings.locale.language) != null },
+        speakerModels = container.aiDjSpeakerModels.takeIf { com.mlls.music.ai.speakerLanguage(com.mlls.music.localization.AppStrings.locale.language) != null },
         voiceModels = container.aiDjVoiceModels,
         onSteer = player::steerAiDj,
         onSwitch = player::switchAiDj,
@@ -708,7 +708,7 @@ private fun Shell(
                 autoplayFrom = playerState.autoplayFrom,
                 smartPicks = playerState.smartPicks,
             )
-            PlayerPane.RELATED -> com.aurora.music.ui.screens.player.RelatedPane(
+            PlayerPane.RELATED -> com.mlls.music.ui.screens.player.RelatedPane(
                 playerState.current,
                 onOpenDetail = { kind, id -> player.setExpanded(false); openDetail(kind, id) },
                 onPlayAll = { songs, index -> player.playAll(songs, index) },
@@ -757,13 +757,13 @@ private fun Shell(
                 onToggleLike = { player.toggleLike(it) },
                 onOpenDetail = onOpen,
                 itemKind = kind,
-                hiddenIds = if (kind == "playlist") hiddenSongs[com.aurora.music.data.TrackChoices.collectionKey(kind, id)].orEmpty() else emptySet(),
+                hiddenIds = if (kind == "playlist") hiddenSongs[com.mlls.music.data.TrackChoices.collectionKey(kind, id)].orEmpty() else emptySet(),
                 onToggleHidden = if (kind == "playlist") ({ song -> container.trackChoices.setHidden(kind, id, song.id, !container.trackChoices.isHidden(kind, id, song.id)) }) else null,
                 isItemLiked = playerState.likedIds.contains(id),
                 onToggleItemLike = { player.toggleLike(id, kind) },
-                canLikeItem = kind == com.aurora.music.foryou.MIX_KIND || container.repository.canLike(id),
-                follow = if (kind == "artist") com.aurora.music.ui.components.rememberFollowUi(container.follows, id) else null,
-                onToggleFollow = { detailState.data?.info?.let { container.follows.toggle(com.aurora.music.model.Artist(id, it.title, it.artUrl, 0)) } },
+                canLikeItem = kind == com.mlls.music.foryou.MIX_KIND || container.repository.canLike(id),
+                follow = if (kind == "artist") com.mlls.music.ui.components.rememberFollowUi(container.follows, id) else null,
+                onToggleFollow = { detailState.data?.info?.let { container.follows.toggle(com.mlls.music.model.Artist(id, it.title, it.artUrl, 0)) } },
                 downloadedIds = downloadedIds,
                 onDownload = onDownload,
                 onRemoveDownload = onRemoveDownload,
@@ -861,28 +861,28 @@ private fun Shell(
             BackupScreen(padding, container.backupManager, onBack = pop, confirm = { confirm(it) })
         }
         composable(Routes.SETTINGS_HISTORY_IMPORT) {
-            com.aurora.music.ui.screens.settings.HistoryImportScreen(padding, onBack = pop, confirm = { confirm(it) })
+            com.mlls.music.ui.screens.settings.HistoryImportScreen(padding, onBack = pop, confirm = { confirm(it) })
         }
         composable(Routes.SETTINGS_WHATS_NEW) {
-            com.aurora.music.ui.screens.settings.WhatsNewSettingsScreen(padding, onBack = pop)
+            com.mlls.music.ui.screens.settings.WhatsNewSettingsScreen(padding, onBack = pop)
         }
         composable(Routes.SETTINGS_INSIGHTS) {
-            com.aurora.music.ui.screens.settings.DetailedStatsScreen(padding, onBack = pop, onOpenInsights = { nav.navigate(Routes.INSIGHTS) },
+            com.mlls.music.ui.screens.settings.DetailedStatsScreen(padding, onBack = pop, onOpenInsights = { nav.navigate(Routes.INSIGHTS) },
                 onOpenMap = { nav.navigate(Routes.LISTENING_MAP) })
         }
-        composable(Routes.LISTENING_MAP) { com.aurora.music.ui.screens.stats.ListeningMapScreen(padding, onBack = pop) }
+        composable(Routes.LISTENING_MAP) { com.mlls.music.ui.screens.stats.ListeningMapScreen(padding, onBack = pop) }
         composable(Routes.LISTENING_MAP + "/{songId}/{at}") { entry ->
-            com.aurora.music.ui.screens.stats.ListeningMapScreen(padding, onBack = pop, songId = entry.arg("songId").ifBlank { null },
+            com.mlls.music.ui.screens.stats.ListeningMapScreen(padding, onBack = pop, songId = entry.arg("songId").ifBlank { null },
                 at = entry.arg("at").toLongOrNull())
         }
         composable(Routes.INSIGHTS) {
-            com.aurora.music.ui.screens.stats.InsightsScreen(padding, onBack = pop, onSetup = { nav.navigate(Routes.SETTINGS_INSIGHTS) },
+            com.mlls.music.ui.screens.stats.InsightsScreen(padding, onBack = pop, onSetup = { nav.navigate(Routes.SETTINGS_INSIGHTS) },
                 onOpenMap = { nav.navigate(Routes.LISTENING_MAP) })
         }
         composable(Routes.INSIGHTS + "/{period}/{date}") { entry ->
             val period = runCatching { RecapPeriod.valueOf(entry.arg("period")) }.getOrDefault(RecapPeriod.MONTH)
             val date = runCatching { LocalDate.parse(entry.arg("date")) }.getOrDefault(LocalDate.now())
-            com.aurora.music.ui.screens.stats.InsightsScreen(padding, onBack = pop, onSetup = { nav.navigate(Routes.SETTINGS_INSIGHTS) },
+            com.mlls.music.ui.screens.stats.InsightsScreen(padding, onBack = pop, onSetup = { nav.navigate(Routes.SETTINGS_INSIGHTS) },
                 initialWindow = RecapWindow.containing(period, date), onOpenMap = { nav.navigate(Routes.LISTENING_MAP) })
         }
         composable(Routes.SETTINGS_CONNECT) { ConnectSettingsScreen(padding, onBack = pop) }
@@ -899,24 +899,24 @@ private fun Shell(
             )
         }
         composable(Routes.SETTINGS_COMPARISON) {
-            val comparisonVM = viewModel { com.aurora.music.viewmodel.ComparisonViewModel(container, player) }
-            com.aurora.music.ui.screens.settings.ComparisonScreen(padding, onBack = pop, onOpenPresets = { nav.navigate(Routes.SETTINGS_PROCESSING_PRESETS) },
+            val comparisonVM = viewModel { com.mlls.music.viewmodel.ComparisonViewModel(container, player) }
+            com.mlls.music.ui.screens.settings.ComparisonScreen(padding, onBack = pop, onOpenPresets = { nav.navigate(Routes.SETTINGS_PROCESSING_PRESETS) },
                 currentSong = player.state.value.current, model = comparisonVM)
         }
-        composable(Routes.SETTINGS_LISTENING) { com.aurora.music.ui.screens.settings.ListeningLevelsScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_LISTENING) { com.mlls.music.ui.screens.settings.ListeningLevelsScreen(padding, onBack = pop) }
         composable(Routes.SETTINGS_TUNING) {
-            com.aurora.music.ui.screens.settings.TuningProjectsScreen(contentPadding = padding, onBack = pop,
+            com.mlls.music.ui.screens.settings.TuningProjectsScreen(contentPadding = padding, onBack = pop,
                 onOpenRack = { nav.navigate(Routes.SETTINGS_PROCESSING_RACK) })
         }
-        composable(Routes.SETTINGS_PRESET_RULES) { com.aurora.music.ui.screens.settings.PresetRulesScreen(padding, onBack = pop) }
-        composable(Routes.SETTINGS_SONIC) { com.aurora.music.ui.screens.settings.SonicSettingsScreen(padding, onBack = pop) }
-        composable(Routes.SETTINGS_INTEGRATION_ACOUSTID) { com.aurora.music.ui.screens.settings.AcoustIdIntegrationScreen(padding, pop) }
+        composable(Routes.SETTINGS_PRESET_RULES) { com.mlls.music.ui.screens.settings.PresetRulesScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_SONIC) { com.mlls.music.ui.screens.settings.SonicSettingsScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_INTEGRATION_ACOUSTID) { com.mlls.music.ui.screens.settings.AcoustIdIntegrationScreen(padding, pop) }
         composable(Routes.SETTINGS_INTEGRATION_DISCORD) {
             val settings = LocalDesktopContainer.current.settingsStore
             val discordScope = rememberCoroutineScope()
             var signingIn by remember { mutableStateOf(false) }
-            com.aurora.music.ui.screens.settings.DiscordIntegrationScreen(padding, onBack = pop, onOpenDiscordLogin = { signingIn = true })
-            if (signingIn) com.aurora.music.ui.screens.auth.DiscordLoginWindow(onClose = { signingIn = false }) { token ->
+            com.mlls.music.ui.screens.settings.DiscordIntegrationScreen(padding, onBack = pop, onOpenDiscordLogin = { signingIn = true })
+            if (signingIn) com.mlls.music.ui.screens.auth.DiscordLoginWindow(onClose = { signingIn = false }) { token ->
                 signingIn = false
                 discordScope.launch { settings.saveDiscord(token, "") }
             }
@@ -939,9 +939,9 @@ private fun Shell(
                 onOpenReverb = { nav.navigate(Routes.SETTINGS_REVERB) },
             )
         }
-        composable(Routes.SETTINGS_REVERB) { com.aurora.music.ui.screens.settings.ReverbSettingsScreen(padding, onBack = pop) }
-        composable(Routes.SETTINGS_LYRICS) { com.aurora.music.ui.screens.settings.LyricsSettingsScreen(padding, onBack = pop) }
-        composable(Routes.SETTINGS_MERGE) { com.aurora.music.ui.screens.settings.MergeOptionsScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_REVERB) { com.mlls.music.ui.screens.settings.ReverbSettingsScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_LYRICS) { com.mlls.music.ui.screens.settings.LyricsSettingsScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_MERGE) { com.mlls.music.ui.screens.settings.MergeOptionsScreen(padding, onBack = pop) }
         composable(Routes.SETTINGS_PROCESSING_PRESETS) {
             ProcessingPresetsScreen(padding, onBack = pop, onOpenSignalPath = { nav.navigate(Routes.SIGNAL_PATH) })
         }
@@ -958,12 +958,12 @@ private fun Shell(
         composable(Routes.SETTINGS_VISUALIZER) { VisualizerSettingsScreen(padding, pop) }
         composable(Routes.SETTINGS_SOURCES) { SourcesSettingsScreen(padding, onBack = pop, onArtistSeparators = { nav.navigate(Routes.SETTINGS_ARTIST_SEPARATORS) },
             onHiddenSongs = { nav.navigate(Routes.SETTINGS_HIDDEN_SONGS) }) }
-        composable(Routes.SETTINGS_HIDDEN_SONGS) { com.aurora.music.ui.screens.settings.HiddenSongsScreen(padding, onBack = pop) }
-        composable(Routes.SETTINGS_ARTIST_SEPARATORS) { com.aurora.music.ui.screens.settings.ArtistSeparatorsScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_HIDDEN_SONGS) { com.mlls.music.ui.screens.settings.HiddenSongsScreen(padding, onBack = pop) }
+        composable(Routes.SETTINGS_ARTIST_SEPARATORS) { com.mlls.music.ui.screens.settings.ArtistSeparatorsScreen(padding, onBack = pop) }
         composable(Routes.SETTINGS_STORAGE) { StorageSettingsScreen(padding, pop, onOpenYouTubeDownload = { nav.navigate(Routes.YOUTUBE_DOWNLOAD) },
             onOpenHistoryImport = { nav.navigate(Routes.SETTINGS_HISTORY_IMPORT) }) }
         composable(Routes.YOUTUBE_DOWNLOAD) {
-            com.aurora.music.ui.screens.youtube.YouTubeDownloadScreen(padding, onBack = pop,
+            com.mlls.music.ui.screens.youtube.YouTubeDownloadScreen(padding, onBack = pop,
                 onOpenSettings = { nav.navigate(Routes.SETTINGS_STORAGE) { launchSingleTop = true } })
         }
         composable(Routes.SETTINGS_ABOUT) { AboutSettingsScreen(padding, pop) }
@@ -973,14 +973,14 @@ private fun Shell(
     val startRadio: (Song) -> Unit = { song -> player.startSonicRadio(song) { confirm(it) } }
     val hiddenIndex by container.hiddenSongs.collectAsStateWithLifecycle()
     val hideSong: (Song, Boolean) -> Unit = remember(container, player) { { song, hide ->
-        val entry = com.aurora.music.data.HiddenSong.of(song)
+        val entry = com.mlls.music.data.HiddenSong.of(song)
         scope.launch {
             if (!hide) {
                 container.hiddenSongs.value.entriesFor(song).forEach { container.settingsStore.setSongHidden(it, false) }
                 return@launch
             }
             container.settingsStore.setSongHidden(entry, true)
-            player.dropFromQueue(com.aurora.music.data.HiddenSongs(listOf(entry))::hides)
+            player.dropFromQueue(com.mlls.music.data.HiddenSongs(listOf(entry))::hides)
             snackbarHostState.currentSnackbarData?.dismiss()
             if (snackbarHostState.showSnackbar(appString(R.string.hidden_songs_done, song.title), appString(R.string.text_undo_39fc72),
                     duration = androidx.compose.material3.SnackbarDuration.Short) == androidx.compose.material3.SnackbarResult.ActionPerformed)
@@ -1000,22 +1000,22 @@ private fun Shell(
     } }
     CompositionLocalProvider(
         LocalShownEntry provides androidx.compose.runtime.rememberUpdatedState(backStackEntry?.id),
-        com.aurora.music.ui.components.LocalStartRadio provides startRadio,
-        com.aurora.music.ui.components.LocalCanLike provides container.repository::canLikeSong,
-        com.aurora.music.ui.components.LocalHiddenSongs provides hiddenIndex,
-        com.aurora.music.ui.components.LocalHideSong provides hideSong,
-        com.aurora.music.ui.components.LocalBlockArtist provides blockArtist,
-        com.aurora.music.ui.components.LocalQueuePlayback provides remember(player, playerState.origin, playerState.isPlaying) {
-            com.aurora.music.ui.components.QueuePlayback(playerState.origin, playerState.isPlaying, player::togglePlay)
+        com.mlls.music.ui.components.LocalStartRadio provides startRadio,
+        com.mlls.music.ui.components.LocalCanLike provides container.repository::canLikeSong,
+        com.mlls.music.ui.components.LocalHiddenSongs provides hiddenIndex,
+        com.mlls.music.ui.components.LocalHideSong provides hideSong,
+        com.mlls.music.ui.components.LocalBlockArtist provides blockArtist,
+        com.mlls.music.ui.components.LocalQueuePlayback provides remember(player, playerState.origin, playerState.isPlaying) {
+            com.mlls.music.ui.components.QueuePlayback(playerState.origin, playerState.isPlaying, player::togglePlay)
         },
-        com.aurora.music.ui.components.LocalLikeMenu provides remember(player) { com.aurora.music.ui.components.LikeMenu(player::likeOptions, player::setLikedOn, player::likedSources) },
-        com.aurora.music.ui.components.LocalRepostMenu provides remember(container) { com.aurora.music.ui.components.RepostMenu(container.repository, scope, ::confirm) },
-        com.aurora.music.ui.components.LocalMatchPicker provides remember { { song: Song -> matchSong = song } },
-        com.aurora.music.ui.screens.player.LocalSongSources provides remember(player) {
-            com.aurora.music.ui.screens.player.SongSources(
+        com.mlls.music.ui.components.LocalLikeMenu provides remember(player) { com.mlls.music.ui.components.LikeMenu(player::likeOptions, player::setLikedOn, player::likedSources) },
+        com.mlls.music.ui.components.LocalRepostMenu provides remember(container) { com.mlls.music.ui.components.RepostMenu(container.repository, scope, ::confirm) },
+        com.mlls.music.ui.components.LocalMatchPicker provides remember { { song: Song -> matchSong = song } },
+        com.mlls.music.ui.screens.player.LocalSongSources provides remember(player) {
+            com.mlls.music.ui.screens.player.SongSources(
                 copies = { song -> container.repository.sourceCopies(player.anchor(song), song) },
                 releaseType = { song -> container.repository.detail("album", song.albumId)?.info?.typeLabel },
-                canRematch = { song -> com.aurora.music.data.TrackChoices.matchKey(song.streamUrl) != null || container.repository.sourceType(song)?.isCatalogue == true },
+                canRematch = { song -> com.mlls.music.data.TrackChoices.matchKey(song.streamUrl) != null || container.repository.sourceType(song)?.isCatalogue == true },
                 playFrom = player::swapCurrent,
                 rematch = { song -> matchSong = song },
                 open = { kind, id -> player.setExpanded(false); openDetail(kind, id) },
@@ -1028,17 +1028,17 @@ private fun Shell(
                 },
             )
         },
-        com.aurora.music.ui.screens.player.LocalPlayerPanes provides
+        com.mlls.music.ui.screens.player.LocalPlayerPanes provides
             (if (exploreAvailable) PlayerPane.entries else listOf(PlayerPane.LYRICS, PlayerPane.QUEUE)).let { if (aiDjActive) it - PlayerPane.QUEUE else it },
     ) {
-    matchSong?.let { com.aurora.music.ui.components.MatchPickerDialog(it, ::confirm, onSwap = player::swapCurrent) { matchSong = null } }
-    com.aurora.music.ui.components.GuestLikesPrompt(savedSessions, container.guestLikes, container::moveGuestLikes, container::guestLikesHeld,
+    matchSong?.let { com.mlls.music.ui.components.MatchPickerDialog(it, ::confirm, onSwap = player::swapCurrent) { matchSong = null } }
+    com.mlls.music.ui.components.GuestLikesPrompt(savedSessions, container.guestLikes, container::moveGuestLikes, container::guestLikesHeld,
         onMoved = { player.refreshLikes() }, notify = ::confirm, canTake = container::acceptsGuestLikes)
-    com.aurora.music.ui.components.FollowsPrompt(savedSessions, container.settingsStore.followedArtists.collectAsState(emptyList()).value,
+    com.mlls.music.ui.components.FollowsPrompt(savedSessions, container.settingsStore.followedArtists.collectAsState(emptyList()).value,
         container::keepsFollows, container::moveFollows, onMoved = { container.follows.refresh() }, notify = ::confirm)
     if (starPrompt && whatsNew == null && sessionReady == true && currentRoute != Routes.SIGN_IN) {
         LaunchedEffect(Unit) { store.setStarPromptSeen() }
-        com.aurora.music.ui.components.StarPrompt(onClose = { starPrompt = false })
+        com.mlls.music.ui.components.StarPrompt(onClose = { starPrompt = false })
     }
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -1225,7 +1225,7 @@ private fun Shell(
                                 )
                             }
                             composable(Routes.EXPLORE) {
-                                com.aurora.music.ui.screens.explore.ExploreScreen(
+                                com.mlls.music.ui.screens.explore.ExploreScreen(
                                     contentPadding = inner,
                                     onOpenDetail = { kind, id -> openDetail(kind, id) },
                                     onPlayAll = { songs, index -> player.playAll(songs, index) },
@@ -1234,15 +1234,15 @@ private fun Shell(
                             }
                             composable(Routes.TAG_EDIT, arguments = listOf(navArgument("songId") { defaultValue = "" })) { entry ->
                                 val songId = entry.arg("songId")
-                                val tagVM = viewModel(key = "tag-edit-$songId") { com.aurora.music.viewmodel.TagEditViewModel(container) }
+                                val tagVM = viewModel(key = "tag-edit-$songId") { com.mlls.music.viewmodel.TagEditViewModel(container) }
                                 LaunchedEffect(songId) { tagVM.load(songId) }
                                 val tagState by tagVM.state.collectAsStateWithLifecycle()
-                                com.aurora.music.ui.screens.detail.TagEditScreen(contentPadding = inner, state = tagState, onEdit = tagVM::edit, onMatch = tagVM::matchOnline,
+                                com.mlls.music.ui.screens.detail.TagEditScreen(contentPadding = inner, state = tagState, onEdit = tagVM::edit, onMatch = tagVM::matchOnline,
                                     onApplyMatch = tagVM::applyMatch, onIdentify = if (container.acoustId.available && tagState.localFile) ({ tagVM.identify() }) else null,
                                     identifying = tagState.identifying, onBack = { navController.popBackStack() }, confirm = { confirm(it) })
                             }
                             composable(Routes.AI_PLAYLIST) {
-                                com.aurora.music.ui.screens.aidj.AiPlaylistScreen(
+                                com.mlls.music.ui.screens.aidj.AiPlaylistScreen(
                                     contentPadding = inner,
                                     current = playerState.current.takeIf { it.id.isNotEmpty() },
                                     onBack = { navController.popBackStack() },
@@ -1251,20 +1251,20 @@ private fun Shell(
                                 )
                             }
                             composable(Routes.RADIO) {
-                                com.aurora.music.ui.screens.radio.RadioScreen(contentPadding = inner, onBack = { navController.popBackStack() }, onPlay = { player.play(it) })
+                                com.mlls.music.ui.screens.radio.RadioScreen(contentPadding = inner, onBack = { navController.popBackStack() }, onPlay = { player.play(it) })
                             }
                             composable(Routes.PODCASTS) {
-                                com.aurora.music.ui.screens.podcasts.PodcastsScreen(contentPadding = inner, onBack = { navController.popBackStack() },
+                                com.mlls.music.ui.screens.podcasts.PodcastsScreen(contentPadding = inner, onBack = { navController.popBackStack() },
                                     onOpenPodcast = { p -> navController.navigate(Routes.podcastDetail(p.feedUrl, p.displayTitle, p.imageUrl.orEmpty(), p.author.orEmpty())) })
                             }
                             composable(Routes.PODCAST_DETAIL, arguments = listOf(navArgument("feed") { defaultValue = "" }, navArgument("title") { defaultValue = "" },
                                 navArgument("image") { defaultValue = "" }, navArgument("author") { defaultValue = "" })) { entry ->
-                                com.aurora.music.ui.screens.podcasts.PodcastDetailScreen(contentPadding = inner, feedUrl = entry.arg("feed"), title = entry.arg("title"),
+                                com.mlls.music.ui.screens.podcasts.PodcastDetailScreen(contentPadding = inner, feedUrl = entry.arg("feed"), title = entry.arg("title"),
                                     imageUrl = entry.arg("image"), author = entry.arg("author"), onBack = { navController.popBackStack() }, onPlay = { player.playAll(listOf(it), 0, it.playbackCollection) })
                             }
                             composable(Routes.EXPLORE_CATEGORY,
                                 arguments = listOf(navArgument("params") { defaultValue = "" }, navArgument("title") { defaultValue = "" })) { entry ->
-                                com.aurora.music.ui.screens.explore.ExploreCategoryScreen(
+                                com.mlls.music.ui.screens.explore.ExploreCategoryScreen(
                                     contentPadding = inner,
                                     params = entry.arg("params"),
                                     title = entry.arg("title"),
@@ -1304,7 +1304,7 @@ private fun Shell(
                                     onRemoveRecent = { searchVM.removeRecent(it) },
                                     onClearRecents = { searchVM.clearRecents() },
                                     onCommitSearch = { searchVM.commit() },
-                                    jumpBackIn = if (com.aurora.music.data.HomeSection.RECENT in com.aurora.music.ui.theme.LocalUiPrefs.current.hiddenHomeSections) emptyList() else homeState.data.recentlyPlayed,
+                                    jumpBackIn = if (com.mlls.music.data.HomeSection.RECENT in com.mlls.music.ui.theme.LocalUiPrefs.current.hiddenHomeSections) emptyList() else homeState.data.recentlyPlayed,
                                     onPlayCollection = { kind, id, shuffle -> playCollection(kind, id, shuffle) },
                                 )
                             }
@@ -1316,7 +1316,7 @@ private fun Shell(
                                 val libraryState by libraryVM.state.collectAsStateWithLifecycle()
                                 LaunchedEffect(libraryState.songs.size) { player.checkLiked(libraryState.songs) }
                                 var librarySelection by rememberSaveable { mutableStateOf<String?>(null) }
-                                if (showImport) com.aurora.music.ui.screens.library.ImportPlaylistDialog(container.playlistImporter,
+                                if (showImport) com.mlls.music.ui.screens.library.ImportPlaylistDialog(container.playlistImporter,
                                     onOpen = { id -> openDetail("playlist", id) },
                                     onImported = { libraryVM.load(); playlistsVersion++ }, onDismiss = { showImport = false })
                                 BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -1385,7 +1385,7 @@ private fun Shell(
                                                 onOpenFolders = { navController.navigate(Routes.folders()) },
                                                 onOpenRadio = { navController.navigate(Routes.RADIO) },
                                                 onAiDj = openAiDj.takeIf { player.aiDj != null },
-                                                aiDjDetail = aiDjState?.takeIf { it.active }?.let { com.aurora.music.ui.screens.aidj.aiDjLabel(it) } ?: appString(R.string.ai_dj_tile_detail),
+                                                aiDjDetail = aiDjState?.takeIf { it.active }?.let { com.mlls.music.ui.screens.aidj.aiDjLabel(it) } ?: appString(R.string.ai_dj_tile_detail),
                                                 onOpenPodcasts = { navController.navigate(Routes.PODCASTS) },
                                                 onOpenYouTubeDownload = { navController.navigate(Routes.YOUTUBE_DOWNLOAD) },
                                                 onPlayCollection = { id, kind ->
@@ -1435,7 +1435,7 @@ private fun Shell(
                                                 sourceLabel = session?.typeLabel?.localizedMediaType().orEmpty(),
                                                 onSignIn = { authVM.reset(); navController.navigate(Routes.SIGN_IN) },
                                                 folderEdits = remember(libraryVM) {
-                                                    com.aurora.music.ui.screens.library.FolderEdits(libraryVM::createFolder, libraryVM::renameFolder, libraryVM::deleteFolder, libraryVM::moveToFolder)
+                                                    com.mlls.music.ui.screens.library.FolderEdits(libraryVM::createFolder, libraryVM::renameFolder, libraryVM::deleteFolder, libraryVM::moveToFolder)
                                                 },
                                                 followed = container.follows.followed.collectAsState().value,
                                                 followedIds = container.follows.ids.collectAsState().value,
@@ -1488,7 +1488,7 @@ private fun Shell(
                                     onOpenFolder = { id, name -> navController.navigate(Routes.folders(id, name)) },
                                     onPlayAll = { songs, index -> player.playCollection("folder", fid, songs, index, songs.size) },
                                     onShufflePlay = { songs -> player.shuffleCollection("folder", fid, songs, songs.size) },
-                                    origin = com.aurora.music.data.QueueOrigin.of("folder", fid),
+                                    origin = com.mlls.music.data.QueueOrigin.of("folder", fid),
                                     onAddToQueue = { player.addToQueue(it); confirm(appString(R.string.text_added_to_queue_9d7749)) },
                                     onPlayNext = { player.playNext(it); confirm(appString(R.string.text_playing_next_b23445)) },
                                     onToggleLike = { player.toggleLike(it) },
@@ -1786,8 +1786,8 @@ private fun Shell(
                 LivePlayer(player) { live -> VisualizerScreen(state = live, onClose = { showVisualizer = false }) }
             }
             if (showMix) {
-                Box(Modifier.fillMaxSize().background(com.aurora.music.ui.theme.solidColors().background)) {
-                    com.aurora.music.ui.screens.player.MixScreen(mixVM, mixQueue, onClose = { showMix = false })
+                Box(Modifier.fillMaxSize().background(com.mlls.music.ui.theme.solidColors().background)) {
+                    com.mlls.music.ui.screens.player.MixScreen(mixVM, mixQueue, onClose = { showMix = false })
                 }
             }
             val tour = whatsNew?.let { versions -> WhatsNewCatalog.releases.filter { it.version in versions }.reversed() }
@@ -1877,7 +1877,7 @@ private fun DownloadProgressBanner(count: Int) {
             .fillMaxWidth()
             .then(if (classic) Modifier.paperClip(RoundedCornerShape(themedCorner(18.dp)))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh.fade(0.96f))
-                .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(18.dp))))
+                .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(18.dp))))
                 .glassEdge(RoundedCornerShape(themedCorner(18.dp)))
                 else Modifier.auroraPanel(MaterialTheme.shapes.large))
             .padding(horizontal = 14.dp, vertical = 10.dp),

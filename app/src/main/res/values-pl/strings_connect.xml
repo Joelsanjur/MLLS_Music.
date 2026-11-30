@@ -17,9 +17,9 @@
     <string name="connect_preset">"Preset"</string>
     <string name="connect_sources_note">"Utwory są odtwarzane ze źródeł tamtego urządzenia."</string>
     <string name="connect_reachable_at">"Dostępne pod adresem"</string>
-    <string name="connect_none_found">"Nie znaleziono innych urządzeń Aurora. Włącz tam zdalne sterowanie i wyszukaj ponownie."</string>
-    <string name="connect_settings_title">"Aurora Connect"</string>
-    <string name="connect_settings_summary">"Steruj innymi urządzeniami Aurora lub pozwól im sterować tym"</string>
+    <string name="connect_none_found">"Nie znaleziono innych urządzeń MLLS Music. Włącz tam zdalne sterowanie i wyszukaj ponownie."</string>
+    <string name="connect_settings_title">"MLLS Music Connect"</string>
+    <string name="connect_settings_summary">"Steruj innymi urządzeniami MLLS Music lub pozwól im sterować tym"</string>
     <string name="connect_continue">"Dalej"</string>
     <string name="connect_this_key">"Klucz tego urządzenia: %1$s"</string>
     <string name="connect_settings_link">"Kod parowania, adresy i urządzenia"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"%1$s nie może odtworzyć tych utworów. Zaloguj się tam do tej samej usługi muzycznej."</string>
     <string name="connect_error_disabled">"Zdalne sterowanie jest wyłączone na %1$s. Włącz je tam."</string>
     <string name="connect_error_unpaired">"%1$s nie akceptuje już tego urządzenia. Sparuj je ponownie."</string>
-    <string name="connect_error_unreachable">"Nie można połączyć się z %1$s. Sprawdź, czy oba urządzenia są w tej samej sieci i czy Aurora jest tam otwarta."</string>
+    <string name="connect_error_unreachable">"Nie można połączyć się z %1$s. Sprawdź, czy oba urządzenia są w tej samej sieci i czy MLLS Music jest tam otwarta."</string>
     <string name="connect_error_lost">"Utracono połączenie z %1$s."</string>
 </resources>

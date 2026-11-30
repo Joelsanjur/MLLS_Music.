@@ -21,7 +21,7 @@
     <string name="whats_new_fix_glass">"Liquid Glass segue il colore d'accento, le barre e il layout del lettore"</string>
     <string name="whats_new_fix_appearance">"Aspetto è diviso in Temi, Layout, Testo, Lettore e Home e Libreria"</string>
     <string name="whats_new_fix_about">"Link al sito web e a Discord in Info"</string>
-    <string name="whats_new_fix_swipe">"La musica continua quando chiudi Aurora con uno swipe"</string>
+    <string name="whats_new_fix_swipe">"La musica continua quando chiudi MLLS Music con uno swipe"</string>
     <string name="whats_new_fix_open_player">"La notifica e il widget aprono il lettore a schermo intero"</string>
     <string name="whats_new_fix_back">"Indietro chiude prima il lettore a schermo intero"</string>
     <string name="whats_new_fix_sd_card">"I brani su una scheda SD compaiono appena scegli la loro cartella"</string>

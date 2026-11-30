@@ -1,4 +1,4 @@
-package com.aurora.music.ui.settings.audio
+package com.mlls.music.ui.settings.audio
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -6,14 +6,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.aurora.music.navigation.Routes
-import com.aurora.music.playback.engine.OutputRateMode
-import com.aurora.music.playback.engine.OutputRatePolicy
-import com.aurora.music.ui.screens.settings.AdvancedAudioSettingsScreen
-import com.aurora.music.ui.screens.settings.LoudnessSettingsScreen
-import com.aurora.music.ui.screens.settings.OutputRateSettings
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.distinctColors
+import com.mlls.music.navigation.Routes
+import com.mlls.music.playback.engine.OutputRateMode
+import com.mlls.music.playback.engine.OutputRatePolicy
+import com.mlls.music.ui.screens.settings.AdvancedAudioSettingsScreen
+import com.mlls.music.ui.screens.settings.LoudnessSettingsScreen
+import com.mlls.music.ui.screens.settings.OutputRateSettings
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.distinctColors
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

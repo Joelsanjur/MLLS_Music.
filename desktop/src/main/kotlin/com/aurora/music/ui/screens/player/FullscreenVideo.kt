@@ -1,9 +1,9 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.animation.AnimatedVisibility
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -53,11 +53,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.video.VideoPlayer
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.components.formatTime
+import com.mlls.music.R
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.video.VideoPlayer
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.components.formatTime
 import kotlinx.coroutines.delay
 
 // a headless toolkit can't make cursors, so the pointer just stays visible there
@@ -147,7 +147,7 @@ internal fun FullscreenMusicVideo(
                         modifier = Modifier.padding(horizontal = 18.dp).size(56.dp).paperClip(CircleShape).background(accent).pointerHoverIcon(PointerIcon.Hand),
                     ) {
                         val playPause = appString(R.string.text_play_pause_14a1d0)
-                        com.aurora.music.ui.components.PlayPauseIcon(state.isPlaying, MaterialTheme.colorScheme.onPrimary, Modifier.size(24.dp).semantics { contentDescription = playPause })
+                        com.mlls.music.ui.components.PlayPauseIcon(state.isPlaying, MaterialTheme.colorScheme.onPrimary, Modifier.size(24.dp).semantics { contentDescription = playPause })
                     }
                     IconButton(onClick = { wake(); onNext() }, Modifier.pointerHoverIcon(PointerIcon.Hand)) {
                         Icon(Icons.Filled.SkipNext, appString(R.string.text_next_bc9819), tint = Color.White)

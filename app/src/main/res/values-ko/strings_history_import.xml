@@ -42,7 +42,7 @@
     <string name="history_import_skip_not_a_play">재생이 아닌 이벤트</string>
     <string name="history_import_skip_duplicate">이 파일들에 중복으로 포함됨</string>
     <string name="history_import_skip_already">이미 가져옴</string>
-    <string name="history_import_skip_aurora">Aurora 자체 기록에 이미 있음</string>
+    <string name="history_import_skip_aurora">MLLS Music 자체 기록에 이미 있음</string>
     <string name="history_import_skip_full">기록 한도인 재생 25만 회 초과</string>
     <string name="history_import_storage">가져온 청취 기록</string>
     <string name="history_import_manage">관리</string>

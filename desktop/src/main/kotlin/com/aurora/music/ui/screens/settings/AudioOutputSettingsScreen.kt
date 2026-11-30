@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -48,23 +48,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.desktop.audio.ExclusiveFormats
-import com.aurora.music.desktop.audio.LinuxOutputBackend
-import com.aurora.music.desktop.natives.AudioDevices
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.natives.MixFormat
-import com.aurora.music.desktop.platform.DesktopSettings
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.desktop.ui.LocalPlayer
-import com.aurora.music.playback.engine.OutputRatePolicy
+import com.mlls.music.desktop.audio.ExclusiveFormats
+import com.mlls.music.desktop.audio.LinuxOutputBackend
+import com.mlls.music.desktop.natives.AudioDevices
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.natives.MixFormat
+import com.mlls.music.desktop.platform.DesktopSettings
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.desktop.ui.LocalPlayer
+import com.mlls.music.playback.engine.OutputRatePolicy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 import androidx.compose.animation.animateColorAsState
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 
 internal val OUTPUT_SUMMARY: String get() = appString(R.string.text_device_exclusive_mode_and_buffer_f2337c)
 

@@ -1,39 +1,39 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.ai.isDjSpeech
-import com.aurora.music.R
-import com.aurora.music.desktop.audio.decode.DecoderException
-import com.aurora.music.desktop.audio.decode.DecoderInterruptedException
-import com.aurora.music.desktop.audio.decode.FfmpegDecoder
-import com.aurora.music.desktop.audio.decode.HttpOptions
-import com.aurora.music.desktop.audio.decode.StreamInfo
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceEvent
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.natives.OutputStatus
-import com.aurora.music.desktop.natives.OutputException
-import com.aurora.music.localization.appString
-import com.aurora.music.mix.MixMath
-import com.aurora.music.model.Song
-import com.aurora.music.playback.ConvolutionPreparationState
-import com.aurora.music.playback.ImpulseResponse
-import com.aurora.music.playback.PcmConstants
-import com.aurora.music.playback.PcmLevelMeter
-import com.aurora.music.playback.VisualizerController
-import com.aurora.music.playback.chain.ChainFormat
-import com.aurora.music.playback.chain.DspChain
-import com.aurora.music.playback.chain.DspChainReport
-import com.aurora.music.playback.chain.DspChainSettings
-import com.aurora.music.playback.chain.PcmOutputEncoder
-import com.aurora.music.playback.chain.applySettings
-import com.aurora.music.playback.chain.dspParams
-import com.aurora.music.playback.engine.AudioBlock
-import com.aurora.music.playback.engine.AudioStreamFormat
-import com.aurora.music.playback.engine.ChannelLayout
-import com.aurora.music.playback.engine.OutputDitherMode
-import com.aurora.music.playback.engine.PcmEncoding
-import com.aurora.music.playback.engine.RackNodeMeter
-import com.aurora.music.util.AppLog
+import com.mlls.music.ai.isDjSpeech
+import com.mlls.music.R
+import com.mlls.music.desktop.audio.decode.DecoderException
+import com.mlls.music.desktop.audio.decode.DecoderInterruptedException
+import com.mlls.music.desktop.audio.decode.FfmpegDecoder
+import com.mlls.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.desktop.audio.decode.StreamInfo
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceEvent
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.natives.OutputStatus
+import com.mlls.music.desktop.natives.OutputException
+import com.mlls.music.localization.appString
+import com.mlls.music.mix.MixMath
+import com.mlls.music.model.Song
+import com.mlls.music.playback.ConvolutionPreparationState
+import com.mlls.music.playback.ImpulseResponse
+import com.mlls.music.playback.PcmConstants
+import com.mlls.music.playback.PcmLevelMeter
+import com.mlls.music.playback.VisualizerController
+import com.mlls.music.playback.chain.ChainFormat
+import com.mlls.music.playback.chain.DspChain
+import com.mlls.music.playback.chain.DspChainReport
+import com.mlls.music.playback.chain.DspChainSettings
+import com.mlls.music.playback.chain.PcmOutputEncoder
+import com.mlls.music.playback.chain.applySettings
+import com.mlls.music.playback.chain.dspParams
+import com.mlls.music.playback.engine.AudioBlock
+import com.mlls.music.playback.engine.AudioStreamFormat
+import com.mlls.music.playback.engine.ChannelLayout
+import com.mlls.music.playback.engine.OutputDitherMode
+import com.mlls.music.playback.engine.PcmEncoding
+import com.mlls.music.playback.engine.RackNodeMeter
+import com.mlls.music.util.AppLog
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -382,7 +382,7 @@ class DesktopPlaybackEngine(
         synchronized(chains) { chains.forEach { it.engine.setRackImpulses(impulses) } }
     }
 
-    override fun setReverb(prefs: com.aurora.music.data.ReverbPrefs) {
+    override fun setReverb(prefs: com.mlls.music.data.ReverbPrefs) {
         synchronized(chains) { chains.forEach { it.engine.reverbSettings = prefs } }
     }
 

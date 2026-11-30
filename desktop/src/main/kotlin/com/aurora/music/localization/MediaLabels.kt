@@ -1,6 +1,6 @@
-package com.aurora.music.localization
+package com.mlls.music.localization
 
-import com.aurora.music.R
+import com.mlls.music.R
 import java.util.Locale
 
 fun String.localizedMediaType(): String = when (lowercase(Locale.ROOT)) {

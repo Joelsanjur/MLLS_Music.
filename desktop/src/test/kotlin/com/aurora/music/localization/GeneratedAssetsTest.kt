@@ -1,4 +1,4 @@
-package com.aurora.music.localization
+package com.mlls.music.localization
 
 import androidx.compose.ui.text.Paragraph
 import androidx.compose.ui.text.TextStyle
@@ -9,11 +9,11 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.aurora.music.desktop.platform.BuildInfo
-import com.aurora.music.desktop.resources.AuroraLogo
-import com.aurora.music.desktop.resources.DmSans
-import com.aurora.music.desktop.resources.Manrope
-import com.aurora.music.desktop.resources.PlusJakartaSans
+import com.mlls.music.desktop.platform.BuildInfo
+import com.mlls.music.desktop.resources.AuroraLogo
+import com.mlls.music.desktop.resources.DmSans
+import com.mlls.music.desktop.resources.Manrope
+import com.mlls.music.desktop.resources.PlusJakartaSans
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

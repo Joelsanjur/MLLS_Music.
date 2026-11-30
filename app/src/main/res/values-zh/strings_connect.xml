@@ -17,9 +17,9 @@
     <string name="connect_preset">"预设"</string>
     <string name="connect_sources_note">"歌曲从该设备自己的音源播放。"</string>
     <string name="connect_reachable_at">"访问地址"</string>
-    <string name="connect_none_found">"未找到其他 Aurora 设备。请在那台设备上开启远程控制，然后重新搜索。"</string>
-    <string name="connect_settings_title">"Aurora Connect"</string>
-    <string name="connect_settings_summary">"控制其他 Aurora 设备，或让它们控制本设备"</string>
+    <string name="connect_none_found">"未找到其他 MLLS Music 设备。请在那台设备上开启远程控制，然后重新搜索。"</string>
+    <string name="connect_settings_title">"MLLS Music Connect"</string>
+    <string name="connect_settings_summary">"控制其他 MLLS Music 设备，或让它们控制本设备"</string>
     <string name="connect_continue">"继续"</string>
     <string name="connect_this_key">"本设备密钥：%1$s"</string>
     <string name="connect_settings_link">"配对码、地址和设备"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"%1$s 无法播放这些歌曲。请在那台设备上登录同一音乐服务。"</string>
     <string name="connect_error_disabled">"%1$s 上的远程控制已关闭。请在那台设备上开启。"</string>
     <string name="connect_error_unpaired">"%1$s 不再接受此设备。请重新配对。"</string>
-    <string name="connect_error_unreachable">"无法连接到 %1$s。请确认两台设备在同一网络中，并且那台设备上的 Aurora 已打开。"</string>
+    <string name="connect_error_unreachable">"无法连接到 %1$s。请确认两台设备在同一网络中，并且那台设备上的 MLLS Music 已打开。"</string>
     <string name="connect_error_lost">"与 %1$s 的连接已断开。"</string>
 </resources>

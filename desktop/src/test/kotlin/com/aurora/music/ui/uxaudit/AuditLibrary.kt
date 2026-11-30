@@ -1,7 +1,7 @@
-package com.aurora.music.ui.uxaudit
+package com.mlls.music.ui.uxaudit
 
-import com.aurora.music.desktop.audio.decode.TestAssets
-import com.aurora.music.desktop.audio.decode.taggedFlac
+import com.mlls.music.desktop.audio.decode.TestAssets
+import com.mlls.music.desktop.audio.decode.taggedFlac
 import org.jetbrains.skia.Color
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.GradientStyle

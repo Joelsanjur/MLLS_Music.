@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Seulement la musique des dossiers que vous choisissez"</string>
     <string name="local_folders_add">"Ajouter un dossier"</string>
     <string name="local_folders_exclude">"Exclure un dossier"</string>
-    <string name="local_folders_exclude_summary">"Les dossiers exclus sont ignorés dans les deux modes. Les titres qu’Aurora enregistre dans Music/Aurora restent, sauf si vous excluez ce dossier lui-même."</string>
+    <string name="local_folders_exclude_summary">"Les dossiers exclus sont ignorés dans les deux modes. Les titres qu’MLLS Music enregistre dans Music/MLLS Music restent, sauf si vous excluez ce dossier lui-même."</string>
     <string name="local_folders_unsupported">"Choisissez un dossier dans le stockage de l’appareil ou sur la carte SD."</string>
 </resources>

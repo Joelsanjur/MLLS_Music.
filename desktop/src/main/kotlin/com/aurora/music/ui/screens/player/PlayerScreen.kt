@@ -1,14 +1,14 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.ui.theme.likePop
-import com.aurora.music.ui.components.PlayPauseIcon
-import com.aurora.music.ui.components.MarqueeText
-import com.aurora.music.data.LongForm
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.likePop
+import com.mlls.music.ui.components.PlayPauseIcon
+import com.mlls.music.ui.components.MarqueeText
+import com.mlls.music.data.LongForm
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.VideoLibrary
@@ -18,8 +18,8 @@ import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.SpeakerNotes
 import androidx.compose.material.icons.filled.SpeakerNotesOff
 import androidx.compose.material.icons.filled.Lyrics
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -144,33 +144,33 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.CompositionLocalProvider
-import com.aurora.music.data.GesturePrefs
-import com.aurora.music.data.PlayerStyle
-import com.aurora.music.data.SeekStyle
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.rules.RuleSource
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.player.RepeatMode
-import com.aurora.music.desktop.ui.LocalPlayer
-import com.aurora.music.desktop.ui.LocalWindowShown
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.HoverTooltip
-import com.aurora.music.ui.components.CoverKey
-import com.aurora.music.ui.components.PaneDivider
-import com.aurora.music.ui.components.VolumeControl
-import com.aurora.music.ui.components.Waveform
-import com.aurora.music.ui.components.formatTime
-import com.aurora.music.ui.theme.LocalGlass
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.auroraBackdrop
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.glassEdge
-import com.aurora.music.ui.theme.glassSheen
-import com.aurora.music.model.accent
-import com.aurora.music.ui.theme.themedCorner
-import com.aurora.music.ui.theme.playerColorScheme
-import com.aurora.music.ui.theme.readableAccent
-import com.aurora.music.ui.theme.styleColorScheme
+import com.mlls.music.data.GesturePrefs
+import com.mlls.music.data.PlayerStyle
+import com.mlls.music.data.SeekStyle
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.rules.RuleSource
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.player.RepeatMode
+import com.mlls.music.desktop.ui.LocalPlayer
+import com.mlls.music.desktop.ui.LocalWindowShown
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.HoverTooltip
+import com.mlls.music.ui.components.CoverKey
+import com.mlls.music.ui.components.PaneDivider
+import com.mlls.music.ui.components.VolumeControl
+import com.mlls.music.ui.components.Waveform
+import com.mlls.music.ui.components.formatTime
+import com.mlls.music.ui.theme.LocalGlass
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.auroraBackdrop
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.glassEdge
+import com.mlls.music.ui.theme.glassSheen
+import com.mlls.music.model.accent
+import com.mlls.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.playerColorScheme
+import com.mlls.music.ui.theme.readableAccent
+import com.mlls.music.ui.theme.styleColorScheme
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
@@ -179,7 +179,7 @@ import kotlin.math.roundToInt
 fun PlayerScreen(
     state: PlayerUiState,
     onOpenMix: (() -> Unit)? = null,
-    video: com.aurora.music.desktop.video.VideoPlayer? = null,
+    video: com.mlls.music.desktop.video.VideoPlayer? = null,
     onRequestVideo: (canvas: Boolean) -> Unit = {},
     onVideoVisibleChange: (Boolean) -> Unit = {},
     onVideoQualityChange: (Int?) -> Unit = {},
@@ -325,7 +325,7 @@ fun PlayerScreen(
                         onClick = { showMenu = false; onOpenVisualizer() },
                         leadingIcon = { Icon(Icons.Filled.GraphicEq, null) },
                     )
-                    if (state.hasTrack) com.aurora.music.ui.components.RepostMenuItem(song) { showMenu = false }
+                    if (state.hasTrack) com.mlls.music.ui.components.RepostMenuItem(song) { showMenu = false }
                     if (state.hasTrack) CopyLinkMenuItem(song) { linking = true }
                     if (comments.supported) DropdownMenuItem(
                         text = { Text(appString(R.string.player_comments)) },
@@ -449,8 +449,8 @@ fun PlayerScreen(
             val likeTint by animateColorAsState(
                 if (state.isCurrentLiked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, label = "like",
             )
-            if (com.aurora.music.ui.components.LocalCanLike.current(song.id)) {
-                com.aurora.music.ui.components.LikeHeart(song, onToggleLike, Modifier.size(48.dp).paperClip(CircleShape)) {
+            if (com.mlls.music.ui.components.LocalCanLike.current(song.id)) {
+                com.mlls.music.ui.components.LikeHeart(song, onToggleLike, Modifier.size(48.dp).paperClip(CircleShape)) {
                     Icon(
                         imageVector = if (state.isCurrentLiked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                         contentDescription = appString(R.string.text_like_c7e02c),
@@ -468,7 +468,7 @@ fun PlayerScreen(
                     Artwork(song.artworkUrl, song.accent, Modifier.size(56.dp), corner = themedCorner(10.dp))
                     Spacer(Modifier.width(14.dp))
                 } else if (state.isPlaying) {
-                    com.aurora.music.ui.components.LottieEqualizer(
+                    com.mlls.music.ui.components.LottieEqualizer(
                         modifier = Modifier.size(28.dp)
                             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                             .drawWithContent {
@@ -626,7 +626,7 @@ fun PlayerScreen(
                 VolumeControl(volume, onVolumeChange, onToggleMute, volumeWidth, Modifier.padding(start = 8.dp), fill = accent)
             }
         }
-        val speech = song.id.startsWith(com.aurora.music.ai.DJ_SPEECH_PREFIX)
+        val speech = song.id.startsWith(com.mlls.music.ai.DJ_SPEECH_PREFIX)
         val controls: @Composable (Dp) -> Unit = { volumeWidth ->
             titles()
             if (!speech) {
@@ -646,7 +646,7 @@ fun PlayerScreen(
             else Modifier.auroraPanel(MaterialTheme.shapes.extraLarge)
         val spacing = ui.tabletPanelSpacing.dp.coerceAtLeast(4.dp)
         var split by remember(ui.tabletPlayerSplit) { mutableFloatStateOf(ui.tabletPlayerSplit) }
-        val splitRange = com.aurora.music.data.TabletSetting.PLAYER_SPLIT.range
+        val splitRange = com.mlls.music.data.TabletSetting.PLAYER_SPLIT.range
         val density = androidx.compose.ui.platform.LocalDensity.current
         androidx.compose.animation.AnimatedVisibility(canvasPlayer != null, Modifier.matchParentSize(), enter = fadeIn(tween(500)), exit = fadeOut(tween(300))) {
             (canvasPlayer ?: video)?.let { CanvasAmbient(it, stageBounds, Modifier.fillMaxSize()) }
@@ -842,8 +842,8 @@ private fun CoverOverlay(
                         Column(Modifier.weight(1f)) {
                             SongTitles(song, MaterialTheme.typography.headlineMedium, MaterialTheme.typography.titleMedium, onOpenAlbum, onOpenArtist)
                         }
-                        if (com.aurora.music.ui.components.LocalCanLike.current(song.id)) {
-                            com.aurora.music.ui.components.LikeHeart(song, onToggleLike, Modifier.size(48.dp).paperClip(CircleShape)) {
+                        if (com.mlls.music.ui.components.LocalCanLike.current(song.id)) {
+                            com.mlls.music.ui.components.LikeHeart(song, onToggleLike, Modifier.size(48.dp).paperClip(CircleShape)) {
                                 Icon(if (state.isCurrentLiked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                                     appString(R.string.text_like_c7e02c), Modifier.size(28.dp))
                             }
@@ -927,7 +927,7 @@ internal fun MarqueeTitle(
                         }
                     }
                 } else Modifier)
-        if (fit) com.aurora.music.ui.screens.home.DriftTitle(text, gestures, maxLines = 2)
+        if (fit) com.mlls.music.ui.screens.home.DriftTitle(text, gestures, maxLines = 2)
         else MarqueeText(text, style, color, fontWeight = fontWeight, modifier = gestures)
         menu()
     }
@@ -936,7 +936,7 @@ internal fun MarqueeTitle(
 // a click opens the album or artist; a double or right click, or a click with nothing to open, the song's menu
 @Composable
 internal fun SongTitles(
-    song: com.aurora.music.model.Song,
+    song: com.mlls.music.model.Song,
     titleStyle: androidx.compose.ui.text.TextStyle,
     artistStyle: androidx.compose.ui.text.TextStyle,
     openAlbum: (() -> Unit)?,
@@ -954,7 +954,7 @@ internal fun SongTitles(
 
 @Composable
 private fun SongTitleLines(
-    song: com.aurora.music.model.Song,
+    song: com.mlls.music.model.Song,
     titleStyle: androidx.compose.ui.text.TextStyle,
     artistStyle: androidx.compose.ui.text.TextStyle,
     openAlbum: (() -> Unit)?,
@@ -977,14 +977,14 @@ private fun SongTitleLines(
     }
 }
 
-private fun sourceLabel(song: com.aurora.music.model.Song): String? = when {
+private fun sourceLabel(song: com.mlls.music.model.Song): String? = when {
     song.streamUrl.isBlank() -> null
     song.playbackSource?.source == RuleSource.DOWNLOAD -> appString(R.string.text_downloaded_c61970)
     song.streamUrl.startsWith("file:") -> appString(R.string.text_local_dc99d5)
     else -> appString(R.string.text_streaming_1e8325)
 }
 
-private fun formatBadge(song: com.aurora.music.model.Song): String {
+private fun formatBadge(song: com.mlls.music.model.Song): String {
     val parts = mutableListOf<String>()
     if (song.suffix.isNotBlank()) parts.add(song.suffix.uppercase())
     if (song.sampleRateHz > 0) parts.add(appString(R.string.text_1f_khz_92ed69).format(song.sampleRateHz / 1000f))
@@ -1019,7 +1019,7 @@ private fun canvasColors(): ColorScheme {
 
 // the canvas's own colour fills the player and a blurred copy glows out from behind the card
 @Composable
-private fun CanvasAmbient(player: com.aurora.music.desktop.video.VideoPlayer, stage: State<Rect>, modifier: Modifier) {
+private fun CanvasAmbient(player: com.mlls.music.desktop.video.VideoPlayer, stage: State<Rect>, modifier: Modifier) {
     val frame = player.frame.collectAsState()
     var origin by remember { mutableStateOf(Offset.Zero) }
     Box(modifier.onGloballyPositioned { origin = it.positionInWindow() }.drawBehind {
@@ -1132,7 +1132,7 @@ private fun SeekBar(
 
 /** The latest decoded frame, letterboxed for music videos or cropped to fill for canvases. */
 @Composable
-fun VideoSurface(player: com.aurora.music.desktop.video.VideoPlayer, modifier: Modifier = Modifier, corner: Dp = 0.dp, fill: Boolean = false) {
+fun VideoSurface(player: com.mlls.music.desktop.video.VideoPlayer, modifier: Modifier = Modifier, corner: Dp = 0.dp, fill: Boolean = false) {
     val frame = player.frame.collectAsState()
     Box(modifier.paperClip(RoundedCornerShape(corner)).background(Color.Black).drawBehind { frame.value?.let { drawFrame(it, crop = fill) } })
 }
@@ -1141,7 +1141,7 @@ fun VideoSurface(player: com.aurora.music.desktop.video.VideoPlayer, modifier: M
 internal fun VideoQualityControl(qualityHeight: Int?, onQualityChange: (Int?) -> Unit, modifier: Modifier = Modifier) {
     var expanded by remember { mutableStateOf(false) }
     Box(modifier) {
-        com.aurora.music.ui.theme.FilledTonalButton(onClick = { expanded = true }, modifier = Modifier.height(36.dp).pointerHoverIcon(PointerIcon.Hand),
+        com.mlls.music.ui.theme.FilledTonalButton(onClick = { expanded = true }, modifier = Modifier.height(36.dp).pointerHoverIcon(PointerIcon.Hand),
             contentPadding = PaddingValues(horizontal = 12.dp),
             colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(containerColor = Color.Black.copy(alpha = .5f), contentColor = Color.White)) {
             Text(qualityHeight?.let { "${it}p" } ?: appString(R.string.video_quality_auto), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)

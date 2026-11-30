@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.desktop.natives.SystemNative
+import com.mlls.music.desktop.natives.SystemNative
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first

@@ -1,8 +1,8 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.pressClickable
 import androidx.compose.material.icons.filled.VisibilityOff
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Radio
@@ -78,24 +78,24 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.sp
-import com.aurora.music.R
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.localizedMediaType
-import com.aurora.music.model.Album
-import com.aurora.music.model.Artist
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.paperSquare
+import com.mlls.music.R
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.localizedMediaType
+import com.mlls.music.model.Album
+import com.mlls.music.model.Artist
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.paperSquare
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 private val RowInset = 8.dp
 private val IndexWidth = 32.dp
@@ -115,7 +115,7 @@ private val addedFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
 val LocalCanLike = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Boolean> { { true } }
 
 // songs hidden from every list, and the action that hides one
-val LocalHiddenSongs = androidx.compose.runtime.compositionLocalOf { com.aurora.music.data.HiddenSongs.NONE }
+val LocalHiddenSongs = androidx.compose.runtime.compositionLocalOf { com.mlls.music.data.HiddenSongs.NONE }
 val LocalHideSong = androidx.compose.runtime.staticCompositionLocalOf<((Song, Boolean) -> Unit)?> { null }
 val LocalBlockArtist = androidx.compose.runtime.staticCompositionLocalOf<((String, Boolean) -> Unit)?> { null }
 
@@ -195,7 +195,7 @@ fun SongRow(
                 leadingIcon = { Icon(if (isLiked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder, null) },
             )
             RepostMenuItem(song, close)
-            com.aurora.music.ui.screens.player.CopyLinkMenuItem(song) { linking = true }
+            com.mlls.music.ui.screens.player.CopyLinkMenuItem(song) { linking = true }
             if (if (hidden) onToggleHidden != null else hide != null) DropdownMenuItem(
                 text = { Text(appString(if (hidden) R.string.hide_song_undo else R.string.hide_song)) },
                 onClick = { close(); if (hidden) onToggleHidden?.invoke() else hide?.invoke(song, true) },
@@ -232,7 +232,7 @@ fun SongRow(
                 onClick = { close(); onGoToArtist() },
                 leadingIcon = { Icon(Icons.Filled.Person, null) },
             )
-            if (onEditTags != null && (song.streamUrl.startsWith("file:") && com.aurora.music.data.CueClip.of(song.streamUrl) == null || serverTagEditing)) DropdownMenuItem(
+            if (onEditTags != null && (song.streamUrl.startsWith("file:") && com.mlls.music.data.CueClip.of(song.streamUrl) == null || serverTagEditing)) DropdownMenuItem(
                 text = { Text(appString(R.string.text_edit_tags_d8a5fc)) },
                 onClick = { close(); onEditTags() },
                 leadingIcon = { Icon(Icons.Filled.Edit, null) },
@@ -372,14 +372,14 @@ fun SongRow(
         )
         Box {
             RowAction(Icons.Outlined.MoreVert, appString(R.string.text_more_4bab2d), tint = muted, visible = hovered || menuOpen) { menuOpen = true }
-            if (menuOpen && linking) com.aurora.music.ui.screens.player.CopyLinkMenu(song) { linking = false; menuOpen = false }
+            if (menuOpen && linking) com.mlls.music.ui.screens.player.CopyLinkMenu(song) { linking = false; menuOpen = false }
             DropdownMenu(expanded = menuOpen && !linking, onDismissRequest = { menuOpen = false }) { menuItems { menuOpen = false } }
         }
     }
     }
     contextAt?.let { at ->
         Box(Modifier.offset { at.round() }) {
-            if (linking) com.aurora.music.ui.screens.player.CopyLinkMenu(song) { linking = false; contextAt = null }
+            if (linking) com.mlls.music.ui.screens.player.CopyLinkMenu(song) { linking = false; contextAt = null }
             DropdownMenu(expanded = !linking, onDismissRequest = { contextAt = null }) { menuItems { contextAt = null } }
         }
     }

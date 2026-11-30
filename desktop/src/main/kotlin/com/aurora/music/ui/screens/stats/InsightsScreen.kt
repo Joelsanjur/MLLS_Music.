@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.stats
+package com.mlls.music.ui.screens.stats
 
 import androidx.compose.foundation.Canvas
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -32,15 +32,15 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextOverflow
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.Motion
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,20 +58,20 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.R
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.data.Badge
-import com.aurora.music.data.DetailedPlay
-import com.aurora.music.data.InsightBadge
-import com.aurora.music.data.Insights
-import com.aurora.music.data.InsightsPrefs
-import com.aurora.music.data.InsightsReport
-import com.aurora.music.data.PlaceZones
-import com.aurora.music.data.RecapPeriod
-import com.aurora.music.data.RecapWindow
-import com.aurora.music.data.Share
-import com.aurora.music.data.label
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.Badge
+import com.mlls.music.data.DetailedPlay
+import com.mlls.music.data.InsightBadge
+import com.mlls.music.data.Insights
+import com.mlls.music.data.InsightsPrefs
+import com.mlls.music.data.InsightsReport
+import com.mlls.music.data.PlaceZones
+import com.mlls.music.data.RecapPeriod
+import com.mlls.music.data.RecapWindow
+import com.mlls.music.data.Share
+import com.mlls.music.data.label
+import com.mlls.music.localization.appString
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.DayOfWeek
@@ -81,7 +81,7 @@ import java.time.format.TextStyle
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 private data class HeatSelection(val days: IntRange, val hours: IntRange) {
     val single: Boolean get() = days.first == days.last && hours.first == hours.last
@@ -130,7 +130,7 @@ fun InsightsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onSetup: (
                     item { Overview(report) }
                     if (report.badges.isNotEmpty()) item { Badges(report.badges) }
                     if (onOpenMap != null && prefs?.locationHistory == true) item {
-                        com.aurora.music.ui.theme.OutlinedButton(onClick = onOpenMap, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).pointerHoverIcon(PointerIcon.Hand)) {
+                        com.mlls.music.ui.theme.OutlinedButton(onClick = onOpenMap, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).pointerHoverIcon(PointerIcon.Hand)) {
                             Text(appString(R.string.insights_open_map))
                         }
                     }

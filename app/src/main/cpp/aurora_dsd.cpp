@@ -65,6 +65,39 @@ struct Decoder {
 }
 
 extern "C" JNIEXPORT jlong JNICALL
+Java_com_aurora_music_playback_dsd_DsdBlockDecoder_create(JNIEnv* env, jobject thiz, jint channels,
+        jint decimation, jlong samples, jdoubleArray coefficients);
+extern "C" JNIEXPORT void JNICALL
+Java_com_aurora_music_playback_dsd_DsdBlockDecoder_reset(JNIEnv* env, jobject thiz, jlong handle, jlong byte, jlong frame);
+extern "C" JNIEXPORT jint JNICALL
+Java_com_aurora_music_playback_dsd_DsdBlockDecoder_decode(JNIEnv* env, jobject thiz, jlong handle,
+        jbyteArray bytes, jint size, jfloatArray output);
+extern "C" JNIEXPORT void JNICALL
+Java_com_aurora_music_playback_dsd_DsdBlockDecoder_destroy(JNIEnv* env, jobject thiz, jlong handle);
+
+extern "C" JNIEXPORT jlong JNICALL
+Java_com_mlls_music_playback_dsd_DsdBlockDecoder_create(JNIEnv* env, jobject thiz, jint channels,
+        jint decimation, jlong samples, jdoubleArray coefficients) {
+    return Java_com_aurora_music_playback_dsd_DsdBlockDecoder_create(env, thiz, channels, decimation, samples, coefficients);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_mlls_music_playback_dsd_DsdBlockDecoder_reset(JNIEnv* env, jobject thiz, jlong handle, jlong byte, jlong frame) {
+    Java_com_aurora_music_playback_dsd_DsdBlockDecoder_reset(env, thiz, handle, byte, frame);
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_mlls_music_playback_dsd_DsdBlockDecoder_decode(JNIEnv* env, jobject thiz, jlong handle,
+        jbyteArray bytes, jint size, jfloatArray output) {
+    return Java_com_aurora_music_playback_dsd_DsdBlockDecoder_decode(env, thiz, handle, bytes, size, output);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_mlls_music_playback_dsd_DsdBlockDecoder_destroy(JNIEnv* env, jobject thiz, jlong handle) {
+    Java_com_aurora_music_playback_dsd_DsdBlockDecoder_destroy(env, thiz, handle);
+}
+
+extern "C" JNIEXPORT jlong JNICALL
 Java_com_aurora_music_playback_dsd_DsdBlockDecoder_create(JNIEnv* env, jobject, jint channels,
         jint decimation, jlong samples, jdoubleArray coefficients) {
     if (!coefficients || channels < 1 || channels > 2 || samples <= 0 ||

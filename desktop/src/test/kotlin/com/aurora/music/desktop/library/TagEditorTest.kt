@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.library
+package com.mlls.music.desktop.library
 
-import com.aurora.music.data.AudioTags
-import com.aurora.music.data.Chromaprint
-import com.aurora.music.desktop.audio.decode.FfmpegDecoder
-import com.aurora.music.desktop.audio.decode.TestAssets
-import com.aurora.music.desktop.audio.decode.decodeAll
-import com.aurora.music.desktop.audio.decode.encodedTone
-import com.aurora.music.desktop.audio.decode.png
+import com.mlls.music.data.AudioTags
+import com.mlls.music.data.Chromaprint
+import com.mlls.music.desktop.audio.decode.FfmpegDecoder
+import com.mlls.music.desktop.audio.decode.TestAssets
+import com.mlls.music.desktop.audio.decode.decodeAll
+import com.mlls.music.desktop.audio.decode.encodedTone
+import com.mlls.music.desktop.audio.decode.png
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -17,9 +17,9 @@
     <string name="connect_preset">"⁧الإعداد المسبق⁩"</string>
     <string name="connect_sources_note">"⁧تُشغَّل الأغاني من مصادر ذلك الجهاز.⁩"</string>
     <string name="connect_reachable_at">"⁧متاح على⁩"</string>
-    <string name="connect_none_found">"⁧لم يتم العثور على أجهزة Aurora أخرى. فعّل التحكم عن بُعد هناك ثم ابحث مجددًا.⁩"</string>
-    <string name="connect_settings_title">"⁧Aurora Connect⁩"</string>
-    <string name="connect_settings_summary">"⁧تحكم في أجهزة Aurora الأخرى أو اسمح لها بالتحكم في هذا الجهاز⁩"</string>
+    <string name="connect_none_found">"⁧لم يتم العثور على أجهزة MLLS Music أخرى. فعّل التحكم عن بُعد هناك ثم ابحث مجددًا.⁩"</string>
+    <string name="connect_settings_title">"⁧MLLS Music Connect⁩"</string>
+    <string name="connect_settings_summary">"⁧تحكم في أجهزة MLLS Music الأخرى أو اسمح لها بالتحكم في هذا الجهاز⁩"</string>
     <string name="connect_continue">"⁧متابعة⁩"</string>
     <string name="connect_this_key">"⁧مفتاح هذا الجهاز: %1$s⁩"</string>
     <string name="connect_settings_link">"⁧رمز الاقتران والعناوين والأجهزة⁩"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"⁧لا يمكن لـ %1$s تشغيل هذه الأغاني. سجّل الدخول هناك إلى خدمة الموسيقى نفسها.⁩"</string>
     <string name="connect_error_disabled">"⁧التحكم عن بُعد متوقف على %1$s. فعّله هناك.⁩"</string>
     <string name="connect_error_unpaired">"⁧لم يعد %1$s يقبل هذا الجهاز. أعد الاقتران.⁩"</string>
-    <string name="connect_error_unreachable">"⁧تعذّر الوصول إلى %1$s. تحقق من أن الجهازين على الشبكة نفسها وأن Aurora مفتوح هناك.⁩"</string>
+    <string name="connect_error_unreachable">"⁧تعذّر الوصول إلى %1$s. تحقق من أن الجهازين على الشبكة نفسها وأن MLLS Music مفتوح هناك.⁩"</string>
     <string name="connect_error_lost">"⁧انقطع الاتصال بـ %1$s.⁩"</string>
 </resources>

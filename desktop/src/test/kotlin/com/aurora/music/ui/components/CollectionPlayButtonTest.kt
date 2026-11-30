@@ -1,12 +1,12 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
-import com.aurora.music.data.QueueOrigin
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.theme.AuroraTheme
+import com.mlls.music.data.QueueOrigin
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.theme.AuroraTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

@@ -1,14 +1,14 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.lifecycle.ViewModel
-import com.aurora.music.desktop.DesktopContainer
+import com.mlls.music.desktop.DesktopContainer
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.data.accountKey
-import com.aurora.music.mix.*
-import com.aurora.music.model.Song
+import com.mlls.music.data.accountKey
+import com.mlls.music.mix.*
+import com.mlls.music.model.Song
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.math.*

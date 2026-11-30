@@ -1,20 +1,20 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.tuning.*
+import com.mlls.music.data.tuning.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 internal fun TuningTargetLibraryDialog(project: TuningProject?, onDismiss: () -> Unit, onUse: (MeasurementCurve) -> Unit) {
-    val store = com.aurora.music.desktop.ui.LocalDesktopContainer.current.settingsStore
+    val store = com.mlls.music.desktop.ui.LocalDesktopContainer.current.settingsStore
     val scope = rememberCoroutineScope()
     var error by remember { mutableStateOf<String?>(null) }
     var loadFailed by remember { mutableStateOf(false) }
@@ -45,7 +45,7 @@ internal fun TuningTargetLibraryDialog(project: TuningProject?, onDismiss: () ->
             finally { busy = false }
         }
     }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(appString(R.string.text_target_library_45e3b8)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(appString(R.string.text_target_library_45e3b8)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             TuningChoiceRow(appString(R.string.text_source_6da13a), listOf(appString(R.string.text_saved_c0ae8f), appString(R.string.text_published_483bf2), appString(R.string.text_this_project_940087)), page) { page = it }
             when (page) {
@@ -101,11 +101,11 @@ internal fun TuningTargetLibraryDialog(project: TuningProject?, onDismiss: () ->
         edit = null
         action { store.saveTuningTarget(target.copy(name = curve.name, curve = curve)).getOrThrow() }
     } }
-    delete?.let { target -> AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { delete = null }, title = { AudioDialogTitle(appString(R.string.text_delete_137cdc, (target.name))) },
+    delete?.let { target -> AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { delete = null }, title = { AudioDialogTitle(appString(R.string.text_delete_137cdc, (target.name))) },
         text = { Text(appString(R.string.text_projects_keep_their_saved_target_copy_f1d9a0)) },
         confirmButton = { TextButton(onClick = { delete = null; action { store.deleteTuningTarget(target.id).getOrThrow() } }) { Text(appString(R.string.text_delete_f6fdbe), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton(onClick = { delete = null }) { Text(appString(R.string.text_cancel_77dfd2)) } }) }
-    selected?.let { curve -> AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { selected = null }, title = { AudioDialogTitle(appString(R.string.text_use_9d772b, (curve.name))) }, text = {
+    selected?.let { curve -> AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { selected = null }, title = { AudioDialogTitle(appString(R.string.text_use_9d772b, (curve.name))) }, text = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(appString(R.string.text_target_rig_6556f6, (curve.provenance.rig.ifBlank { appString(R.string.text_unspecified_a6e7eb) })))
             listOfNotNull(project?.measurementLeft, project?.measurementRight).forEach {

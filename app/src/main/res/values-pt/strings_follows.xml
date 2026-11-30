@@ -5,14 +5,14 @@
     <string name="unfollow">"Deixar de seguir"</string>
     <string name="follow_on">"Seguir no %1$s"</string>
     <string name="following_on">"Seguindo no %1$s"</string>
-    <string name="follow_in_aurora">"Seguir no Aurora"</string>
-    <string name="following_in_aurora">"Seguindo no Aurora"</string>
+    <string name="follow_in_aurora">"Seguir no MLLS Music"</string>
+    <string name="following_in_aurora">"Seguindo no MLLS Music"</string>
     <string name="follow_failed">"Não foi possível salvar. Tente de novo."</string>
     <string name="followed_artists">"Artistas seguidos"</string>
     <string name="followed_artists_empty">"Os artistas que você segue aparecem aqui."</string>
     <string name="follows_move_title">"Seguir no %1$s?"</string>
-    <string name="follows_move_body">"O Aurora guardou %1$s enquanto o %2$s não podia. Seguir agora no %2$s?"</string>
+    <string name="follows_move_body">"O MLLS Music guardou %1$s enquanto o %2$s não podia. Seguir agora no %2$s?"</string>
     <string name="follows_move_confirm">"Seguir"</string>
     <string name="follows_moved">"Seguindo no %2$s: %1$s"</string>
-    <string name="follows_move_left">"Ainda não seguidos: %1$s; o Aurora os guarda por enquanto"</string>
+    <string name="follows_move_left">"Ainda não seguidos: %1$s; o MLLS Music os guarda por enquanto"</string>
 </resources>

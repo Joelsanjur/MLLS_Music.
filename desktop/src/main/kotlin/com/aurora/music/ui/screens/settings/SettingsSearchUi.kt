@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.background
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.paperFrame
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperFrame
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.clickable
@@ -36,21 +36,21 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.SettingsSearch
+import com.mlls.music.R
+import com.mlls.music.data.SettingsSearch
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.localization.appString
-import com.aurora.music.navigation.Routes
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.localization.appString
+import com.mlls.music.navigation.Routes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextOverflow
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.theme.Motion
 
 // one place a search can take you: a whole page or a single setting on it
 internal data class SettingsSearchHit(val title: String, val subtitle: String, val page: String, val route: String?, val titleRes: Int, val isPage: Boolean)

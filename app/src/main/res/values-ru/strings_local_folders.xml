@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Только музыка из выбранных вами папок"</string>
     <string name="local_folders_add">"Добавить папку"</string>
     <string name="local_folders_exclude">"Исключить папку"</string>
-    <string name="local_folders_exclude_summary">"Исключённые папки пропускаются в обоих режимах. Песни, которые Aurora сохраняет в Music/Aurora, остаются, если не исключить саму эту папку."</string>
+    <string name="local_folders_exclude_summary">"Исключённые папки пропускаются в обоих режимах. Песни, которые MLLS Music сохраняет в Music/MLLS Music, остаются, если не исключить саму эту папку."</string>
     <string name="local_folders_unsupported">"Выберите папку во внутренней памяти или на SD-карте."</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"DJ AI"</string>
     <string name="ai_dj_card_hint">"Jelaskan suasana, dapatkan playlist"</string>
-    <string name="ai_dj_intro">"Jelaskan suasana, momen, atau set. Aurora memilih lagu sungguhan dari pustaka dan sumber Anda."</string>
+    <string name="ai_dj_intro">"Jelaskan suasana, momen, atau set. MLLS Music memilih lagu sungguhan dari pustaka dan sumber Anda."</string>
     <string name="ai_dj_hint">"Set santai larut malam, tanpa vokal, makin enerjik di akhir"</string>
     <string name="ai_dj_example_night">"Set malam santai, tanpa vokal"</string>
     <string name="ai_dj_example_party">"Pesta 90-an yang ceria selama satu jam"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"Tahan tombol AI di pemutar untuk berbicara."</string>
     <string name="ai_dj_voice_model">"Model input suara"</string>
     <string name="ai_dj_voice_missing">"Unduhan opsional %1$s (Whisper base, MIT) agar Anda bisa berbicara dengan DJ. Berjalan di perangkat ini. Hanya Wi-Fi."</string>
-    <string name="ai_dj_mic_denied">"Aurora memerlukan mikrofon untuk mendengar permintaan Anda."</string>
+    <string name="ai_dj_mic_denied">"MLLS Music memerlukan mikrofon untuk mendengar permintaan Anda."</string>
     <string name="ai_dj_control">"Kontrol DJ AI. Tekan untuk mengetik, tahan untuk berbicara."</string>
     <string name="ai_dj_speaker_model">"Suara DJ alami"</string>
     <string name="ai_dj_speaker_missing">"Unduhan opsional %1$s (Supertonic 3): memberi DJ suara alami, bukan suara sistem. Berjalan di perangkat ini. Hanya Wi-Fi."</string>

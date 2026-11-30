@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="match_change">"Eşleşen Kaynağı Değiştir"</string>
-    <string name="match_hint">"“%1$s” için çalınacak YouTube videosunu seçin. Aurora bu parçanın göründüğü her yerde bunu hatırlar."</string>
+    <string name="match_hint">"“%1$s” için çalınacak YouTube videosunu seçin. MLLS Music bu parçanın göründüğü her yerde bunu hatırlar."</string>
     <string name="match_search">"YouTube’da Ara"</string>
     <string name="match_failed">"YouTube’da arama yapılamadı. Bağlantınızı kontrol edip yeniden deneyin."</string>
     <string name="match_none">"Video bulunamadı."</string>

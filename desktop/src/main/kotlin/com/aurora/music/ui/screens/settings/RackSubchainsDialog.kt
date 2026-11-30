@@ -1,19 +1,19 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.*
+import com.mlls.music.data.*
 
 @Composable
 internal fun RackSubchainsDialog(rack: ProcessingRack, chains: List<RackSubchain>, onDismiss: () -> Unit,
@@ -22,7 +22,7 @@ internal fun RackSubchainsDialog(rack: ProcessingRack, chains: List<RackSubchain
     var name by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf(rack.nodes.map { it.id }.toSet()) }
     var error by remember { mutableStateOf<String?>(null) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(if (saving) appString(R.string.text_save_subchain_d43195) else appString(R.string.text_saved_subchains_46c948)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(if (saving) appString(R.string.text_save_subchain_d43195) else appString(R.string.text_saved_subchains_46c948)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             if (saving) {
                 OutlinedTextField(name, { name = it }, label = { Text(appString(R.string.text_name_709a23)) }, singleLine = true, modifier = Modifier.fillMaxWidth())

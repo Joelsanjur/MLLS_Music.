@@ -1,15 +1,15 @@
-package com.aurora.music.ui.shell
+package com.mlls.music.ui.shell
 
 import androidx.savedstate.read
-import com.aurora.music.desktop.platform.DesktopSettings
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.model.LibraryFilter
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.TabletMetrics
-import com.aurora.music.ui.testing.edt
-import com.aurora.music.ui.uxaudit.AuditScene
-import com.aurora.music.viewmodel.LibraryViewModel
+import com.mlls.music.desktop.platform.DesktopSettings
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.model.LibraryFilter
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.TabletMetrics
+import com.mlls.music.ui.testing.edt
+import com.mlls.music.ui.uxaudit.AuditScene
+import com.mlls.music.viewmodel.LibraryViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

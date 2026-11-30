@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="match_change">"تغيير المصدر المطابق"</string>
-    <string name="match_hint">"اختر فيديو YouTube الذي يجب أن يُشغَّل لـ «%1$s». يتذكره Aurora في كل مكان يظهر فيه هذا المقطع."</string>
+    <string name="match_hint">"اختر فيديو YouTube الذي يجب أن يُشغَّل لـ «%1$s». يتذكره MLLS Music في كل مكان يظهر فيه هذا المقطع."</string>
     <string name="match_search">"البحث في YouTube"</string>
     <string name="match_failed">"تعذر البحث في YouTube. تحقق من الاتصال وحاول مرة أخرى."</string>
     <string name="match_none">"لم يتم العثور على فيديوهات."</string>

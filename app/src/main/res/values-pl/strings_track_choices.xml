@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="match_change">"Zmień dopasowane źródło"</string>
-    <string name="match_hint">"Wybierz film z YouTube, który ma grać dla „%1$s”. Aurora zapamięta go wszędzie, gdzie pojawia się ten utwór."</string>
+    <string name="match_hint">"Wybierz film z YouTube, który ma grać dla „%1$s”. MLLS Music zapamięta go wszędzie, gdzie pojawia się ten utwór."</string>
     <string name="match_search">"Szukaj w YouTube"</string>
     <string name="match_failed">"Nie udało się przeszukać YouTube. Sprawdź połączenie i spróbuj ponownie."</string>
     <string name="match_none">"Nie znaleziono filmów."</string>

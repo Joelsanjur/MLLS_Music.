@@ -1,11 +1,11 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.OfflinePin
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -13,11 +13,11 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.R
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.data.cache.AudioCachePrefs
+import com.mlls.music.R
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.data.cache.AudioCachePrefs
 import kotlinx.coroutines.launch
 
 @Composable
@@ -78,7 +78,7 @@ internal fun AudioCacheSettings(container: DesktopContainer) {
             }
         }
     }
-    if (confirmClear) AlertDialog(onDismissRequest = { confirmClear = false }, containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+    if (confirmClear) AlertDialog(onDismissRequest = { confirmClear = false }, containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
         title = { Text(appString(R.string.cache_clear_title), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = { Text(appString(R.string.cache_clear_message)) },
         confirmButton = { TextButton(onClick = {

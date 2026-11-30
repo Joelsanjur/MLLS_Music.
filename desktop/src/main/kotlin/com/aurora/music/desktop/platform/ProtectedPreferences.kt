@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.okio.OkioSerializer
@@ -8,8 +8,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferencesSerializer
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.aurora.music.data.withoutCredentials
-import com.aurora.music.desktop.natives.SystemNative
+import com.mlls.music.data.withoutCredentials
+import com.mlls.music.desktop.natives.SystemNative
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
 import okio.Buffer

@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.backhandler.BackGestureDispatcher
@@ -12,7 +12,7 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.HostPlatform
 
 enum class Shortcut {
     PLAY_PAUSE, PREVIOUS, NEXT, SEEK_BACK, SEEK_FORWARD, VOLUME_UP, VOLUME_DOWN, MUTE, SHUFFLE, REPEAT,

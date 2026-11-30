@@ -1,16 +1,16 @@
-package com.aurora.music.ui.screens.stats
+package com.mlls.music.ui.screens.stats
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.pressClickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -29,7 +29,7 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -41,19 +41,19 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.data.*
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.util.accentFor
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.*
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.util.accentFor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 private data class InboxState(val windows: List<RecapWindow>, val seen: Set<String>, val history: List<PlayEvent>, val loading: Boolean,
     val markRead: (Set<String>) -> Unit) {
@@ -84,7 +84,7 @@ private fun rememberInbox(): InboxState {
 fun RecapInboxButton(onOpen: () -> Unit) {
     val inbox = rememberInbox()
     Box {
-        com.aurora.music.ui.screens.home.IconPill(Icons.Outlined.Notifications,
+        com.mlls.music.ui.screens.home.IconPill(Icons.Outlined.Notifications,
             if (inbox.unread > 0) appString(R.string.text_alerts_new_recaps_8837f7, (inbox.unread)) else appString(R.string.text_alerts_d0efe0), onOpen)
         if (inbox.unread > 0) Badge(Modifier.align(Alignment.TopEnd)) { Text(inbox.unread.coerceAtMost(99).toString()) }
     }
@@ -100,7 +100,7 @@ fun RecapInboxScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpen: 
     fun open(window: RecapWindow) { inbox.markRead(setOf(window.key)); onOpen(window) }
     var story by remember { mutableStateOf<RecapWindow?>(null) }
     fun play(window: RecapWindow): (() -> Unit)? = if (!RecapStories.isOpen(window)) null else ({ inbox.markRead(setOf(window.key)); story = window })
-    story?.let { window -> RecapStoryDialog(window, { story = null }, { story = null; onOpen(window) }, com.aurora.music.desktop.ui.LocalPlayer.current) }
+    story?.let { window -> RecapStoryDialog(window, { story = null }, { story = null; onOpen(window) }, com.mlls.music.desktop.ui.LocalPlayer.current) }
     val gridState = rememberLazyGridState()
     val full: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
     Column(Modifier.fillMaxSize()) {

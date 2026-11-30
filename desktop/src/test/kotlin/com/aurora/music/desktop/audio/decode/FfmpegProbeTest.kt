@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.audio.decode
+package com.mlls.music.desktop.audio.decode
 
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.HostPlatform
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

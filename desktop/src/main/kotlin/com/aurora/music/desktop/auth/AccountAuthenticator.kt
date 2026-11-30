@@ -1,15 +1,15 @@
-package com.aurora.music.desktop.auth
+package com.mlls.music.desktop.auth
 
-import com.aurora.music.R
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.data.remote.ClientInfo
-import com.aurora.music.data.remote.JellyfinClient
-import com.aurora.music.data.remote.PlexClient
-import com.aurora.music.data.remote.PlexException
-import com.aurora.music.data.remote.QuickConnectException
-import com.aurora.music.data.remote.SubsonicClient
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.data.remote.ClientInfo
+import com.mlls.music.data.remote.JellyfinClient
+import com.mlls.music.data.remote.PlexClient
+import com.mlls.music.data.remote.PlexException
+import com.mlls.music.data.remote.QuickConnectException
+import com.mlls.music.data.remote.SubsonicClient
+import com.mlls.music.localization.appString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -81,7 +81,7 @@ class AccountAuthenticator(private val clientInfo: ClientInfo) {
             ServerType.YOUTUBE_MUSIC, ServerType.SPOTIFY, ServerType.SOUNDCLOUD, ServerType.APPLE_MUSIC)
         // spotify works on desktop through its web player only, not the developer-app sign-in
         fun supports(session: Session): Boolean = session.type in SUPPORTED &&
-            (session.type != ServerType.SPOTIFY || session.salt == com.aurora.music.data.SpotifyWebBackend.WEB_PLAYER)
+            (session.type != ServerType.SPOTIFY || session.salt == com.mlls.music.data.SpotifyWebBackend.WEB_PLAYER)
         val LOCAL_SESSION = Session(server = "On this device", username = "Local Library", salt = "", token = "local", type = ServerType.LOCAL)
     }
 }

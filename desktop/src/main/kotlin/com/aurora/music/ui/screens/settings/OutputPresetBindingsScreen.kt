@@ -1,26 +1,26 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.ProcessingPreset
-import com.aurora.music.data.ProcessingPresetLibrary
-import com.aurora.music.data.routes.*
-import com.aurora.music.data.rules.PresetRuleSet
+import com.mlls.music.data.ProcessingPreset
+import com.mlls.music.data.ProcessingPresetLibrary
+import com.mlls.music.data.routes.*
+import com.mlls.music.data.rules.PresetRuleSet
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun OutputPresetBindingsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val store = container.settingsStore
     val observation by store.processingRoutes.observations.collectAsStateWithLifecycle()
     var loadError by remember { mutableStateOf<String?>(null) }
@@ -139,7 +139,7 @@ private fun OutputBindingDialog(presets: List<ProcessingPreset>, initialHeadphon
     var selected by remember { mutableStateOf(presets.firstOrNull()?.id) }
     var headphones by remember { mutableStateOf(initialHeadphones) }
     var expanded by remember { mutableStateOf(false) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_bind_to_9fa6ec, (output))) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_bind_to_9fa6ec, (output))) }, text = {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Box {
                 OutlinedButton(onClick = { expanded = true }) { Text(presets.firstOrNull { it.id == selected }?.name ?: appString(R.string.text_choose_preset_005541), maxLines = 1, overflow = TextOverflow.Ellipsis) }

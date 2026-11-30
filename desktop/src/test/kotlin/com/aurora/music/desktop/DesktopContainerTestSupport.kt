@@ -1,4 +1,4 @@
-package com.aurora.music.desktop
+package com.mlls.music.desktop
 
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking

@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.natives
+package com.mlls.music.desktop.natives
 
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.HostPlatform
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assume.assumeTrue

@@ -1,4 +1,4 @@
-package com.aurora.music.ui.uxaudit
+package com.mlls.music.ui.uxaudit
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -22,26 +22,26 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import coil3.SingletonImageLoader
 import coil3.annotation.DelicateCoilApi
-import com.aurora.music.data.LocalProfile
-import com.aurora.music.data.PlaybackCollectionIdentity
-import com.aurora.music.data.Pin
-import com.aurora.music.data.remote.ArtistInfo
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.platform.desktopFileUri
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.ui.AuroraRoot
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.model.Song
-import com.aurora.music.ui.AuroraApp
-import com.aurora.music.ui.layout.TabletMetrics
-import com.aurora.music.ui.layout.WindowLayout
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.edt
-import com.aurora.music.ui.testing.saveTo
+import com.mlls.music.data.LocalProfile
+import com.mlls.music.data.PlaybackCollectionIdentity
+import com.mlls.music.data.Pin
+import com.mlls.music.data.remote.ArtistInfo
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.platform.desktopFileUri
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.ui.AuroraRoot
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.model.Song
+import com.mlls.music.ui.AuroraApp
+import com.mlls.music.ui.layout.TabletMetrics
+import com.mlls.music.ui.layout.WindowLayout
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.edt
+import com.mlls.music.ui.testing.saveTo
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -87,7 +87,7 @@ internal class AuditPlayer : PlayerController {
     override fun seekTo(fraction: Float) = Unit
     override fun toggleShuffle() = Unit
     override fun cycleRepeat() = Unit
-    override fun checkLiked(songs: List<com.aurora.music.model.Song>) = Unit
+    override fun checkLiked(songs: List<com.mlls.music.model.Song>) = Unit
     override fun toggleLike(id: String, kind: String) = Unit
     override fun setSpeed(value: Float) = Unit
     override fun resetSpeedPitch() = Unit
@@ -130,7 +130,7 @@ internal class AuditScene(
             with(container) {
                 settingsStore.setLrclibEnabled(false)
                 // seeded accounts with no seen version would open the update tour over every screen
-                settingsStore.setWhatsNewSeen(com.aurora.music.desktop.platform.BuildInfo.VERSION_NAME)
+                settingsStore.setWhatsNewSeen(com.mlls.music.desktop.platform.BuildInfo.VERSION_NAME)
                 // and the one-time star prompt would sit over the tour
                 settingsStore.setStarPromptSeen()
                 settingsStore.setArtworkLookupEnabled(false)

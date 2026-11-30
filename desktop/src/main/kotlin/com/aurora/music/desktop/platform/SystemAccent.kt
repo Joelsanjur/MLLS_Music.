@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.desktop.linux.PortalAccent
-import com.aurora.music.desktop.mac.MacAccent
-import com.aurora.music.desktop.natives.WindowNative
+import com.mlls.music.desktop.linux.PortalAccent
+import com.mlls.music.desktop.mac.MacAccent
+import com.mlls.music.desktop.natives.WindowNative
 
 object SystemAccent {
     fun current(): Int? = runCatching {

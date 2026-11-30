@@ -1,4 +1,4 @@
-package com.aurora.music.ui.layout
+package com.mlls.music.ui.layout
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable

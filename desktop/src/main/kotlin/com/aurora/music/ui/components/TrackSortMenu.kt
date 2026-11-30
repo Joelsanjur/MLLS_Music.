@@ -1,8 +1,8 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,11 +29,11 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.TrackSort
-import com.aurora.music.data.TrackSortOrder
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.R
+import com.mlls.music.data.TrackSort
+import com.mlls.music.data.TrackSortOrder
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.Motion
 
 val TrackSort.label: String get() = appString(when (this) {
     TrackSort.CUSTOM -> R.string.track_sort_custom

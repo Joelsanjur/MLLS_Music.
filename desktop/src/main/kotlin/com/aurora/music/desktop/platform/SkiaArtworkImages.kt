@@ -1,7 +1,7 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.data.artwork.ArtworkImages
-import com.aurora.music.data.artwork.NavidromePlaceholder
+import com.mlls.music.data.artwork.ArtworkImages
+import com.mlls.music.data.artwork.NavidromePlaceholder
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skia.ColorAlphaType

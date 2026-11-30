@@ -1,8 +1,8 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
 import androidx.compose.ui.graphics.Color
-import com.aurora.music.R
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.localization.appString
 import java.time.format.DateTimeFormatter
 
 val DownloadRow.accent: Color get() = Color(accentArgb)

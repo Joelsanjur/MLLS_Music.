@@ -1,15 +1,15 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.artwork.ArtworkRepository
-import com.aurora.music.data.artwork.ArtworkUrls
-import com.aurora.music.desktop.linux.MprisSession
-import com.aurora.music.desktop.natives.MediaSession
-import com.aurora.music.desktop.natives.SmtcButton
-import com.aurora.music.desktop.natives.SmtcRepeat
-import com.aurora.music.desktop.natives.SmtcSession
-import com.aurora.music.desktop.natives.SmtcStatus
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.util.AppLog
+import com.mlls.music.data.artwork.ArtworkRepository
+import com.mlls.music.data.artwork.ArtworkUrls
+import com.mlls.music.desktop.linux.MprisSession
+import com.mlls.music.desktop.natives.MediaSession
+import com.mlls.music.desktop.natives.SmtcButton
+import com.mlls.music.desktop.natives.SmtcRepeat
+import com.mlls.music.desktop.natives.SmtcSession
+import com.mlls.music.desktop.natives.SmtcStatus
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.util.AppLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -44,7 +44,7 @@ class MediaControls internal constructor(
             when {
                 HostPlatform.isWindows -> SmtcSession.create(hwnd, Callbacks())
                 HostPlatform.isLinux -> MprisSession.create(Callbacks())
-                HostPlatform.isMac -> com.aurora.music.desktop.mac.MacNowPlaying.create(Callbacks())
+                HostPlatform.isMac -> com.mlls.music.desktop.mac.MacNowPlaying.create(Callbacks())
                 else -> null
             }
         }

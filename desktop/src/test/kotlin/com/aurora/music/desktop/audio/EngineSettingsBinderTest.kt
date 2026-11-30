@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import com.aurora.music.data.DspMode
-import com.aurora.music.data.SettingsStore
+import com.mlls.music.data.DspMode
+import com.mlls.music.data.SettingsStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

@@ -1,4 +1,4 @@
-package com.aurora.music.ui.testing
+package com.mlls.music.ui.testing
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.Snapshot

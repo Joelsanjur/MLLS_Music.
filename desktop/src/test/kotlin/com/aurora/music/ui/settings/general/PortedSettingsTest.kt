@@ -1,15 +1,15 @@
-package com.aurora.music.ui.settings.general
+package com.mlls.music.ui.settings.general
 
 import androidx.compose.foundation.layout.PaddingValues
-import com.aurora.music.data.AudioTags
-import com.aurora.music.ui.screens.detail.TagEditScreen
-import com.aurora.music.ui.screens.settings.ArtistSeparatorsScreen
-import com.aurora.music.ui.screens.settings.OutputPresetBindingsScreen
-import com.aurora.music.ui.screens.settings.PresetRulesScreen
-import com.aurora.music.ui.screens.settings.SonicSettingsScreen
-import com.aurora.music.ui.screens.settings.StorageSettingsScreen
-import com.aurora.music.ui.testing.distinctColors
-import com.aurora.music.viewmodel.TagEditState
+import com.mlls.music.data.AudioTags
+import com.mlls.music.ui.screens.detail.TagEditScreen
+import com.mlls.music.ui.screens.settings.ArtistSeparatorsScreen
+import com.mlls.music.ui.screens.settings.OutputPresetBindingsScreen
+import com.mlls.music.ui.screens.settings.PresetRulesScreen
+import com.mlls.music.ui.screens.settings.SonicSettingsScreen
+import com.mlls.music.ui.screens.settings.StorageSettingsScreen
+import com.mlls.music.ui.testing.distinctColors
+import com.mlls.music.viewmodel.TagEditState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -45,32 +45,32 @@ class PortedSettingsTest {
 
     @Test fun comparisonRenders() {
         GeneralSettingsScene("comparison", height = 1000) {
-            val scene = com.aurora.music.desktop.ui.LocalDesktopContainer.current
-            val player = com.aurora.music.desktop.ui.LocalPlayer.current
-            val model = androidx.compose.runtime.remember { com.aurora.music.viewmodel.ComparisonViewModel(scene, player) }
-            com.aurora.music.ui.screens.settings.ComparisonScreen(padding, onBack = {}, onOpenPresets = {}, model = model)
+            val scene = com.mlls.music.desktop.ui.LocalDesktopContainer.current
+            val player = com.mlls.music.desktop.ui.LocalPlayer.current
+            val model = androidx.compose.runtime.remember { com.mlls.music.viewmodel.ComparisonViewModel(scene, player) }
+            com.mlls.music.ui.screens.settings.ComparisonScreen(padding, onBack = {}, onOpenPresets = {}, model = model)
         }.use { assertTrue(it.shot().distinctColors() > 20) }
     }
 
     @Test fun tuningProjectsRender() {
         GeneralSettingsScene("tuning", height = 1000) {
-            com.aurora.music.ui.screens.settings.TuningProjectsScreen(padding, onBack = {}, onOpenRack = {})
+            com.mlls.music.ui.screens.settings.TuningProjectsScreen(padding, onBack = {}, onOpenRack = {})
         }.use { assertTrue(it.shot().distinctColors() > 20) }
     }
 
     @Test fun listeningLevelsRender() {
         GeneralSettingsScene("listening-levels", height = 1000) {
-            com.aurora.music.ui.screens.settings.ListeningLevelsScreen(padding, onBack = {})
+            com.mlls.music.ui.screens.settings.ListeningLevelsScreen(padding, onBack = {})
         }.use { assertTrue(it.shot().distinctColors() > 20) }
     }
 
     @Test fun mixStudioRenders() {
-        val songs = listOf(com.aurora.music.model.Song("a", "Night Signal", "Aurora", "Signals", "", 240, streamUrl = "file:///C:/a.flac"),
-            com.aurora.music.model.Song("b", "Afterglow", "Aurora", "Signals", "", 210, streamUrl = "file:///C:/b.flac"))
+        val songs = listOf(com.mlls.music.model.Song("a", "Night Signal", "Aurora", "Signals", "", 240, streamUrl = "file:///C:/a.flac"),
+            com.mlls.music.model.Song("b", "Afterglow", "Aurora", "Signals", "", 210, streamUrl = "file:///C:/b.flac"))
         GeneralSettingsScene("mix-studio", width = 1200, height = 900) {
-            val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
-            val model = androidx.compose.runtime.remember { com.aurora.music.viewmodel.MixViewModel(container) }
-            com.aurora.music.ui.screens.player.MixScreen(model, songs, onClose = {})
+            val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
+            val model = androidx.compose.runtime.remember { com.mlls.music.viewmodel.MixViewModel(container) }
+            com.mlls.music.ui.screens.player.MixScreen(model, songs, onClose = {})
         }.use { assertTrue(it.shot().distinctColors() > 20) }
     }
 }

@@ -1,9 +1,9 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
+import com.mlls.music.localization.appString
 
-import com.aurora.music.R
-import com.aurora.music.localization.localizedLabel
+import com.mlls.music.R
+import com.mlls.music.localization.localizedLabel
 
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.layout.*
@@ -12,10 +12,10 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.Switch
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Switch
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,10 +24,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.ProcessingPreset
-import com.aurora.music.data.ProcessingPresetLibrary
-import com.aurora.music.data.routes.ProcessingRouteRules
-import com.aurora.music.data.rules.*
+import com.mlls.music.data.ProcessingPreset
+import com.mlls.music.data.ProcessingPresetLibrary
+import com.mlls.music.data.routes.ProcessingRouteRules
+import com.mlls.music.data.rules.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
@@ -36,7 +36,7 @@ import java.util.UUID
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun PresetRulesScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val store = container.settingsStore
     var loadError by remember { mutableStateOf<String?>(null) }
     val ruleFlow = remember(store) { store.presetRules.catch { loadError = it.message ?: appString(R.string.text_rules_unavailable_4feedc) } }
@@ -127,7 +127,7 @@ fun PresetRulesScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
     }
     details?.let { selected ->
         val evaluation = PresetRuleEngine.preview(input.copy(rules = input.rules.copy(rules = listOf(selected)))).results.singleOrNull()
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { details = null }, title = { AudioDialogTitle(selected.name) }, text = {
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { details = null }, title = { AudioDialogTitle(selected.name) }, text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(if (selected.match == RuleMatch.ALL) appString(R.string.text_all_conditions_must_match_2a5764) else appString(R.string.text_any_condition_may_match_5c1b6f))
                 evaluation?.conditions?.forEach { condition ->
@@ -156,7 +156,7 @@ private fun PresetRuleEditor(initial: PresetRule?, presets: List<ProcessingPrese
     val preview = if (conditions.isEmpty()) null else PresetRuleEngine.preview(input.copy(rules = PresetRuleSet(enabled = true,
         rules = listOf(PresetRule(initial?.id ?: "00000000-0000-0000-0000-000000000001", name, selectedPreset,
             priority = priority.toIntOrNull() ?: 0, match = match, conditions = conditions))))).results.singleOrNull()
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(if (initial == null) appString(R.string.text_add_preset_rule_ce17da) else appString(R.string.text_edit_preset_rule_21254a)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(if (initial == null) appString(R.string.text_add_preset_rule_ce17da) else appString(R.string.text_edit_preset_rule_21254a)) }, text = {
         Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedTextField(name, { name = it.take(80) }, label = { Text(appString(R.string.text_name_709a23)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             RuleChoice(appString(R.string.text_preset_bca788), selectedPreset, presets.map { it.id to it.name }) { selectedPreset = it }
@@ -206,7 +206,7 @@ private fun RuleConditionEditor(initial: PresetRuleCondition?, input: PresetRule
         current?.let { condition -> value = condition.values.joinToString(" | ")
             minimum = condition.minRateHz?.toString().orEmpty(); maximum = condition.maxRateHz?.toString().orEmpty() }
     }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_rule_condition_c6d62b)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_rule_condition_c6d62b)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             RuleChoice(appString(R.string.text_condition_2f4979), field.name, RuleField.entries.map { it.name to it.localizedLabel }) {
                 field = RuleField.valueOf(it); value = ""; minimum = ""; maximum = ""; error = null

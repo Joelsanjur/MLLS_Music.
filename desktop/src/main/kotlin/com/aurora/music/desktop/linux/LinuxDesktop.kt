@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
 import java.awt.Toolkit
 

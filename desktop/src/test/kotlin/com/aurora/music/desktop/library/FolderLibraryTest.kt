@@ -1,17 +1,17 @@
-package com.aurora.music.desktop.library
+package com.mlls.music.desktop.library
 
-import com.aurora.music.data.LocalBackend
-import com.aurora.music.data.LocalStore
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.desktop.audio.decode.DecoderInterruptedException
-import com.aurora.music.desktop.audio.decode.FfmpegDecoder
-import com.aurora.music.desktop.audio.decode.TestAssets
-import com.aurora.music.desktop.audio.decode.taggedFlac
-import com.aurora.music.desktop.audio.decode.taggedMp3
-import com.aurora.music.desktop.audio.decode.wavBytes
-import com.aurora.music.desktop.platform.desktopFileUri
-import com.aurora.music.desktop.platform.openDesktopUri
+import com.mlls.music.data.LocalBackend
+import com.mlls.music.data.LocalStore
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.desktop.audio.decode.DecoderInterruptedException
+import com.mlls.music.desktop.audio.decode.FfmpegDecoder
+import com.mlls.music.desktop.audio.decode.TestAssets
+import com.mlls.music.desktop.audio.decode.taggedFlac
+import com.mlls.music.desktop.audio.decode.taggedMp3
+import com.mlls.music.desktop.audio.decode.wavBytes
+import com.mlls.music.desktop.platform.desktopFileUri
+import com.mlls.music.desktop.platform.openDesktopUri
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -150,8 +150,8 @@ class FolderLibraryTest {
         val library = library(music)
         library.ensureLoaded()
         val backend = LocalBackend(library, LocalStore(temp.newFolder("likes")), Session("On this device", "Local Library", "", "local", ServerType.LOCAL))
-        val repository = com.aurora.music.data.MusicRepository({ backend },
-            com.aurora.music.data.DownloadManager(temp.newFolder("downloads"), { "file://$it" }, { null }), mapping = kotlin.coroutines.EmptyCoroutineContext)
+        val repository = com.mlls.music.data.MusicRepository({ backend },
+            com.mlls.music.data.DownloadManager(temp.newFolder("downloads"), { "file://$it" }, { null }), mapping = kotlin.coroutines.EmptyCoroutineContext)
         val firstInLibrary = repository.songsPage(0, 50).first()
         val liked = library.songs.first { it.artworkUrl.isNotBlank() && it.artworkUrl != firstInLibrary.artworkUrl }
         repository.setStarred(liked.id, true)

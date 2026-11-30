@@ -1,7 +1,7 @@
-package com.aurora.music.ui.player
+package com.mlls.music.ui.player
 
-import com.aurora.music.desktop.video.VideoPlayer
-import com.aurora.music.ui.screens.player.FullscreenMusicVideo
+import com.mlls.music.desktop.video.VideoPlayer
+import com.mlls.music.ui.screens.player.FullscreenMusicVideo
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.File

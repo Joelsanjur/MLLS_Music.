@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Somente as músicas das pastas que você escolher"</string>
     <string name="local_folders_add">"Adicionar pasta"</string>
     <string name="local_folders_exclude">"Excluir uma pasta"</string>
-    <string name="local_folders_exclude_summary">"Pastas excluídas são ignoradas nos dois modos. As músicas que o Aurora salva em Music/Aurora continuam, a menos que você exclua essa pasta."</string>
+    <string name="local_folders_exclude_summary">"Pastas excluídas são ignoradas nos dois modos. As músicas que o MLLS Music salva em Music/MLLS Music continuam, a menos que você exclua essa pasta."</string>
     <string name="local_folders_unsupported">"Escolha uma pasta no armazenamento do dispositivo ou no cartão SD."</string>
 </resources>

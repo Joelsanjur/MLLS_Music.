@@ -1,13 +1,13 @@
-package com.aurora.music.ui.stats
+package com.mlls.music.ui.stats
 
 import androidx.compose.foundation.layout.PaddingValues
-import com.aurora.music.data.DetailedPlay
-import com.aurora.music.data.PlayContext
-import com.aurora.music.data.PlayedTrack
-import com.aurora.music.ui.components.MapTiles
-import com.aurora.music.ui.screens.stats.ListeningMapScreen
-import com.aurora.music.ui.settings.general.GeneralSettingsScene
-import com.aurora.music.ui.testing.distinctColors
+import com.mlls.music.data.DetailedPlay
+import com.mlls.music.data.PlayContext
+import com.mlls.music.data.PlayedTrack
+import com.mlls.music.ui.components.MapTiles
+import com.mlls.music.ui.screens.stats.ListeningMapScreen
+import com.mlls.music.ui.settings.general.GeneralSettingsScene
+import com.mlls.music.ui.testing.distinctColors
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertTrue
 import org.junit.Rule

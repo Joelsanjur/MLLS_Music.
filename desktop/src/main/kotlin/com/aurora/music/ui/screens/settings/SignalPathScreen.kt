@@ -1,9 +1,9 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
+import com.mlls.music.localization.appString
 
-import com.aurora.music.R
-import com.aurora.music.localization.localizedSignalLabel
+import com.mlls.music.R
+import com.mlls.music.localization.localizedSignalLabel
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,15 +48,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.AudioMeasurements
-import com.aurora.music.data.AudioSpectrum
-import com.aurora.music.data.PcmLevels
-import com.aurora.music.data.Preservation
-import com.aurora.music.data.ProcessingRack
-import com.aurora.music.data.SignalFormat
-import com.aurora.music.data.SignalPath
-import com.aurora.music.data.SignalStage
-import com.aurora.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.AudioMeasurements
+import com.mlls.music.data.AudioSpectrum
+import com.mlls.music.data.PcmLevels
+import com.mlls.music.data.Preservation
+import com.mlls.music.data.ProcessingRack
+import com.mlls.music.data.SignalFormat
+import com.mlls.music.data.SignalPath
+import com.mlls.music.data.SignalStage
+import com.mlls.music.desktop.ui.LocalDesktopContainer
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.awt.Toolkit

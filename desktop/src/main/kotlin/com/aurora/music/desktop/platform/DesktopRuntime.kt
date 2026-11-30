@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.desktop.audio.decode.FfmpegRuntime
-import com.aurora.music.desktop.natives.SystemNative
-import com.aurora.music.util.AppLog
+import com.mlls.music.desktop.audio.decode.FfmpegRuntime
+import com.mlls.music.desktop.natives.SystemNative
+import com.mlls.music.util.AppLog
 import kotlin.concurrent.thread
 
 object DesktopRuntime {
-    const val APP_USER_MODEL_ID = "com.aurora.music"
+    const val APP_USER_MODEL_ID = "com.mlls.music"
     private const val TAG = "DesktopRuntime"
 
     fun init(paths: DesktopPaths = DesktopPaths.default()): InstanceLock? {

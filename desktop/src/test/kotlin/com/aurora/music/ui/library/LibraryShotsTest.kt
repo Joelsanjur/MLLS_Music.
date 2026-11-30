@@ -1,12 +1,12 @@
-package com.aurora.music.ui.library
+package com.mlls.music.ui.library
 
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.model.LibraryFilter
-import com.aurora.music.model.LibrarySort
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.uxaudit.AuditScene
-import com.aurora.music.viewmodel.LibraryViewModel
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.model.LibraryFilter
+import com.mlls.music.model.LibrarySort
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.uxaudit.AuditScene
+import com.mlls.music.viewmodel.LibraryViewModel
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test

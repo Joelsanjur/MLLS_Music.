@@ -1,15 +1,15 @@
-package com.aurora.music.desktop.audio.mix
+package com.mlls.music.desktop.audio.mix
 
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.desktop.audio.OutputBackend
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.defaultOutputBackend
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.mix.MixCommand
-import com.aurora.music.mix.MixController
-import com.aurora.music.mix.MixProject
-import com.aurora.music.mix.MixPlaybackState
-import com.aurora.music.model.Song
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.desktop.audio.OutputBackend
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.defaultOutputBackend
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.mix.MixCommand
+import com.mlls.music.mix.MixController
+import com.mlls.music.mix.MixProject
+import com.mlls.music.mix.MixPlaybackState
+import com.mlls.music.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -52,7 +52,7 @@ class MixService(
         pauseMain()
         val deviceId = runCatching {
             val key = settings.processingRoutes.current.route.key
-            output.devices().firstOrNull { com.aurora.music.desktop.player.RulePublisher.routeKey(it.id) == key }?.id
+            output.devices().firstOrNull { com.mlls.music.desktop.player.RulePublisher.routeKey(it.id) == key }?.id
         }.getOrNull()
         val rate = runCatching { output.mixRate(deviceId) }.getOrNull() ?: 48_000
         val replayGain = runCatching { runBlocking(Dispatchers.IO) { settings.audioPrefs.first().replayGain } }.getOrDefault(0)

@@ -1,15 +1,15 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.model.Album
-import com.aurora.music.model.Artist
-import com.aurora.music.model.LibraryFilter
-import com.aurora.music.model.LibraryLayout
-import com.aurora.music.model.LibrarySort
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.Song
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.model.Album
+import com.mlls.music.model.Artist
+import com.mlls.music.model.LibraryFilter
+import com.mlls.music.model.LibraryLayout
+import com.mlls.music.model.LibrarySort
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -39,19 +39,19 @@ data class LibraryUiState(
     val artists: List<Artist> = emptyList(),
     val playlists: List<Playlist> = emptyList(),
     // the view's playlist folders, null where its source keeps playlists flat
-    val playlistFolders: com.aurora.music.data.PlaylistFolder? = null,
+    val playlistFolders: com.mlls.music.data.PlaylistFolder? = null,
     val songs: List<Song> = emptyList(),
     val songsLoadingMore: Boolean = false,
     val canLoadMoreSongs: Boolean = false,
-    val downloadedRows: List<com.aurora.music.data.DownloadRow> = emptyList(),
+    val downloadedRows: List<com.mlls.music.data.DownloadRow> = emptyList(),
     val likedSongCount: Int = 0,
     val likedCover: String = "",
     val supportsFolders: Boolean = false,
     // a guest source has no liked songs or playlists of its own
     val signedIn: Boolean = true,
-    val smartPlaylists: List<com.aurora.music.data.SmartPlaylist> = emptyList(),
+    val smartPlaylists: List<com.mlls.music.data.SmartPlaylist> = emptyList(),
     val localPlayCounts: Map<String, Int> = emptyMap(),
-    val views: List<com.aurora.music.data.LibraryViewChoice> = emptyList(),
+    val views: List<com.mlls.music.data.LibraryViewChoice> = emptyList(),
     val view: String = "library",
 ) {
     val layout: LibraryLayout get() = layouts[filter] ?: defaultLibraryLayout(filter)
@@ -198,7 +198,7 @@ class LibraryViewModel(private val container: DesktopContainer) : ViewModel() {
             // a view switch while this was loading belongs to the newer load
             if (scope() != scope) return@launch
             // merged streaming accounts with no music on this computer: open their library instead of a blank one
-            val fallback = com.aurora.music.data.EmptyViewFallback.pick(views.map { it.id }, view, viewChosen, loadFailed)
+            val fallback = com.mlls.music.data.EmptyViewFallback.pick(views.map { it.id }, view, viewChosen, loadFailed)
             if (fallback != null) {
                 _state.update { it.copy(view = fallback) }
                 load()
@@ -266,7 +266,7 @@ class LibraryViewModel(private val container: DesktopContainer) : ViewModel() {
         _state.update { it.copy(filter = f) }
     }
 
-    fun setTabs(tabs: com.aurora.music.data.LibraryTabs) {
+    fun setTabs(tabs: com.mlls.music.data.LibraryTabs) {
         viewModelScope.launch { container.settingsStore.setLibraryTabs(tabs) }
     }
     fun setSort(s: LibrarySort) = _state.update { it.copy(sort = s) }

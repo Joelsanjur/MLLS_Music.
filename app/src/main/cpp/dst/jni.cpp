@@ -5,6 +5,30 @@
 #include "decoder.h"
 
 extern "C" JNIEXPORT jlong JNICALL
+Java_com_aurora_music_playback_dsd_DstDecoder_create(JNIEnv* env, jobject thiz, jint channels);
+extern "C" JNIEXPORT jint JNICALL
+Java_com_aurora_music_playback_dsd_DstDecoder_decode(JNIEnv* env, jobject thiz, jlong handle,
+        jbyteArray input, jbyteArray output);
+extern "C" JNIEXPORT void JNICALL
+Java_com_aurora_music_playback_dsd_DstDecoder_destroy(JNIEnv* env, jobject thiz, jlong handle);
+
+extern "C" JNIEXPORT jlong JNICALL
+Java_com_mlls_music_playback_dsd_DstDecoder_create(JNIEnv* env, jobject thiz, jint channels) {
+    return Java_com_aurora_music_playback_dsd_DstDecoder_create(env, thiz, channels);
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_mlls_music_playback_dsd_DstDecoder_decode(JNIEnv* env, jobject thiz, jlong handle,
+        jbyteArray input, jbyteArray output) {
+    return Java_com_aurora_music_playback_dsd_DstDecoder_decode(env, thiz, handle, input, output);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_mlls_music_playback_dsd_DstDecoder_destroy(JNIEnv* env, jobject thiz, jlong handle) {
+    Java_com_aurora_music_playback_dsd_DstDecoder_destroy(env, thiz, handle);
+}
+
+extern "C" JNIEXPORT jlong JNICALL
 Java_com_aurora_music_playback_dsd_DstDecoder_create(JNIEnv*, jobject, jint channels) {
     dst_decoder_t* decoder = nullptr;
     if (dst_decoder_init(&decoder, channels, 2822400) != 0) return 0;

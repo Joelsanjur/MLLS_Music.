@@ -1,12 +1,12 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.data.SearchResults
-import com.aurora.music.desktop.DesktopContainer
+import com.mlls.music.data.SearchResults
+import com.mlls.music.desktop.DesktopContainer
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
@@ -24,7 +24,7 @@ data class SearchUiState(
     val query: String = "",
     val loading: Boolean = false,
     val results: SearchResults = SearchResults(),
-    val sources: List<com.aurora.music.data.SearchSourceChoice> = emptyList(),
+    val sources: List<com.mlls.music.data.SearchSourceChoice> = emptyList(),
     val selectedSource: String = "discovery",
     val error: String? = null,
 )

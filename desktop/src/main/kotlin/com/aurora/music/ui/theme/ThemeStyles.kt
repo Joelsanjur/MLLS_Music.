@@ -1,4 +1,4 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,9 +18,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.localization.appString
 
 data class ThemeIdentity(val id: Int, val name: String, val description: String, val detail: String)
 

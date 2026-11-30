@@ -1,10 +1,10 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.foundation.verticalScroll
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.rememberScrollState
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -32,7 +32,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,8 +47,8 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.screens.settings.SegmentedChoice
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.screens.settings.SegmentedChoice
+import com.mlls.music.ui.theme.Motion
 
 // the tab you used last, for as long as the app runs
 private var lastTab = 0
@@ -67,7 +67,7 @@ fun SpeedPitchSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+        containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
     ) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
             Text(appString(R.string.text_playback_controls_5ee1ab), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -76,7 +76,7 @@ fun SpeedPitchSheet(
             Spacer(Modifier.height(20.dp))
 
             AnimatedContent(tab, transitionSpec = { fadeIn(Motion.enter()) togetherWith fadeOut(Motion.exit()) }, label = "controlsTab") { shown ->
-                if (shown == 1) com.aurora.music.ui.screens.settings.ReverbQuickControls(onOpenReverbSettings)
+                if (shown == 1) com.mlls.music.ui.screens.settings.ReverbQuickControls(onOpenReverbSettings)
                 else Column {
                     ControlBlock(
                         icon = { Icon(Icons.Filled.Speed, null, tint = MaterialTheme.colorScheme.primary) },

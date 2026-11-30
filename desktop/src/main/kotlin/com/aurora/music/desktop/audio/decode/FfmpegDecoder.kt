@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.audio.decode
+package com.mlls.music.desktop.audio.decode
 
 import org.bytedeco.ffmpeg.avcodec.AVCodecContext
 import org.bytedeco.ffmpeg.avcodec.AVPacket
@@ -49,7 +49,7 @@ import org.bytedeco.ffmpeg.swresample.SwrContext
 import org.bytedeco.javacpp.DoublePointer
 import org.bytedeco.javacpp.Pointer
 import org.bytedeco.javacpp.PointerPointer
-import com.aurora.music.data.CueClip
+import com.mlls.music.data.CueClip
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.min

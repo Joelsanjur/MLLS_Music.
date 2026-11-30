@@ -1,7 +1,7 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -58,18 +58,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.Pin
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Playlist
-import com.aurora.music.model.accent
-import com.aurora.music.navigation.NavLayout
-import com.aurora.music.navigation.NavMenuItem
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.layout.TabletMetrics
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.util.MotionTokens
-import com.aurora.music.util.accentFor
+import com.mlls.music.R
+import com.mlls.music.data.Pin
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Playlist
+import com.mlls.music.model.accent
+import com.mlls.music.navigation.NavLayout
+import com.mlls.music.navigation.NavMenuItem
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.layout.TabletMetrics
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.util.MotionTokens
+import com.mlls.music.util.accentFor
 
 @Composable
 fun TabletNavigationRail(

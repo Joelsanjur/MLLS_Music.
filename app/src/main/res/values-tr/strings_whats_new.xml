@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora güncellendi"</string>
+    <string name="whats_new_kicker">"MLLS Music güncellendi"</string>
     <string name="whats_new_title">"Yenilikler"</string>
     <string name="whats_new_summary">"Yeni özellikler ve düzeltmeler. Yaklaşık bir dakika sürer."</string>
     <string name="whats_new_more">"+%1$d tane daha"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"Güncelsin"</string>
     <string name="whats_new_fixes">"Bu güncellemede ayrıca"</string>
     <string name="whats_new_show_setting">"Güncellemelerden sonra yenilikleri göster"</string>
-    <string name="whats_new_show_setting_detail">"Aurora güncellendiğinde yeni özelliklerin kısa bir turu"</string>
+    <string name="whats_new_show_setting_detail">"MLLS Music güncellendiğinde yeni özelliklerin kısa bir turu"</string>
     <string name="whats_new_finish">"Dinlemeye başla"</string>
     <string name="whats_new_progress">"Özellik %1$d / %2$d"</string>
     <string name="whats_new_settings_summary">"Önceki güncellemeler ve yenilik turu"</string>

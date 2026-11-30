@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
-import com.aurora.music.desktop.natives.WindowNative
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.natives.WindowNative
+import com.mlls.music.desktop.platform.HostPlatform
 
 @Composable
 fun WindowChrome(windowHandle: Long, translucent: Boolean = false) {

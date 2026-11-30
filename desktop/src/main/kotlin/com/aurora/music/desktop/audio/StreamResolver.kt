@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.model.Song
+import com.mlls.music.model.Song
 import java.io.IOException
 
 data class ResolvedStream(val url: String, val headers: Map<String, String> = emptyMap(), val userAgent: String? = null)

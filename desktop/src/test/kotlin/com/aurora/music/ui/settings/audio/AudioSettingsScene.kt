@@ -1,4 +1,4 @@
-package com.aurora.music.ui.settings.audio
+package com.mlls.music.ui.settings.audio
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,16 +13,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.ui.layout.LocalWindowLayout
-import com.aurora.music.ui.layout.WindowLayout
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.saveTo
-import com.aurora.music.ui.theme.AuroraTheme
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.ui.layout.LocalWindowLayout
+import com.mlls.music.ui.layout.WindowLayout
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.saveTo
+import com.mlls.music.ui.theme.AuroraTheme
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.skia.Image

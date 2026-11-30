@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.podcasts
+package com.mlls.music.ui.screens.podcasts
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -41,13 +41,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.aurora.music.data.Podcast
-import com.aurora.music.data.PodcastEpisode
-import com.aurora.music.data.toSong
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.util.accentFor
-import com.aurora.music.viewmodel.PodcastViewModel
+import com.mlls.music.data.Podcast
+import com.mlls.music.data.PodcastEpisode
+import com.mlls.music.data.toSong
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.util.accentFor
+import com.mlls.music.viewmodel.PodcastViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -56,10 +56,10 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Podcasts
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.pressClickable
 
 @Composable
 fun PodcastDetailScreen(
@@ -71,7 +71,7 @@ fun PodcastDetailScreen(
     onBack: () -> Unit,
     onPlay: (Song) -> Unit,
 ) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val vm: PodcastViewModel = viewModel { PodcastViewModel(container) }
     val episodesState by vm.episodes.collectAsStateWithLifecycle()
     val subs by vm.subscriptions.collectAsStateWithLifecycle()

@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceEvent
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.natives.OutputStatus
-import com.aurora.music.desktop.natives.WasapiException
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceEvent
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.natives.OutputStatus
+import com.mlls.music.desktop.natives.WasapiException
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

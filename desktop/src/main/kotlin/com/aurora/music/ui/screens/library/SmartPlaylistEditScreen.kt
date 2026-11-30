@@ -1,9 +1,9 @@
-package com.aurora.music.ui.screens.library
+package com.mlls.music.ui.screens.library
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.fade
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.fade
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -35,14 +35,14 @@ import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Close
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,15 +56,15 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.SmartPlaylist
-import com.aurora.music.data.SmartRule
-import com.aurora.music.ui.screens.settings.SegmentedRow
-import com.aurora.music.ui.screens.settings.SettingsGroup
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.data.SmartPlaylist
+import com.mlls.music.data.SmartRule
+import com.mlls.music.ui.screens.settings.SegmentedRow
+import com.mlls.music.ui.screens.settings.SettingsGroup
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.themedCorner
 
 // keys must match SmartPlaylistEngine
 private const val TYPE_TEXT = 0

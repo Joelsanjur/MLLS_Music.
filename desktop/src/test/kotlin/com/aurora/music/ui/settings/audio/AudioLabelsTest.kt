@@ -1,11 +1,11 @@
-package com.aurora.music.ui.settings.audio
+package com.mlls.music.ui.settings.audio
 
-import com.aurora.music.data.ir.ImpulseMetadata
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.playback.engine.SamplePrecision
-import com.aurora.music.ui.screens.settings.impulseNumber
-import com.aurora.music.ui.screens.settings.peakLabel
-import com.aurora.music.ui.screens.settings.summary
+import com.mlls.music.data.ir.ImpulseMetadata
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.playback.engine.SamplePrecision
+import com.mlls.music.ui.screens.settings.impulseNumber
+import com.mlls.music.ui.screens.settings.peakLabel
+import com.mlls.music.ui.screens.settings.summary
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

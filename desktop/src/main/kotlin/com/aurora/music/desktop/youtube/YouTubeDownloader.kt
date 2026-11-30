@@ -1,14 +1,14 @@
-package com.aurora.music.desktop.youtube
+package com.mlls.music.desktop.youtube
 
-import com.aurora.music.data.RangedDownload
-import com.aurora.music.data.YouTubeDownloadFormat
-import com.aurora.music.data.YouTubeDownloadPrefs
-import com.aurora.music.data.YouTubeDownloads
-import com.aurora.music.data.YouTubeTrackTags
-import com.aurora.music.desktop.audio.decode.FfmpegInput
-import com.aurora.music.desktop.audio.decode.HttpOptions
-import com.aurora.music.desktop.audio.decode.errorText
-import com.aurora.music.util.AppLog
+import com.mlls.music.data.RangedDownload
+import com.mlls.music.data.YouTubeDownloadFormat
+import com.mlls.music.data.YouTubeDownloadPrefs
+import com.mlls.music.data.YouTubeDownloads
+import com.mlls.music.data.YouTubeTrackTags
+import com.mlls.music.desktop.audio.decode.FfmpegInput
+import com.mlls.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.desktop.audio.decode.errorText
+import com.mlls.music.util.AppLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

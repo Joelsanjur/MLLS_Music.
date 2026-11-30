@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.layout.*
@@ -9,9 +9,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.OutlinedButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,10 +21,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.listening.*
-import com.aurora.music.data.routes.OutputDeviceCategory
-import com.aurora.music.data.routes.ProcessingRouteKind
-import com.aurora.music.data.routes.RouteObservation
+import com.mlls.music.data.listening.*
+import com.mlls.music.data.routes.OutputDeviceCategory
+import com.mlls.music.data.routes.ProcessingRouteKind
+import com.mlls.music.data.routes.RouteObservation
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun ListeningLevelsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val store = container.listeningLevels
     val state by store.state.collectAsStateWithLifecycle()
     val estimate by store.estimate.collectAsStateWithLifecycle()
@@ -151,7 +151,7 @@ fun ListeningLevelsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
         })
     }
     confirming?.let { (profile, expected) ->
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { confirming = null }, title = { Text(appString(R.string.text_confirm_hardware_d8779b),
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { confirming = null }, title = { Text(appString(R.string.text_confirm_hardware_d8779b),
             maxLines = 2, overflow = TextOverflow.Ellipsis) }, text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(appString(R.string.text_headphones_ecc393, (profile.name)))
@@ -164,7 +164,7 @@ fun ListeningLevelsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
             perform { store.confirm(profile.id, expected) }
         }) { Text(appString(R.string.text_these_settings_match_4e8e86)) } }, dismissButton = { TextButton(onClick = { confirming = null }) { Text(appString(R.string.text_cancel_77dfd2)) } })
     }
-    if (clearHistory) AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { clearHistory = false }, title = { Text(appString(R.string.text_clear_listening_history_5076df),
+    if (clearHistory) AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { clearHistory = false }, title = { Text(appString(R.string.text_clear_listening_history_5076df),
             maxLines = 2, overflow = TextOverflow.Ellipsis) },
         confirmButton = { TextButton(onClick = { clearHistory = false; perform { store.clearHistory() } }) { Text(appString(R.string.text_clear_719ea3), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton(onClick = { clearHistory = false }) { Text(appString(R.string.text_cancel_77dfd2)) } })
@@ -187,7 +187,7 @@ private fun CalibrationEditor(profile: ListeningProfile?, expected: RouteObserva
     var uncertainty by remember { mutableStateOf(profile?.uncertaintyDb?.toString().orEmpty()) }
     var error by remember { mutableStateOf<String?>(null) }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize(), color = com.aurora.music.ui.theme.solidColors().surface) {
+        Surface(Modifier.fillMaxSize(), color = com.mlls.music.ui.theme.solidColors().surface) {
             Column(Modifier.fillMaxSize()) {
                 SettingsTopBar(appString(R.string.text_headphone_calibration_6fc5b1), onDismiss)
                 LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),

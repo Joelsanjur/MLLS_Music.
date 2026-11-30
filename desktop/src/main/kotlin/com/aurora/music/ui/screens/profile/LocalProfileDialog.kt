@@ -1,13 +1,13 @@
-package com.aurora.music.ui.screens.profile
+package com.mlls.music.ui.screens.profile
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -15,10 +15,10 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.viewmodel.LocalProfileViewModel
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.viewmodel.LocalProfileViewModel
 
 private val imageExtensions = listOf("png", "jpg", "jpeg", "webp", "gif", "bmp")
 
@@ -31,7 +31,7 @@ fun LocalProfileDialog(onDismiss: () -> Unit) {
     fun choose(label: String, banner: Boolean) {
         FilePickers.openFile(appString(R.string.text_choose_c2c00f, label.lowercase()), imageExtensions)?.let { vm.image(it, banner) }
     }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = { if (!state.busy) onDismiss() },
         title = { Text(appString(R.string.text_edit_local_profile_6f9d95), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
         text = {

@@ -1,18 +1,18 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.routes.OutputDeviceCategory
-import com.aurora.music.data.routes.ProcessingRouteKind
-import com.aurora.music.data.rules.RuleSource
-import com.aurora.music.desktop.audio.EnginePhase
-import com.aurora.music.desktop.audio.EngineState
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.audio.OutputInfo
-import com.aurora.music.desktop.audio.QueueEntry
-import com.aurora.music.desktop.audio.decode.SampleKind
-import com.aurora.music.desktop.audio.decode.SourceSampleFormat
-import com.aurora.music.desktop.audio.decode.StreamInfo
-import com.aurora.music.model.Song
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.routes.OutputDeviceCategory
+import com.mlls.music.data.routes.ProcessingRouteKind
+import com.mlls.music.data.rules.RuleSource
+import com.mlls.music.desktop.audio.EnginePhase
+import com.mlls.music.desktop.audio.EngineState
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.audio.OutputInfo
+import com.mlls.music.desktop.audio.QueueEntry
+import com.mlls.music.desktop.audio.decode.SampleKind
+import com.mlls.music.desktop.audio.decode.SourceSampleFormat
+import com.mlls.music.desktop.audio.decode.StreamInfo
+import com.mlls.music.model.Song
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -35,7 +35,7 @@ class RulePublisherTest {
         val route = publisher.route(output("Headphones (Realtek USB Audio)"))
         assertEquals(ProcessingRouteKind.ANDROID, route.kind)
         assertEquals(RulePublisher.routeKey("{0.0.0.00000000}.{abc}"), route.key)
-        assertTrue(com.aurora.music.data.routes.ProcessingRouteCodec.validKey(route.key!!))
+        assertTrue(com.mlls.music.data.routes.ProcessingRouteCodec.validKey(route.key!!))
         assertEquals("Headphones (Realtek USB Audio)", route.label)
         assertEquals(OutputDeviceCategory.USB, route.category)
         assertTrue(route.bindsDeviceEq)
@@ -48,9 +48,9 @@ class RulePublisherTest {
 
     // windows calls usb and wireless headsets "Speakers (...)", so the endpoint's bus decides first
     @Test fun theEndpointBusOutranksTheName() {
-        val buses = mapOf("{0.0.0.00000000}.{usb}" to com.aurora.music.desktop.platform.WindowsAudioEndpoints.Bus.USB,
-            "{0.0.0.00000000}.{bt}" to com.aurora.music.desktop.platform.WindowsAudioEndpoints.Bus.BLUETOOTH,
-            "{0.0.0.00000000}.{hda}" to com.aurora.music.desktop.platform.WindowsAudioEndpoints.Bus.HD_AUDIO)
+        val buses = mapOf("{0.0.0.00000000}.{usb}" to com.mlls.music.desktop.platform.WindowsAudioEndpoints.Bus.USB,
+            "{0.0.0.00000000}.{bt}" to com.mlls.music.desktop.platform.WindowsAudioEndpoints.Bus.BLUETOOTH,
+            "{0.0.0.00000000}.{hda}" to com.mlls.music.desktop.platform.WindowsAudioEndpoints.Bus.HD_AUDIO)
         val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
         val store = SettingsStore(androidx.datastore.preferences.core.PreferenceDataStoreFactory.create(scope = scope) {
             java.io.File(temp.root, "bus_settings.preferences_pb") }, temp.root, temp.root)
@@ -59,10 +59,10 @@ class RulePublisherTest {
         assertEquals(OutputDeviceCategory.BLUETOOTH, publisher.route(output("Speakers (WH-1000XM5)", "{0.0.0.00000000}.{bt}")).category)
         assertEquals(OutputDeviceCategory.HEADPHONES, publisher.route(output("Headphones (High Definition Audio Device)", "{0.0.0.00000000}.{hda}")).category)
         assertEquals(OutputDeviceCategory.SPEAKER, publisher.route(output("Speakers (Realtek(R) Audio)", "{0.0.0.00000000}.{hda}")).category)
-        assertEquals(com.aurora.music.desktop.platform.WindowsAudioEndpoints.Bus.USB,
-            com.aurora.music.desktop.platform.WindowsAudioEndpoints.busOf("""{1}.USB\VID_03F0&PID_02CC&MI_00\9&12942230&0&0000"""))
-        assertEquals(com.aurora.music.desktop.platform.WindowsAudioEndpoints.Bus.BLUETOOTH,
-            com.aurora.music.desktop.platform.WindowsAudioEndpoints.busOf("""{2}.\\?\bthhfenum#{0000111e}"""))
+        assertEquals(com.mlls.music.desktop.platform.WindowsAudioEndpoints.Bus.USB,
+            com.mlls.music.desktop.platform.WindowsAudioEndpoints.busOf("""{1}.USB\VID_03F0&PID_02CC&MI_00\9&12942230&0&0000"""))
+        assertEquals(com.mlls.music.desktop.platform.WindowsAudioEndpoints.Bus.BLUETOOTH,
+            com.mlls.music.desktop.platform.WindowsAudioEndpoints.busOf("""{2}.\\?\bthhfenum#{0000111e}"""))
     }
 
     // the shared stores only take android-shaped keys, so a desktop output has to pass them to be bound at all

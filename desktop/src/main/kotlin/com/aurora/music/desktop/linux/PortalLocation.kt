@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
-import com.aurora.music.desktop.platform.LocationFix
-import com.aurora.music.desktop.platform.LocationResult
-import com.aurora.music.desktop.platform.LocationSource
+import com.mlls.music.desktop.platform.LocationFix
+import com.mlls.music.desktop.platform.LocationResult
+import com.mlls.music.desktop.platform.LocationSource
 import org.freedesktop.dbus.connections.impl.DBusConnection
 import org.freedesktop.dbus.types.UInt32
 import org.freedesktop.dbus.types.Variant

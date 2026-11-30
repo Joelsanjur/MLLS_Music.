@@ -1,14 +1,14 @@
-package com.aurora.music.desktop.connect
+package com.mlls.music.desktop.connect
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.aurora.music.R
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.desktop.platform.WebCredentials
-import com.aurora.music.desktop.player.DesktopPlayer
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.localization.appString
-import com.aurora.music.playback.network.endpoint.*
+import com.mlls.music.R
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.WebCredentials
+import com.mlls.music.desktop.player.DesktopPlayer
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.localization.appString
+import com.mlls.music.playback.network.endpoint.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

@@ -1,9 +1,9 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.ui.testing.EdtScene
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.ui.testing.EdtScene
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

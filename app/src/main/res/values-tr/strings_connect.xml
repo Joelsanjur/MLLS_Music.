@@ -17,9 +17,9 @@
     <string name="connect_preset">"Ön ayar"</string>
     <string name="connect_sources_note">"Şarkılar o cihazın kendi kaynaklarından çalınır."</string>
     <string name="connect_reachable_at">"Erişim adresi"</string>
-    <string name="connect_none_found">"Başka Aurora cihazı bulunamadı. Orada uzaktan kontrolü açın ve tekrar arayın."</string>
-    <string name="connect_settings_title">"Aurora Connect"</string>
-    <string name="connect_settings_summary">"Diğer Aurora cihazlarını kontrol edin veya onların bu cihazı kontrol etmesine izin verin"</string>
+    <string name="connect_none_found">"Başka MLLS Music cihazı bulunamadı. Orada uzaktan kontrolü açın ve tekrar arayın."</string>
+    <string name="connect_settings_title">"MLLS Music Connect"</string>
+    <string name="connect_settings_summary">"Diğer MLLS Music cihazlarını kontrol edin veya onların bu cihazı kontrol etmesine izin verin"</string>
     <string name="connect_continue">"Devam"</string>
     <string name="connect_this_key">"Bu cihazın anahtarı: %1$s"</string>
     <string name="connect_settings_link">"Eşleştirme kodu, adresler ve cihazlar"</string>
@@ -36,6 +36,6 @@
     <string name="connect_error_unavailable">"%1$s bu şarkıları çalamıyor. Orada aynı müzik hizmetinde oturum açın."</string>
     <string name="connect_error_disabled">"%1$s cihazında uzaktan kumanda kapalı. Orada açın."</string>
     <string name="connect_error_unpaired">"%1$s artık bu cihazı kabul etmiyor. Yeniden eşleştirin."</string>
-    <string name="connect_error_unreachable">"%1$s cihazına ulaşılamıyor. İkisinin aynı ağda olduğunu ve Aurora'nın orada açık olduğunu kontrol edin."</string>
+    <string name="connect_error_unreachable">"%1$s cihazına ulaşılamıyor. İkisinin aynı ağda olduğunu ve MLLS Music'nın orada açık olduğunu kontrol edin."</string>
     <string name="connect_error_lost">"%1$s ile bağlantı kesildi."</string>
 </resources>

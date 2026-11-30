@@ -1,15 +1,15 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.data.HomeData
-import com.aurora.music.data.filledFrom
-import com.aurora.music.data.isBlank
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.model.Song
+import com.mlls.music.data.HomeData
+import com.mlls.music.data.filledFrom
+import com.mlls.music.data.isBlank
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
-import com.aurora.music.localization.localizedMediaType
+import com.mlls.music.localization.localizedMediaType
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -26,7 +26,7 @@ data class HomeUiState(
     val data: HomeData = HomeData(),
     val loadingMore: Boolean = false,
     val error: String? = null,
-    val feeds: List<com.aurora.music.data.HomeFeedChoice> = emptyList(),
+    val feeds: List<com.mlls.music.data.HomeFeedChoice> = emptyList(),
     val selectedFeed: String = "library",
     // the favourites row is capped; the whole list lands here after home, for a tap to play
     val allStarred: List<Song> = emptyList(),
@@ -35,7 +35,7 @@ data class HomeUiState(
 ) {
     // holding the library feed's switch flips it between every source and the device with servers alone
     fun holdFor(feed: String, select: (String) -> Unit): (() -> Unit)? =
-        if (feed == "library" && localHome != null) ({ select(com.aurora.music.data.LOCAL_HOME_FEED) }) else null
+        if (feed == "library" && localHome != null) ({ select(com.mlls.music.data.LOCAL_HOME_FEED) }) else null
 }
 
 private const val RECENT_ALBUMS = 12
@@ -70,7 +70,7 @@ class HomeViewModel(private val container: DesktopContainer) : ViewModel() {
                 else feed.copy(label = if (localOn) local.label.localizedMediaType() else appString(R.string.home_all_sources))
             }
             val selected = _state.value.selectedFeed.takeIf { id -> feeds.any { it.id == id } } ?: "library"
-            val asked = if (selected == "library" && localOn) com.aurora.music.data.LOCAL_HOME_FEED else selected
+            val asked = if (selected == "library" && localOn) com.mlls.music.data.LOCAL_HOME_FEED else selected
             _state.update { it.copy(loading = true, loadingMore = false, error = null, feeds = feeds, selectedFeed = selected, localHome = local?.let { localOn },
                 data = if (clear || selected != it.selectedFeed) HomeData() else it.data,
                 allStarred = if (clear || selected != it.selectedFeed || starredFor != key) emptyList() else it.allStarred) }
@@ -83,7 +83,7 @@ class HomeViewModel(private val container: DesktopContainer) : ViewModel() {
                 }
                 val data = withHistory(latest)
                 // merged streaming accounts with no music on this computer: open their feed instead of a blank page
-                val fallback = com.aurora.music.data.EmptyViewFallback.pick(feeds.map { it.id }, selected, feedChosen, data.isBlank)
+                val fallback = com.mlls.music.data.EmptyViewFallback.pick(feeds.map { it.id }, selected, feedChosen, data.isBlank)
                 if (fallback != null) {
                     _state.update { it.copy(selectedFeed = fallback) }
                     load(clear = true)
@@ -109,7 +109,7 @@ class HomeViewModel(private val container: DesktopContainer) : ViewModel() {
         val known = (data.newReleases + data.mostPlayed + data.random).associateBy { it.id }
         val albums = if (ids.all { it in known }) known else {
             // online the catalogues stay out, so this fill never boots chromium
-            val all = try { container.repository.allAlbums(if (container.offline.value) null else com.aurora.music.data.LOCAL_HOME_FEED) } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() }
+            val all = try { container.repository.allAlbums(if (container.offline.value) null else com.mlls.music.data.LOCAL_HOME_FEED) } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() }
             known + all.associateBy { it.id }
         }
         return data.copy(recentlyPlayed = ids.mapNotNull { albums[it] }.take(RECENT_ALBUMS))
@@ -119,7 +119,7 @@ class HomeViewModel(private val container: DesktopContainer) : ViewModel() {
     @Volatile private var feedChosen = false
 
     fun selectFeed(id: String) {
-        if (id == com.aurora.music.data.LOCAL_HOME_FEED) return toggleLocalHome()
+        if (id == com.mlls.music.data.LOCAL_HOME_FEED) return toggleLocalHome()
         if (id == _state.value.selectedFeed || _state.value.feeds.none { it.id == id }) return
         feedChosen = true
         _state.update { it.copy(selectedFeed = id) }

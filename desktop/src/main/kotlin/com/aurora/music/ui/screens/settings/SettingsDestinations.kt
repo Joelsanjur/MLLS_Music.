@@ -1,11 +1,11 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.aurora.music.navigation.Routes
+import com.mlls.music.navigation.Routes
 
 data class SettingsDestination(val route: String, private val labelRes: Int, private val descriptionRes: Int) {
     val label: String get() = appString(labelRes)

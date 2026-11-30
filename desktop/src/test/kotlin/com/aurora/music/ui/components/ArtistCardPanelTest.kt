@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -9,15 +9,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.model.Album
-import com.aurora.music.model.Artist
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.pixel
-import com.aurora.music.ui.testing.saveTo
-import com.aurora.music.ui.theme.AuroraTheme
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.model.Album
+import com.mlls.music.model.Artist
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.pixel
+import com.mlls.music.ui.testing.saveTo
+import com.mlls.music.ui.theme.AuroraTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

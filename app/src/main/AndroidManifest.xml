@@ -77,7 +77,7 @@
 
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.aurora.music.playback.CastOptionsProvider" />
+            android:value="com.mlls.music.playback.CastOptionsProvider" />
 
         <activity
             android:name=".AuroraActivity"

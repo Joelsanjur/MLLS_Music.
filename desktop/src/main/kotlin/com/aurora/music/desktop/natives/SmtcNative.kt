@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.natives
+package com.mlls.music.desktop.natives
 
 interface SmtcListener {
     fun onButton(button: Int)

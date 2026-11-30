@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import coil3.ImageLoader
 import coil3.PlatformContext
@@ -13,8 +13,8 @@ import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.Options
 import coil3.size.pxOrElse
-import com.aurora.music.data.artwork.ArtworkRepository
-import com.aurora.music.data.artwork.ArtworkUrls
+import com.mlls.music.data.artwork.ArtworkRepository
+import com.mlls.music.data.artwork.ArtworkUrls
 import okhttp3.OkHttpClient
 import okio.Buffer
 import okio.FileSystem
@@ -52,7 +52,7 @@ fun desktopImageLoader(cacheDir: File, http: OkHttpClient, artwork: ArtworkRepos
         .components {
             // upgrading before coil's cache key also replaces small art saved in queues, history and playlists
             add(coil3.map.Mapper<String, String> { data, options ->
-                com.aurora.music.data.remote.YouTubeMusicParser.sized(data, options.size.width.pxOrElse { 0 }, options.size.height.pxOrElse { 0 })
+                com.mlls.music.data.remote.YouTubeMusicParser.sized(data, options.size.width.pxOrElse { 0 }, options.size.height.pxOrElse { 0 })
             })
             add(ArtworkFetcher.Factory(artwork))
             add(LocalFileFetcher.Factory())
@@ -64,4 +64,4 @@ fun desktopImageLoader(cacheDir: File, http: OkHttpClient, artwork: ArtworkRepos
         .build()
 
 private fun youtubeArtworkFallback(chain: okhttp3.Interceptor.Chain): okhttp3.Response =
-    com.aurora.music.data.remote.YouTubeArtworkFallback.intercept(chain)
+    com.mlls.music.data.remote.YouTubeArtworkFallback.intercept(chain)

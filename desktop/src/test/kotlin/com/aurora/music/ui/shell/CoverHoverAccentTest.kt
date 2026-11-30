@@ -1,4 +1,4 @@
-package com.aurora.music.ui.shell
+package com.mlls.music.ui.shell
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -10,13 +10,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.unit.dp
 import coil3.SingletonImageLoader
-import com.aurora.music.data.AccentMode
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.ui.AuroraRoot
-import com.aurora.music.ui.components.coverHover
-import com.aurora.music.ui.testing.EdtScene
+import com.mlls.music.data.AccentMode
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.ui.AuroraRoot
+import com.mlls.music.ui.components.coverHover
+import com.mlls.music.ui.testing.EdtScene
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Yalnızca seçtiğin klasörlerdeki müzikler"</string>
     <string name="local_folders_add">"Klasör ekle"</string>
     <string name="local_folders_exclude">"Klasör hariç tut"</string>
-    <string name="local_folders_exclude_summary">"Hariç tutulan klasörler iki modda da atlanır. Aurora'nın Music/Aurora klasörüne kaydettiği şarkılar, o klasörü hariç tutmadıkça kalır."</string>
+    <string name="local_folders_exclude_summary">"Hariç tutulan klasörler iki modda da atlanır. MLLS Music'nın Music/MLLS Music klasörüne kaydettiği şarkılar, o klasörü hariç tutmadıkça kalır."</string>
     <string name="local_folders_unsupported">"Cihaz depolamasında veya SD kartta bir klasör seç."</string>
 </resources>

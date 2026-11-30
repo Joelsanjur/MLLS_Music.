@@ -1,10 +1,10 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.audio.decode.StreamInfo
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.model.Song
-import com.aurora.music.playback.ConvolutionPreparationState
-import com.aurora.music.playback.engine.OutputRatePolicy
+import com.mlls.music.desktop.audio.decode.StreamInfo
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.model.Song
+import com.mlls.music.playback.ConvolutionPreparationState
+import com.mlls.music.playback.engine.OutputRatePolicy
 
 enum class RepeatMode { OFF, ALL, ONE }
 

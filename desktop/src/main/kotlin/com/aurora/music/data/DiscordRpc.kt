@@ -1,9 +1,9 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
-import com.aurora.music.util.AppLog
-import com.aurora.music.data.remote.DiscordGateway
-import com.aurora.music.data.remote.ImgurUploader
-import com.aurora.music.model.Song
+import com.mlls.music.util.AppLog
+import com.mlls.music.data.remote.DiscordGateway
+import com.mlls.music.data.remote.ImgurUploader
+import com.mlls.music.model.Song
 import com.google.gson.JsonObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -24,7 +24,7 @@ class DiscordRpc(
     private val artwork: suspend (String) -> ByteArray?,
 ) : AutoCloseable {
     private val imgur = ImgurUploader()
-    private val http get() = com.aurora.music.data.remote.AuroraHttp.base
+    private val http get() = com.mlls.music.data.remote.AuroraHttp.base
     private val ipc = DiscordIpc(onUser = { name ->
         localUser.value = name
         synchronized(this@DiscordRpc) { reconcile() }

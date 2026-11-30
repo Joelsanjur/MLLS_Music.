@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"केवल आपके चुने फ़ोल्डरों का संगीत"</string>
     <string name="local_folders_add">"फ़ोल्डर जोड़ें"</string>
     <string name="local_folders_exclude">"फ़ोल्डर बाहर रखें"</string>
-    <string name="local_folders_exclude_summary">"बाहर रखे गए फ़ोल्डर दोनों मोड में छोड़ दिए जाते हैं। Aurora जो गाने Music/Aurora में सहेजता है, वे तब तक रहते हैं जब तक आप उसी फ़ोल्डर को बाहर न रखें।"</string>
+    <string name="local_folders_exclude_summary">"बाहर रखे गए फ़ोल्डर दोनों मोड में छोड़ दिए जाते हैं। MLLS Music जो गाने Music/MLLS Music में सहेजता है, वे तब तक रहते हैं जब तक आप उसी फ़ोल्डर को बाहर न रखें।"</string>
     <string name="local_folders_unsupported">"डिवाइस स्टोरेज या SD कार्ड पर कोई फ़ोल्डर चुनें।"</string>
 </resources>

@@ -1,7 +1,7 @@
-package com.aurora.music.data.tuning
+package com.mlls.music.data.tuning
 
-import com.aurora.music.R
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.localization.appString
 
 val TuningCurveFormat.label: String get() = appString(when (this) {
     TuningCurveFormat.TEXT -> R.string.text_hz_db_text_rew_d34904

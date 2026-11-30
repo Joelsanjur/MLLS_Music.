@@ -1,4 +1,4 @@
-package com.aurora.music.desktop
+package com.mlls.music.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -21,34 +21,34 @@ import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import coil3.SingletonImageLoader
-import com.aurora.music.desktop.audio.DesktopPlaybackEngine
-import com.aurora.music.desktop.linux.LinuxDesktop
-import com.aurora.music.desktop.platform.BuildInfo
-import com.aurora.music.desktop.platform.CaptionFrame
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.platform.DesktopRuntime
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.desktop.platform.SystemAccent
-import com.aurora.music.desktop.platform.WindowBackdrop
-import com.aurora.music.desktop.player.DesktopPlayer
-import com.aurora.music.desktop.player.playerDependencies
-import com.aurora.music.desktop.resources.AuroraLogo
-import com.aurora.music.desktop.ui.AppTray
-import com.aurora.music.desktop.ui.AuroraRoot
-import com.aurora.music.desktop.ui.LocalBackdropAvailable
-import com.aurora.music.desktop.ui.LocalTrayAvailable
-import com.aurora.music.desktop.ui.LocalWindowShown
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.desktop.ui.MacTitleBar
-import com.aurora.music.desktop.ui.TitleBar
-import com.aurora.music.desktop.ui.WindowChrome
-import com.aurora.music.desktop.ui.WindowResizeEdges
-import com.aurora.music.ui.theme.GlassLook
-import com.aurora.music.desktop.ui.claimsSpace
-import com.aurora.music.desktop.ui.shortcut
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.ui.AuroraApp
-import com.aurora.music.util.AppLog
+import com.mlls.music.desktop.audio.DesktopPlaybackEngine
+import com.mlls.music.desktop.linux.LinuxDesktop
+import com.mlls.music.desktop.platform.BuildInfo
+import com.mlls.music.desktop.platform.CaptionFrame
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.platform.DesktopRuntime
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.SystemAccent
+import com.mlls.music.desktop.platform.WindowBackdrop
+import com.mlls.music.desktop.player.DesktopPlayer
+import com.mlls.music.desktop.player.playerDependencies
+import com.mlls.music.desktop.resources.AuroraLogo
+import com.mlls.music.desktop.ui.AppTray
+import com.mlls.music.desktop.ui.AuroraRoot
+import com.mlls.music.desktop.ui.LocalBackdropAvailable
+import com.mlls.music.desktop.ui.LocalTrayAvailable
+import com.mlls.music.desktop.ui.LocalWindowShown
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.desktop.ui.MacTitleBar
+import com.mlls.music.desktop.ui.TitleBar
+import com.mlls.music.desktop.ui.WindowChrome
+import com.mlls.music.desktop.ui.WindowResizeEdges
+import com.mlls.music.ui.theme.GlassLook
+import com.mlls.music.desktop.ui.claimsSpace
+import com.mlls.music.desktop.ui.shortcut
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.ui.AuroraApp
+import com.mlls.music.util.AppLog
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -69,7 +69,7 @@ import java.time.Duration
 import java.time.Instant
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
-import com.aurora.music.desktop.platform.WindowPlacement as SavedWindow
+import com.mlls.music.desktop.platform.WindowPlacement as SavedWindow
 
 private const val TAG = "AuroraMain"
 private const val QUIT_TIMEOUT_MS = 8_000L
@@ -88,7 +88,7 @@ fun main() {
     }
     AppLog.d(TAG, "Starting Aurora ${BuildInfo.VERSION_NAME} on Java ${Runtime.version()}${since()}")
     val shown = CompletableDeferred<Unit>()
-    com.aurora.music.desktop.web.Chromium.holdUntil(shown)
+    com.mlls.music.desktop.web.Chromium.holdUntil(shown)
     val container = DesktopContainer(paths)
     AppLog.d(TAG, "Container built${since()}")
     SingletonImageLoader.setSafe { container.imageLoader }
@@ -97,14 +97,14 @@ fun main() {
         Triple(settings.languageTag.first(), settings.window.first(), container.settingsStore.uiPrefs.first())
     }
     // paper is flat paper like the website, so it keeps the window opaque whatever the translucency setting says
-    val initialTranslucent = runBlocking { settings.translucentWindow.first() } && initialPrefs.themeStyle != com.aurora.music.data.ThemeStyle.PAPER
+    val initialTranslucent = runBlocking { settings.translucentWindow.first() } && initialPrefs.themeStyle != com.mlls.music.data.ThemeStyle.PAPER
     val glassAtStart = initialTranslucent && WindowBackdrop.supported
     val customTitleBar = !runBlocking { settings.systemTitleBar.first() }
     AppStrings.setLocale(language)
     thread(isDaemon = true, name = "strings-warm") { AppStrings.table }
     val player = DesktopPlayer(DesktopPlaybackEngine(resolver = container.streamResolver), container.playerDependencies())
     container.mixService.attach(player, container.scope)
-    val connect = com.aurora.music.desktop.connect.DesktopConnect(container, player)
+    val connect = com.mlls.music.desktop.connect.DesktopConnect(container, player)
     AppLog.d(TAG, "Player built${since()}")
     val shortcuts = MutableSharedFlow<Shortcut>(extraBufferCapacity = 8)
     val raises = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -128,8 +128,8 @@ fun main() {
         var quitting by remember { mutableStateOf(false) }
         val closeToTray by settings.closeToTray.collectAsState(HostPlatform.isMac)
         val translucentSetting by settings.translucentWindow.collectAsState(initialTranslucent)
-        val paperTheme by remember { container.settingsStore.uiPrefs.map { it.themeStyle == com.aurora.music.data.ThemeStyle.PAPER } }
-            .collectAsState(initialPrefs.themeStyle == com.aurora.music.data.ThemeStyle.PAPER)
+        val paperTheme by remember { container.settingsStore.uiPrefs.map { it.themeStyle == com.mlls.music.data.ThemeStyle.PAPER } }
+            .collectAsState(initialPrefs.themeStyle == com.mlls.music.data.ThemeStyle.PAPER)
         val translucentWindow = translucentSetting && !paperTheme
         val micaBackdrop by settings.micaBackdrop.collectAsState(false)
         val glassLook by settings.glassLook.collectAsState(GlassLook())
@@ -153,11 +153,11 @@ fun main() {
 
         fun setFullscreen(on: Boolean) {
             val handle = composeWindow?.windowHandle ?: 0L
-            if (com.aurora.music.desktop.platform.BorderlessFullscreen.supported && handle != 0L) {
+            if (com.mlls.music.desktop.platform.BorderlessFullscreen.supported && handle != 0L) {
                 if (on && !borderless) {
                     restorePlacement = windowState.placement
-                    borderless = com.aurora.music.desktop.platform.BorderlessFullscreen.enter(handle)
-                } else if (!on && borderless) borderless = !com.aurora.music.desktop.platform.BorderlessFullscreen.exit(handle)
+                    borderless = com.mlls.music.desktop.platform.BorderlessFullscreen.enter(handle)
+                } else if (!on && borderless) borderless = !com.mlls.music.desktop.platform.BorderlessFullscreen.exit(handle)
                 return
             }
             val current = windowState.placement
@@ -195,7 +195,7 @@ fun main() {
                 val work = thread(name = "aurora-shutdown") {
                     step("player", player::close)
                     step("container", container::close)
-                    step("chromium", com.aurora.music.desktop.web.Chromium::shutdown)
+                    step("chromium", com.mlls.music.desktop.web.Chromium::shutdown)
                     step("connect", connect::close)
                 }
                 work.join(QUIT_TIMEOUT_MS)
@@ -213,7 +213,7 @@ fun main() {
         LaunchedEffect(Unit) { container.appUpdater.quitRequests.collect { quit() } }
 
         // a window closed to the menu bar takes aurora out of the dock until it is shown again
-        if (HostPlatform.isMac) LaunchedEffect(visible) { com.aurora.music.desktop.mac.MacDock.setVisible(visible) }
+        if (HostPlatform.isMac) LaunchedEffect(visible) { com.mlls.music.desktop.mac.MacDock.setVisible(visible) }
 
         // the app menu's quit and settings items and a click on the dock icon go through aurora's own paths
         if (HostPlatform.isMac) DisposableEffect(Unit) {
@@ -258,7 +258,7 @@ fun main() {
                 window.minimumSize = Dimension(960, 600)
                 if (!revealed) {
                     if (glassAtStart) WindowBackdrop.prepare(window)
-                    if (customTitleBar && HostPlatform.isMac) com.aurora.music.desktop.mac.MacTitleBar.install(window.rootPane)
+                    if (customTitleBar && HostPlatform.isMac) com.mlls.music.desktop.mac.MacTitleBar.install(window.rootPane)
                     else if (customTitleBar) caption = CaptionFrame.install(window)
                     revealed = true
                 }
@@ -288,7 +288,7 @@ fun main() {
             }
             val activePlayer by connect.active.collectAsState()
             CompositionLocalProvider(LocalTrayAvailable provides trayAvailable, LocalBackdropAvailable provides WindowBackdrop.supported,
-                LocalWindowShown provides (visible && !windowState.isMinimized), com.aurora.music.desktop.connect.LocalConnect provides connect) {
+                LocalWindowShown provides (visible && !windowState.isMinimized), com.mlls.music.desktop.connect.LocalConnect provides connect) {
                 AuroraRoot(container, activePlayer, initialPrefs, systemAccent, translucent, glassLook) {
                     val undecorated = customTitleBar && HostPlatform.isLinux
                     WindowChrome(windowHandle, translucent)
@@ -304,7 +304,7 @@ fun main() {
                         },
                     )
                     if (undecorated && windowState.placement == WindowPlacement.Floating) WindowResizeEdges(window)
-                    com.aurora.music.ui.screens.auth.SoundCloudCaptchaWindow(container.soundcloudWriter)
+                    com.mlls.music.ui.screens.auth.SoundCloudCaptchaWindow(container.soundcloudWriter)
                 }
             }
         }

@@ -26,12 +26,12 @@ val minifyRelease = providers.gradleProperty("aurora.minify").orNull?.toBoolean(
     ?: gradle.startParameter.taskNames.none { "AndroidTest" in it || it.endsWith("connectedCheck") || it.endsWith("deviceCheck") }
 
 android {
-    namespace = "com.aurora.music"
+    namespace = "com.mlls.music"
     compileSdk = 36
-    ndkVersion = "27.0.12077973"
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.aurora.music"
+        applicationId = "com.mlls.music"
         minSdk = 26
         targetSdk = 35
         versionCode = appVersion.getProperty("versionCode").toInt()

@@ -1,4 +1,4 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -31,8 +31,8 @@ import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.aurora.music.util.MotionTokens
-import com.aurora.music.util.SpaceTokens
+import com.mlls.music.util.MotionTokens
+import com.mlls.music.util.SpaceTokens
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 

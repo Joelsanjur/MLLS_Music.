@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"AI DJ"</string>
     <string name="ai_dj_card_hint">"Describe a mood, get a playlist"</string>
-    <string name="ai_dj_intro">"Describe a mood, a moment or a set. Aurora picks real tracks from your library and sources."</string>
+    <string name="ai_dj_intro">"Describe a mood, a moment or a set. MLLS Music picks real tracks from your library and sources."</string>
     <string name="ai_dj_hint">"Chill late-night set, no vocals, build energy at the end"</string>
     <string name="ai_dj_example_night">"Chill late-night set, no vocals"</string>
     <string name="ai_dj_example_party">"Upbeat 90s party for an hour"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"Hold the AI button in the player to talk."</string>
     <string name="ai_dj_voice_model">"Voice input model"</string>
     <string name="ai_dj_voice_missing">"Optional %1$s download (Whisper base, MIT) so you can talk to the DJ. Runs on this device. Wi-Fi only."</string>
-    <string name="ai_dj_mic_denied">"Aurora needs the microphone to hear your request."</string>
+    <string name="ai_dj_mic_denied">"MLLS Music needs the microphone to hear your request."</string>
     <string name="ai_dj_control">"AI DJ controls. Press to type, hold to talk."</string>
     <string name="ai_dj_speaker_model">"Natural DJ voice"</string>
     <string name="ai_dj_speaker_missing">"Optional %1$s download (Supertonic 3) that gives the DJ a natural voice instead of the system one. Runs on this device. Wi-Fi only."</string>

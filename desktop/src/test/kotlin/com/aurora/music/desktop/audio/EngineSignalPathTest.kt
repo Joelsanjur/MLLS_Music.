@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.data.Preservation
-import com.aurora.music.desktop.audio.decode.SampleKind
-import com.aurora.music.desktop.audio.decode.SourceSampleFormat
-import com.aurora.music.desktop.audio.decode.StreamInfo
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.model.Song
+import com.mlls.music.data.Preservation
+import com.mlls.music.desktop.audio.decode.SampleKind
+import com.mlls.music.desktop.audio.decode.SourceSampleFormat
+import com.mlls.music.desktop.audio.decode.StreamInfo
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.model.Song
 import org.junit.Assert.*
 import org.junit.Test
 

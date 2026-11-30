@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,11 +13,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.unit.dp
-import com.aurora.music.playback.DspCoeffBuilder
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.region
-import com.aurora.music.ui.testing.saveTo
-import com.aurora.music.ui.theme.AuroraTheme
+import com.mlls.music.playback.DspCoeffBuilder
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.region
+import com.mlls.music.ui.testing.saveTo
+import com.mlls.music.ui.theme.AuroraTheme
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.Image
 import org.junit.Assert.assertFalse

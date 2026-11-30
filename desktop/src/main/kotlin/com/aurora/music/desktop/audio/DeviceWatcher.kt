@@ -1,7 +1,7 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceEvent
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceEvent
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.concurrent.thread
 

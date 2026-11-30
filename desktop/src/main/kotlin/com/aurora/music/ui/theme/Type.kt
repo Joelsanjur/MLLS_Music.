@@ -1,17 +1,17 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.aurora.music.data.AppTypeface
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.desktop.resources.Archivo
-import com.aurora.music.desktop.resources.ChivoMono
-import com.aurora.music.desktop.resources.DmSans
-import com.aurora.music.desktop.resources.Manrope
-import com.aurora.music.desktop.resources.PlusJakartaSans
+import com.mlls.music.data.AppTypeface
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.desktop.resources.Archivo
+import com.mlls.music.desktop.resources.ChivoMono
+import com.mlls.music.desktop.resources.DmSans
+import com.mlls.music.desktop.resources.Manrope
+import com.mlls.music.desktop.resources.PlusJakartaSans
 
 fun auroraFontFamily(typeface: Int = AppTypeface.THEME_DEFAULT, style: Int = ThemeStyle.AURORA): FontFamily = when (typeface) {
     AppTypeface.DM_SANS -> DmSans

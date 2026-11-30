@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,9 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.MergeFeatures
-import com.aurora.music.data.ServerType
-import com.aurora.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.MergeFeatures
+import com.mlls.music.data.ServerType
+import com.mlls.music.desktop.ui.LocalDesktopContainer
 import kotlinx.coroutines.launch
 
 private fun sourceName(type: ServerType) = when (type) {

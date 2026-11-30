@@ -1,11 +1,11 @@
-package com.aurora.music.ui.whatsnew
+package com.mlls.music.ui.whatsnew
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextOverflow
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.pressClickable
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -45,8 +45,8 @@ import androidx.compose.material.icons.filled.DragIndicator
 import androidx.compose.material.icons.filled.AllInclusive
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.FilterAlt
-import com.aurora.music.data.TrackSort
-import com.aurora.music.ui.components.label
+import com.mlls.music.data.TrackSort
+import com.mlls.music.ui.components.label
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -56,7 +56,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -105,17 +105,17 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp as lerpFloat
-import com.aurora.music.R
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.WhatsNew
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.model.LibraryFilter
-import com.aurora.music.model.label
-import com.aurora.music.ui.screens.settings.SettingsDestinations
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.auroraBackdrop
-import com.aurora.music.ui.theme.auroraPanel
+import com.mlls.music.R
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.WhatsNew
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.model.LibraryFilter
+import com.mlls.music.model.label
+import com.mlls.music.ui.screens.settings.SettingsDestinations
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.auroraBackdrop
+import com.mlls.music.ui.theme.auroraPanel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -151,7 +151,7 @@ fun WhatsNewTour(
 
     // owns every touch so nothing reaches the app underneath. A translucent window's theme colours are
     // see-through, so the solid background goes down first or the screen behind shows through the tour
-    Box(Modifier.fillMaxSize().background(com.aurora.music.ui.theme.solidColors().background).auroraBackdrop()
+    Box(Modifier.fillMaxSize().background(com.mlls.music.ui.theme.solidColors().background).auroraBackdrop()
         .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         HorizontalPager(pager, Modifier.fillMaxSize(), userScrollEnabled = introDone) { index ->
             when (index) {
@@ -272,7 +272,7 @@ private fun TourButton(text: String, modifier: Modifier = Modifier, primary: Boo
 
 @Composable
 private fun ThemedSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
-    if (LocalUiPrefs.current.themeStyle == ThemeStyle.PAPER) com.aurora.music.ui.theme.PaperSwitch(checked, null)
+    if (LocalUiPrefs.current.themeStyle == ThemeStyle.PAPER) com.mlls.music.ui.theme.PaperSwitch(checked, null)
     else Switch(checked = checked, onCheckedChange = null)
 }
 
@@ -637,9 +637,9 @@ internal fun PaperThemePreview() {
     val prefs = LocalUiPrefs.current
     androidx.compose.runtime.CompositionLocalProvider(LocalUiPrefs provides prefs.copy(themeStyle = ThemeStyle.PAPER)) {
         MaterialTheme(
-            colorScheme = com.aurora.music.ui.theme.styleColorScheme(ThemeStyle.PAPER, false),
-            typography = com.aurora.music.ui.theme.auroraTypography(0.92f, ThemeStyle.PAPER),
-            shapes = com.aurora.music.ui.theme.auroraShapes(com.aurora.music.data.CornerStyle.DEFAULT, ThemeStyle.PAPER),
+            colorScheme = com.mlls.music.ui.theme.styleColorScheme(ThemeStyle.PAPER, false),
+            typography = com.mlls.music.ui.theme.auroraTypography(0.92f, ThemeStyle.PAPER),
+            shapes = com.mlls.music.ui.theme.auroraShapes(com.mlls.music.data.CornerStyle.DEFAULT, ThemeStyle.PAPER),
         ) {
             val colors = MaterialTheme.colorScheme
             Column(Modifier.fillMaxSize().background(colors.background).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -669,7 +669,7 @@ internal fun PaperThemePreview() {
                         Text(appString(R.string.text_shuffle_5b772b), style = MaterialTheme.typography.labelLarge, color = colors.onBackground)
                     }
                     Spacer(Modifier.weight(1f))
-                    com.aurora.music.ui.theme.PaperSwitch(true, null)
+                    com.mlls.music.ui.theme.PaperSwitch(true, null)
                 }
             }
         }

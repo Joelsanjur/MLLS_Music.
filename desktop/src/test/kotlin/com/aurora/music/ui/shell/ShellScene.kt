@@ -1,4 +1,4 @@
-package com.aurora.music.ui.shell
+package com.mlls.music.ui.shell
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -14,19 +14,19 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.aurora.music.data.PlaybackCollectionIdentity
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.ui.AuroraRoot
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.model.Song
-import com.aurora.music.ui.AuroraApp
-import com.aurora.music.ui.testing.EdtScene
-import com.aurora.music.ui.testing.edt
-import com.aurora.music.ui.testing.saveTo
+import com.mlls.music.data.PlaybackCollectionIdentity
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.ui.AuroraRoot
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.model.Song
+import com.mlls.music.ui.AuroraApp
+import com.mlls.music.ui.testing.EdtScene
+import com.mlls.music.ui.testing.edt
+import com.mlls.music.ui.testing.saveTo
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -101,7 +101,7 @@ internal class ShellPlayer(initial: PlayerUiState = PlayerUiState()) : PlayerCon
     override fun seekTo(fraction: Float) { seekedTo = fraction }
     override fun toggleShuffle() = Unit
     override fun cycleRepeat() = Unit
-    override fun checkLiked(songs: List<com.aurora.music.model.Song>) = Unit
+    override fun checkLiked(songs: List<com.mlls.music.model.Song>) = Unit
     override fun toggleLike(id: String, kind: String) = Unit
     override fun setSpeed(value: Float) = Unit
     override fun resetSpeedPitch() = Unit
@@ -138,7 +138,7 @@ internal class ShellScene(
         runBlocking {
             container.settingsStore.setLrclibEnabled(false)
             // seeded accounts with no seen version would open the update tour over every screen
-            container.settingsStore.setWhatsNewSeen(com.aurora.music.desktop.platform.BuildInfo.VERSION_NAME)
+            container.settingsStore.setWhatsNewSeen(com.mlls.music.desktop.platform.BuildInfo.VERSION_NAME)
             container.seed()
         }
         ui = EdtScene(width, height) {

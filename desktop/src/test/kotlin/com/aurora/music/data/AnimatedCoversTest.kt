@@ -1,7 +1,7 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.CoverKey
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.CoverKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

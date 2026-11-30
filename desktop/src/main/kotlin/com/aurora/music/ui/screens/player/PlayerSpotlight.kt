@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -29,12 +29,12 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import com.aurora.music.model.accent
-import com.aurora.music.ui.screens.home.spotlightTint
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.paperSquare
-import com.aurora.music.util.MotionTokens
+import com.mlls.music.model.accent
+import com.mlls.music.ui.screens.home.spotlightTint
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.paperSquare
+import com.mlls.music.util.MotionTokens
 
 @Composable
 internal fun PlayerSpotlight(p: PlayerParts) {

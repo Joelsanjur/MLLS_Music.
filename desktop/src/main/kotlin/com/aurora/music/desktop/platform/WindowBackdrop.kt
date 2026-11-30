@@ -1,7 +1,7 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import androidx.compose.ui.awt.ComposeWindow
-import com.aurora.music.desktop.natives.WindowNative
+import com.mlls.music.desktop.natives.WindowNative
 import com.sun.jna.Library
 import com.sun.jna.Native
 import com.sun.jna.Pointer

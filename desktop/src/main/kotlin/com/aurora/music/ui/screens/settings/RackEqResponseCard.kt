@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -35,10 +35,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.ProcessingRackNode
-import com.aurora.music.data.RackEqChannel
-import com.aurora.music.playback.engine.EqResponse
-import com.aurora.music.playback.engine.EqResponseCalculator
+import com.mlls.music.data.ProcessingRackNode
+import com.mlls.music.data.RackEqChannel
+import com.mlls.music.playback.engine.EqResponse
+import com.mlls.music.playback.engine.EqResponseCalculator
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

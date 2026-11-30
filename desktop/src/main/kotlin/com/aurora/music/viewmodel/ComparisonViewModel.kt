@@ -1,21 +1,21 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.R
-import com.aurora.music.data.ProcessingPreset
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.audio.OutputBackend
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.compare.ComparisonPlayback
-import com.aurora.music.desktop.audio.compare.ComparisonRenderer
-import com.aurora.music.desktop.audio.defaultOutputBackend
-import com.aurora.music.desktop.player.PlayerController
-import com.aurora.music.localization.appString
-import com.aurora.music.playback.compare.AbxResult
-import com.aurora.music.playback.compare.AbxTrial
-import com.aurora.music.playback.compare.ComparisonLevels
-import com.aurora.music.playback.compare.ComparisonSelection
+import com.mlls.music.R
+import com.mlls.music.data.ProcessingPreset
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.audio.OutputBackend
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.compare.ComparisonPlayback
+import com.mlls.music.desktop.audio.compare.ComparisonRenderer
+import com.mlls.music.desktop.audio.defaultOutputBackend
+import com.mlls.music.desktop.player.PlayerController
+import com.mlls.music.localization.appString
+import com.mlls.music.playback.compare.AbxResult
+import com.mlls.music.playback.compare.AbxTrial
+import com.mlls.music.playback.compare.ComparisonLevels
+import com.mlls.music.playback.compare.ComparisonSelection
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -62,7 +62,7 @@ class ComparisonViewModel(private val container: DesktopContainer, private val p
                 if (playing.isPlaying) player.togglePlay()
                 val deviceId = withContext(kotlinx.coroutines.Dispatchers.IO) {
                     val key = store.processingRoutes.current.route.key
-                    output.devices().firstOrNull { com.aurora.music.desktop.player.RulePublisher.routeKey(it.id) == key }?.id
+                    output.devices().firstOrNull { com.mlls.music.desktop.player.RulePublisher.routeKey(it.id) == key }?.id
                 }
                 val rate = withContext(kotlinx.coroutines.Dispatchers.IO) { output.mixRate(deviceId) } ?: 48_000
                 val audio = withTimeoutOrNull(120_000) {

@@ -1,8 +1,8 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.fade
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.fade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -51,9 +51,9 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.layout.PageMetrics
+import com.mlls.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.layout.PageMetrics
 import kotlinx.coroutines.launch
 import kotlin.math.floor
 import kotlin.math.roundToInt
@@ -170,7 +170,7 @@ private fun ShelfChevron(icon: ImageVector, label: String, onClick: () -> Unit) 
     Box(
         Modifier.size(36.dp).paperClip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh.fade(0.9f))
-            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), com.aurora.music.ui.theme.paperSquare(CircleShape))
+            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), com.mlls.music.ui.theme.paperSquare(CircleShape))
             .clickable(onClickLabel = label, onClick = onClick)
             .pointerHoverIcon(PointerIcon.Hand),
         contentAlignment = Alignment.Center,

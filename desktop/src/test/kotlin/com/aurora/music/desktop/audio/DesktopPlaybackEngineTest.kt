@@ -1,17 +1,17 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.data.AudioPrefs
-import com.aurora.music.data.DspMode
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceEvent
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.desktop.natives.WasapiException
-import com.aurora.music.model.Song
-import com.aurora.music.playback.VisualizerController
-import com.aurora.music.playback.chain.DspChainSettings
-import com.aurora.music.playback.engine.BandlimitedResampler
-import com.aurora.music.playback.engine.OutputRatePolicy
+import com.mlls.music.data.AudioPrefs
+import com.mlls.music.data.DspMode
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceEvent
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.desktop.natives.WasapiException
+import com.mlls.music.model.Song
+import com.mlls.music.playback.VisualizerController
+import com.mlls.music.playback.chain.DspChainSettings
+import com.mlls.music.playback.engine.BandlimitedResampler
+import com.mlls.music.playback.engine.OutputRatePolicy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -235,7 +235,7 @@ class DesktopPlaybackEngineTest {
         val backend = FakeBackend(speed = 8.0)
         val engine = engine(backend, EngineConfig(crossfadeMs = 1_000))
         EventLog(engine).use { log ->
-            val prefix = com.aurora.music.ai.DJ_SPEECH_PREFIX
+            val prefix = com.mlls.music.ai.DJ_SPEECH_PREFIX
             engine.setQueue(listOf(tracks.song(first, "${prefix}1"), tracks.song(song), tracks.song(second, "${prefix}2")))
             log.await(20_000) { EngineEvent.Ended in it }
         }

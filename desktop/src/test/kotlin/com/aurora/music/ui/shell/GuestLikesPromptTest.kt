@@ -1,11 +1,11 @@
-package com.aurora.music.ui.shell
+package com.mlls.music.ui.shell
 
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.data.remote.SoundCloudClient
-import com.aurora.music.model.Song
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.saveTo
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.data.remote.SoundCloudClient
+import com.mlls.music.model.Song
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.saveTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test

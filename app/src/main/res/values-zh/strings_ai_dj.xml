@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"AI DJ"</string>
     <string name="ai_dj_card_hint">"描述心情，生成歌单"</string>
-    <string name="ai_dj_intro">"描述一种心情、一个时刻或一段歌单。Aurora 会从你的音乐库和来源中挑选真实的曲目。"</string>
+    <string name="ai_dj_intro">"描述一种心情、一个时刻或一段歌单。MLLS Music 会从你的音乐库和来源中挑选真实的曲目。"</string>
     <string name="ai_dj_hint">"深夜放松歌单，无人声，结尾逐渐变嗨"</string>
     <string name="ai_dj_example_night">"深夜放松，无人声"</string>
     <string name="ai_dj_example_party">"一小时的欢快 90 年代派对"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"在播放器中按住 AI 按钮即可说话。"</string>
     <string name="ai_dj_voice_model">"语音输入模型"</string>
     <string name="ai_dj_voice_missing">"可选下载 %1$s（Whisper base，MIT），即可与 DJ 对话。在此设备上运行。仅限 Wi-Fi。"</string>
-    <string name="ai_dj_mic_denied">"Aurora 需要麦克风才能听到你的请求。"</string>
+    <string name="ai_dj_mic_denied">"MLLS Music 需要麦克风才能听到你的请求。"</string>
     <string name="ai_dj_control">"AI DJ 控制。点按输入文字，按住说话。"</string>
     <string name="ai_dj_speaker_model">"自然 DJ 语音"</string>
     <string name="ai_dj_speaker_missing">"可选下载 %1$s（Supertonic 3），让 DJ 使用自然语音，而不是系统语音。在此设备上运行。仅限 Wi-Fi。"</string>

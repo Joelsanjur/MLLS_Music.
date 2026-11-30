@@ -1,13 +1,13 @@
-package com.aurora.music.ui.shell
+package com.mlls.music.ui.shell
 
 import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.desktop.ui.claimsSpace
-import com.aurora.music.desktop.ui.shortcut
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.desktop.ui.claimsSpace
+import com.mlls.music.desktop.ui.shortcut
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -63,7 +63,7 @@ class ShortcutsTest {
     }
 
     @Test fun everyShortcutIsListed() {
-        assertEquals(Shortcut.entries.toSet(), com.aurora.music.desktop.ui.ShortcutKeys.keys)
+        assertEquals(Shortcut.entries.toSet(), com.mlls.music.desktop.ui.ShortcutKeys.keys)
     }
 
     @Test fun ignoresEverythingElse() {

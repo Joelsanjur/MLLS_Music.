@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,10 +12,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,12 +28,12 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.FilterType
-import com.aurora.music.data.ParsedEq
-import com.aurora.music.data.ProcessingRack
-import com.aurora.music.data.ProcessingRackNode
-import com.aurora.music.data.RackEqTextCodec
-import com.aurora.music.desktop.ui.FilePickers
+import com.mlls.music.data.FilterType
+import com.mlls.music.data.ParsedEq
+import com.mlls.music.data.ProcessingRack
+import com.mlls.music.data.ProcessingRackNode
+import com.mlls.music.data.RackEqTextCodec
+import com.mlls.music.desktop.ui.FilePickers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -83,7 +83,7 @@ internal fun RackEqImportDialog(rack: ProcessingRack, onDismiss: () -> Unit,
         preview?.let { RackEqTextCodec.appendToRack(rack, it, name) }
     }
     val planError = appendPlan?.exceptionOrNull()?.message
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(appString(R.string.text_import_parametric_eq_658f13)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { if (!busy) onDismiss() }, title = { AudioDialogTitle(appString(R.string.text_import_parametric_eq_658f13)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (preview == null) {
             Text(appString(R.string.text_open_equalizer_apo_text_autoeq_peq_json_or_aurora_eq_json_9a6150),
@@ -138,7 +138,7 @@ internal fun RackEqImportDialog(rack: ProcessingRack, onDismiss: () -> Unit,
 internal fun RackEqExportDialog(node: ProcessingRackNode, onDismiss: () -> Unit,
     onSaveText: (String) -> Unit, onOpenPresets: () -> Unit) {
     val encoded = remember(node) { runCatching { RackEqTextCodec.encode(ParsedEq(0f, node.audio.dspParametric)) } }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_export_parametric_eq_text_39190f)) }, text = {
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = onDismiss, title = { AudioDialogTitle(appString(R.string.text_export_parametric_eq_text_39190f)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(node.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(appString(R.string.text_exports_parametric_filters_with_preamp_0_db_0ec77d, (node.audio.dspParametric.size)), style = MaterialTheme.typography.bodyMedium)

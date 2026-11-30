@@ -1,8 +1,8 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.ui.graphics.Color
-import com.aurora.music.R
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.localization.appString
 
 val AuroraRose = Color(0xFFFF2E7E)
 val AuroraRoseDeep = Color(0xFFC7245C)

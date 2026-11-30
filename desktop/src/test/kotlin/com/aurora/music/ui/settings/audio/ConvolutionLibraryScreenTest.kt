@@ -1,10 +1,10 @@
-package com.aurora.music.ui.settings.audio
+package com.mlls.music.ui.settings.audio
 
 import androidx.compose.foundation.layout.PaddingValues
-import com.aurora.music.data.SignalPath
-import com.aurora.music.ui.screens.settings.ConvolutionLibraryScreen
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.distinctColors
+import com.mlls.music.data.SignalPath
+import com.mlls.music.ui.screens.settings.ConvolutionLibraryScreen
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.distinctColors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals

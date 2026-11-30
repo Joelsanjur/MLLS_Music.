@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.aidj
+package com.mlls.music.ui.screens.aidj
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,18 +24,18 @@ import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import com.aurora.music.ui.theme.FilledTonalButton
+import com.mlls.music.ui.theme.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,27 +49,27 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.aurora.music.R
-import com.aurora.music.ai.DjFamiliarity
-import com.aurora.music.ai.DjIntent
-import com.aurora.music.ai.DjModelState
-import com.aurora.music.ai.DjModelStore
-import com.aurora.music.ai.DjVocals
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.screens.settings.SettingsTopBar
-import com.aurora.music.ui.screens.settings.storageSize
-import com.aurora.music.viewmodel.AiPlaylistViewModel
+import com.mlls.music.R
+import com.mlls.music.ai.DjFamiliarity
+import com.mlls.music.ai.DjIntent
+import com.mlls.music.ai.DjModelState
+import com.mlls.music.ai.DjModelStore
+import com.mlls.music.ai.DjVocals
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.screens.settings.SettingsTopBar
+import com.mlls.music.ui.screens.settings.storageSize
+import com.mlls.music.viewmodel.AiPlaylistViewModel
 import androidx.compose.animation.animateContentSize
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.theme.Motion
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -206,7 +206,7 @@ private fun TrackRow(song: Song, playing: Boolean, onClick: () -> Unit) {
 private fun AiDjModelCard(vm: AiPlaylistViewModel) {
     val model by vm.model.collectAsStateWithLifecycle()
     val unsupported = vm.unsupported
-    Card(Modifier.fillMaxWidth(), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp)), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+    Card(Modifier.fillMaxWidth(), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp)), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
         Column(Modifier.animateContentSize(Motion.state()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(appString(R.string.ai_dj_model), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             val muted = MaterialTheme.colorScheme.onSurfaceVariant

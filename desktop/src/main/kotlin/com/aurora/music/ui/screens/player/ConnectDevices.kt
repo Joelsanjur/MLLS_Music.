@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -7,8 +7,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +35,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -54,13 +54,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.desktop.connect.LocalConnect
-import com.aurora.music.desktop.connect.problem
-import com.aurora.music.localization.appString
-import com.aurora.music.playback.network.endpoint.ConnectCommand
-import com.aurora.music.playback.network.endpoint.DiscoveredRenderer
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.R
+import com.mlls.music.desktop.connect.LocalConnect
+import com.mlls.music.desktop.connect.problem
+import com.mlls.music.localization.appString
+import com.mlls.music.playback.network.endpoint.ConnectCommand
+import com.mlls.music.playback.network.endpoint.DiscoveredRenderer
+import com.mlls.music.ui.theme.themedCorner
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -68,7 +68,7 @@ fun ConnectDevicesSection(onDismiss: () -> Unit) {
     val connect = LocalConnect.current ?: return
     val state by connect.state.collectAsState()
     val active by connect.active.collectAsState()
-    val remote = active as? com.aurora.music.desktop.connect.RemotePlayerController
+    val remote = active as? com.mlls.music.desktop.connect.RemotePlayerController
     val status = remote?.session?.status?.collectAsState()?.value
     var pairing by remember { mutableStateOf<DiscoveredRenderer?>(null) }
     LaunchedEffect(Unit) { connect.scan() }

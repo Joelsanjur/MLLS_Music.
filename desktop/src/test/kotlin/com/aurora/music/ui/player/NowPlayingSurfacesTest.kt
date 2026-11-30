@@ -1,4 +1,4 @@
-package com.aurora.music.ui.player
+package com.mlls.music.ui.player
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,18 +11,18 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.ui.screens.player.LyricsScreen
-import com.aurora.music.ui.screens.player.OutputDeviceSheet
-import com.aurora.music.ui.screens.player.QueueActions
-import com.aurora.music.ui.screens.player.QueueContent
-import com.aurora.music.ui.screens.player.SleepTimerSheet
-import com.aurora.music.ui.screens.player.SpeedPitchSheet
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.distinctColors
-import com.aurora.music.ui.testing.pixel
-import com.aurora.music.ui.testing.region
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.ui.screens.player.LyricsScreen
+import com.mlls.music.ui.screens.player.OutputDeviceSheet
+import com.mlls.music.ui.screens.player.QueueActions
+import com.mlls.music.ui.screens.player.QueueContent
+import com.mlls.music.ui.screens.player.SleepTimerSheet
+import com.mlls.music.ui.screens.player.SpeedPitchSheet
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.distinctColors
+import com.mlls.music.ui.testing.pixel
+import com.mlls.music.ui.testing.region
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals

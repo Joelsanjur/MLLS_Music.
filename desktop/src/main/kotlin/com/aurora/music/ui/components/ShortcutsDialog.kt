@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,19 +14,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.desktop.ui.ShortcutKeys
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.solidColors
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.R
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.desktop.ui.ShortcutKeys
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.solidColors
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 fun ShortcutsDialog(onDismiss: () -> Unit) {
@@ -53,7 +53,7 @@ fun ShortcutsDialog(onDismiss: () -> Unit) {
 @Composable
 private fun KeyCap(keys: String) {
     val accent = MaterialTheme.colorScheme.primary
-    val shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(6.dp)))
+    val shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(6.dp)))
     Text(
         keys,
         style = MaterialTheme.typography.labelMedium,

@@ -1,10 +1,10 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.data.cache.AudioCachePrefs
-import com.aurora.music.desktop.audio.decode.FfmpegDecoder
-import com.aurora.music.desktop.audio.decode.TestAssets
-import com.aurora.music.desktop.audio.decode.decodeAll
-import com.aurora.music.model.Song
+import com.mlls.music.data.cache.AudioCachePrefs
+import com.mlls.music.desktop.audio.decode.FfmpegDecoder
+import com.mlls.music.desktop.audio.decode.TestAssets
+import com.mlls.music.desktop.audio.decode.decodeAll
+import com.mlls.music.model.Song
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Request

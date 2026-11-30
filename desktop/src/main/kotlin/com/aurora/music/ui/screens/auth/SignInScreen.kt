@@ -1,12 +1,12 @@
-package com.aurora.music.ui.screens.auth
+package com.mlls.music.ui.screens.auth
 
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Album
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.material.icons.outlined.MusicNote
-import com.aurora.music.localization.localizedMediaType
+import com.mlls.music.localization.localizedMediaType
 
-import com.aurora.music.localization.appString
+import com.mlls.music.localization.appString
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -21,8 +21,8 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.pressClickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -59,17 +59,17 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -101,18 +101,18 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.aurora.music.R
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.desktop.auth.AccountAuthenticator
-import com.aurora.music.desktop.resources.AuroraLogo
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.theme.AuroraRose
-import com.aurora.music.viewmodel.AuthStep
-import com.aurora.music.viewmodel.AuthUiState
+import com.mlls.music.R
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.desktop.auth.AccountAuthenticator
+import com.mlls.music.desktop.resources.AuroraLogo
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.theme.AuroraRose
+import com.mlls.music.viewmodel.AuthStep
+import com.mlls.music.viewmodel.AuthUiState
 import java.io.File
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -135,13 +135,13 @@ fun SignInScreen(
     savedSessions: List<Session> = emptyList(),
     onUseSaved: (Session) -> Unit = {},
     onConnectYouTubeMusic: (String) -> Unit = {},
-    onConnectSpotifyWeb: (String, com.aurora.music.data.SpotifyWebProfile?) -> Unit = { _, _ -> },
+    onConnectSpotifyWeb: (String, com.mlls.music.data.SpotifyWebProfile?) -> Unit = { _, _ -> },
     onConnectSoundCloud: (String) -> Unit = {},
     onConnectAppleMusic: (String) -> Unit = {},
     onContinueAsGuest: () -> Unit = {},
     onQuickConnect: () -> Unit = {},
     onCancelQuickConnect: () -> Unit = {},
-    spotifyOperations: com.aurora.music.desktop.web.SpotifyOperations? = null,
+    spotifyOperations: com.mlls.music.desktop.web.SpotifyOperations? = null,
     // leaves the page when it was opened to add another account
     onExit: (() -> Unit)? = null,
 ) {
@@ -156,16 +156,16 @@ fun SignInScreen(
         outline = Color(0xFF45434C), outlineVariant = Color(0xFF303139))
     // this page is always its own dark design: it brings its own text colour, and in paper it drops paper's square
     // corners and type, which would otherwise leak in from the app theme around it
-    val appPrefs = com.aurora.music.ui.theme.LocalUiPrefs.current
-    val paper = appPrefs.themeStyle == com.aurora.music.data.ThemeStyle.PAPER
-    val pagePrefs = if (paper) appPrefs.copy(themeStyle = com.aurora.music.data.ThemeStyle.AURORA) else appPrefs
+    val appPrefs = com.mlls.music.ui.theme.LocalUiPrefs.current
+    val paper = appPrefs.themeStyle == com.mlls.music.data.ThemeStyle.PAPER
+    val pagePrefs = if (paper) appPrefs.copy(themeStyle = com.mlls.music.data.ThemeStyle.AURORA) else appPrefs
     MaterialTheme(
         colorScheme = palette,
-        typography = if (paper) com.aurora.music.ui.theme.auroraTypography(appPrefs.fontScale, typeface = appPrefs.typeface) else MaterialTheme.typography,
-        shapes = if (paper) com.aurora.music.ui.theme.auroraShapes(appPrefs.cornerStyle) else MaterialTheme.shapes,
+        typography = if (paper) com.mlls.music.ui.theme.auroraTypography(appPrefs.fontScale, typeface = appPrefs.typeface) else MaterialTheme.typography,
+        shapes = if (paper) com.mlls.music.ui.theme.auroraShapes(appPrefs.cornerStyle) else MaterialTheme.shapes,
     ) { androidx.compose.runtime.CompositionLocalProvider(
         androidx.compose.material3.LocalContentColor provides palette.onBackground,
-        com.aurora.music.ui.theme.LocalUiPrefs provides pagePrefs,
+        com.mlls.music.ui.theme.LocalUiPrefs provides pagePrefs,
     ) {
         BoxWithConstraints(Modifier.fillMaxSize().background(palette.background)) {
             val wide = maxWidth >= 1200.dp
@@ -248,7 +248,7 @@ fun SignInScreen(
                     }
                     }
                     AnimatedVisibility(state.error != null) {
-                        Surface(color = palette.errorContainer, shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
+                        Surface(color = palette.errorContainer, shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
                             Text(state.error.orEmpty(), Modifier.fillMaxWidth().padding(16.dp), color = palette.onErrorContainer, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
@@ -342,7 +342,7 @@ private fun FoldersStep(state: AuthUiState, folders: List<String>, onAdd: (Strin
             }
         }
         OutlinedButton(onClick = ::pick, enabled = !state.loading, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand),
-            shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
+            shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
             Icon(Icons.Outlined.CreateNewFolder, null, Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
             Text(appString(R.string.text_add_music_folder_a083d8), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
@@ -429,7 +429,7 @@ private fun ServerStep(
                 else -> "192.168.1.10:4533"
             }) },
             singleLine = true,
-            shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
+            shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
             leadingIcon = { Icon(Icons.Outlined.Dns, null) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
             keyboardActions = KeyboardActions(onNext = { if (canContinue) onContinue() }),
@@ -462,7 +462,7 @@ private fun CredentialsStep(
     val uriHandler = LocalUriHandler.current
     val isPlex = state.type == ServerType.PLEX
     Column(Modifier.fillMaxWidth()) {
-        Surface(color = MaterialTheme.colorScheme.surface, shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
+        Surface(color = MaterialTheme.colorScheme.surface, shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Dns, null, tint = AuroraRose)
                 Spacer(Modifier.width(12.dp))
@@ -482,7 +482,7 @@ private fun CredentialsStep(
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(appString(R.string.text_username_84c290)) },
                 singleLine = true,
-                shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
+                shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
                 leadingIcon = { Icon(Icons.Outlined.Person, null) },
                 enabled = !state.loading,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -497,7 +497,7 @@ private fun CredentialsStep(
             modifier = Modifier.fillMaxWidth(),
             label = { Text(appString(if (isPlex) R.string.plex_token_label else R.string.text_password_8be3c9)) },
             singleLine = true,
-            shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
+            shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
             leadingIcon = { Icon(Icons.Outlined.Lock, null) },
             enabled = !state.loading,
             trailingIcon = {
@@ -529,7 +529,7 @@ private fun CredentialsStep(
             Spacer(Modifier.height(12.dp))
             OutlinedButton(onClick = { focus.clearFocus(); onQuickConnect() }, enabled = !state.loading,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand),
-                shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
+                shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
                 Text(appString(R.string.jellyfin_quick_connect), style = MaterialTheme.typography.titleSmall)
             }
             Spacer(Modifier.height(8.dp))
@@ -543,7 +543,7 @@ private fun QuickConnectPanel(state: AuthUiState, onCancel: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     val code = state.quickConnectCode.orEmpty()
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Surface(color = MaterialTheme.colorScheme.surface, shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
+        Surface(color = MaterialTheme.colorScheme.surface, shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
             Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(appString(R.string.jellyfin_quick_connect_code), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 androidx.compose.foundation.text.selection.SelectionContainer {
@@ -558,9 +558,9 @@ private fun QuickConnectPanel(state: AuthUiState, onCancel: () -> Unit) {
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = {
-                runCatching { uriHandler.openUri(com.aurora.music.data.remote.JellyfinClient.normalizeServer(state.scheme + state.host) + "/web/#/quickconnect?code=$code") }
+                runCatching { uriHandler.openUri(com.mlls.music.data.remote.JellyfinClient.normalizeServer(state.scheme + state.host) + "/web/#/quickconnect?code=$code") }
             }, modifier = Modifier.weight(1f).heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand),
-                shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
+                shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
                 Text(appString(R.string.jellyfin_quick_connect_open), style = MaterialTheme.typography.titleSmall)
             }
             TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand)) { Text(appString(R.string.text_cancel_77dfd2)) }
@@ -593,7 +593,7 @@ private fun SchemePill(label: String, selected: Boolean, modifier: Modifier = Mo
 
 @Composable
 private fun PrimaryButton(label: String, enabled: Boolean, modifier: Modifier = Modifier, loading: Boolean = false, onClick: () -> Unit) {
-    Button(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
+    Button(onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(16.dp)))) {
         AnimatedContent(loading, transitionSpec = { fadeIn(Motion.enter()) togetherWith fadeOut(Motion.exit()) }, contentAlignment = Alignment.Center, label = "primaryButton") { busy ->
             if (busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
             else Text(label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)

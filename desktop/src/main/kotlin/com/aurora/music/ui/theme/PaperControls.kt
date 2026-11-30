@@ -1,4 +1,4 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
@@ -59,7 +59,7 @@ fun Switch(
 
 @Composable
 @ReadOnlyComposable
-fun isPaperTheme(): Boolean = LocalUiPrefs.current.themeStyle == com.aurora.music.data.ThemeStyle.PAPER
+fun isPaperTheme(): Boolean = LocalUiPrefs.current.themeStyle == com.mlls.music.data.ThemeStyle.PAPER
 
 // paper has no rounded corners anywhere: components with their own shape route it through here
 @Composable

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="match_change">"Ubah Sumber yang Dicocokkan"</string>
-    <string name="match_hint">"Pilih video YouTube yang diputar untuk “%1$s”. Aurora mengingatnya di mana pun lagu ini muncul."</string>
+    <string name="match_hint">"Pilih video YouTube yang diputar untuk “%1$s”. MLLS Music mengingatnya di mana pun lagu ini muncul."</string>
     <string name="match_search">"Cari di YouTube"</string>
     <string name="match_failed">"Tidak dapat mencari di YouTube. Periksa koneksi Anda dan coba lagi."</string>
     <string name="match_none">"Tidak ada video yang ditemukan."</string>

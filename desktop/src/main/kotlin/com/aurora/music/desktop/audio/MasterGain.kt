@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
 internal class MasterGain {
     @Volatile var volume = 1.0

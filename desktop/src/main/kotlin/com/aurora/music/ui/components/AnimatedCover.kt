@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -18,8 +18,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.AnimatedCover
-import com.aurora.music.desktop.video.VideoPlayer
+import com.mlls.music.data.AnimatedCover
+import com.mlls.music.desktop.video.VideoPlayer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -31,15 +31,15 @@ import org.jetbrains.skia.Image as SkiaImage
 
 data class CoverKey(val album: String, val artist: String, val path: String = "") {
     companion object {
-        fun of(song: com.aurora.music.model.Song): CoverKey = CoverKey(song.album, song.artist, localPath(song))
+        fun of(song: com.mlls.music.model.Song): CoverKey = CoverKey(song.album, song.artist, localPath(song))
 
-        fun localPath(song: com.aurora.music.model.Song): String = song.path.ifBlank {
+        fun localPath(song: com.mlls.music.model.Song): String = song.path.ifBlank {
             song.streamUrl.takeIf { it.startsWith("file:") }?.let { runCatching { java.io.File(java.net.URI(it)).path }.getOrNull() }.orEmpty()
         }
     }
 }
 
-val LocalAnimatedCovers = androidx.compose.runtime.staticCompositionLocalOf<com.aurora.music.data.AnimatedCovers?> { null }
+val LocalAnimatedCovers = androidx.compose.runtime.staticCompositionLocalOf<com.mlls.music.data.AnimatedCovers?> { null }
 
 @Composable
 internal fun AnimatedCoverLayer(cover: CoverKey, modifier: Modifier) {

@@ -1,6 +1,6 @@
-package com.aurora.music.localization
+package com.mlls.music.localization
 
-import com.aurora.music.R
+import com.mlls.music.R
 import java.io.File
 import java.lang.reflect.Modifier
 import java.util.Locale

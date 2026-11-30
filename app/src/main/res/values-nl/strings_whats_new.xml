@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora bijgewerkt"</string>
+    <string name="whats_new_kicker">"MLLS Music bijgewerkt"</string>
     <string name="whats_new_title">"Wat is er nieuw"</string>
     <string name="whats_new_summary">"Nieuwe functies en verbeteringen. Het duurt ongeveer een minuut."</string>
     <string name="whats_new_more">"+%1$d meer"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"Je bent helemaal bij"</string>
     <string name="whats_new_fixes">"Ook in deze update"</string>
     <string name="whats_new_show_setting">"Wat er nieuw is tonen na updates"</string>
-    <string name="whats_new_show_setting_detail">"Een korte rondleiding langs nieuwe functies als Aurora wordt bijgewerkt"</string>
+    <string name="whats_new_show_setting_detail">"Een korte rondleiding langs nieuwe functies als MLLS Music wordt bijgewerkt"</string>
     <string name="whats_new_finish">"Begin met luisteren"</string>
     <string name="whats_new_progress">"Functie %1$d van %2$d"</string>
     <string name="whats_new_settings_summary">"Eerdere updates en de rondleiding"</string>

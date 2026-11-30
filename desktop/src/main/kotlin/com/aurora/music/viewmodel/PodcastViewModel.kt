@@ -1,10 +1,10 @@
-package com.aurora.music.viewmodel
+package com.mlls.music.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.data.Podcast
-import com.aurora.music.data.PodcastEpisode
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.data.Podcast
+import com.mlls.music.data.PodcastEpisode
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow

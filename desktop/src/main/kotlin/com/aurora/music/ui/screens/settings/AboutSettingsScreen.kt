@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +32,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,12 +45,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.updates.GitHubRelease
-import com.aurora.music.desktop.audio.outputApis
-import com.aurora.music.desktop.platform.BuildInfo
-import com.aurora.music.desktop.platform.HostPlatform
-import com.aurora.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.updates.GitHubRelease
+import com.mlls.music.desktop.audio.outputApis
+import com.mlls.music.desktop.platform.BuildInfo
+import com.mlls.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.ui.LocalDesktopContainer
 
 private class Notice(val name: String, val licenseName: String, val detail: String, val source: String)
 
@@ -70,7 +70,7 @@ fun AboutSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
     var openNotice by remember { mutableStateOf<Notice?>(null) }
     var showFontLicenses by remember { mutableStateOf(false) }
     openNotice?.let { notice ->
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { openNotice = null }, title = { Text(notice.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { openNotice = null }, title = { Text(notice.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
             text = { Text(notice.detail, modifier = Modifier.verticalScroll(rememberScrollState())) },
             confirmButton = { TextButton(onClick = { openNotice = null }) { Text(appString(R.string.text_close_bbfa77)) } },
             dismissButton = { TextButton(onClick = { runCatching { uriHandler.openUri(notice.source) } }) { Text(appString(R.string.text_source_6da13a)) } })
@@ -85,7 +85,7 @@ fun AboutSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
                 "Chivo Mono" to "chivomono-OFL.txt",
             ).map { (name, file) -> name to (resourceText("font_licenses/$file") ?: "SIL Open Font License 1.1") }
         }
-        AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+        AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
             onDismissRequest = { showFontLicenses = false },
             title = { Text(appString(R.string.font_licenses_title), maxLines = 2, overflow = TextOverflow.Ellipsis) },
             text = {

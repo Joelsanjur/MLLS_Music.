@@ -1,6 +1,6 @@
-package com.aurora.music.data.remote
+package com.mlls.music.data.remote
 
-import com.aurora.music.data.Chromaprint
+import com.mlls.music.data.Chromaprint
 import com.google.gson.annotations.SerializedName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

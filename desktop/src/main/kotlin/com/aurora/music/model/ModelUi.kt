@@ -1,8 +1,8 @@
-package com.aurora.music.model
+package com.mlls.music.model
 
 import androidx.compose.ui.graphics.Color
-import com.aurora.music.R
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.localization.appString
 
 val Song.accent: Color get() = Color(accentArgb)
 val Playlist.accent: Color get() = Color(accentArgb)

@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.animation.animateColorAsState
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -48,17 +48,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.LocalPlatformContext
-import com.aurora.music.R
-import com.aurora.music.data.Lyrics
-import com.aurora.music.data.charFill
-import com.aurora.music.data.withWordTiming
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.formatTime
-import com.aurora.music.util.artworkPalette
+import com.mlls.music.R
+import com.mlls.music.data.Lyrics
+import com.mlls.music.data.charFill
+import com.mlls.music.data.withWordTiming
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.formatTime
+import com.mlls.music.util.artworkPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -68,7 +68,7 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
-import com.aurora.music.model.accent
+import com.mlls.music.model.accent
 
 @Composable
 internal fun LyricsScreen(
@@ -79,7 +79,7 @@ internal fun LyricsScreen(
     onNext: () -> Unit,
     onSeek: (Float) -> Unit,
     loadLyrics: suspend (Song) -> Lyrics? = LocalDesktopContainer.current.lyricsRepository::lyricsFor,
-    loadMeanings: suspend (Song) -> com.aurora.music.data.GeniusSong? = defaultMeaningsLoader(),
+    loadMeanings: suspend (Song) -> com.mlls.music.data.GeniusSong? = defaultMeaningsLoader(),
 ) {
     val song = state.current
     var lyrics by remember(song.id, song.playbackSource?.providerId) { mutableStateOf<Lyrics?>(null) }
@@ -89,7 +89,7 @@ internal fun LyricsScreen(
         loading = false
     }
     val meanings = rememberMeanings(song, lyrics, loadMeanings)
-    var explain by remember(song.id) { mutableStateOf<List<com.aurora.music.data.GeniusReferent>?>(null) }
+    var explain by remember(song.id) { mutableStateOf<List<com.mlls.music.data.GeniusReferent>?>(null) }
     var about by remember(song.id) { mutableStateOf(false) }
     WideLyrics(state, lyrics, loading, onClose, onTogglePlay, onPrevious, onNext, onSeek, meanings, { explain = it }, { about = true })
     GeniusSheets(meanings, explain, about) { explain = null; about = false }
@@ -105,12 +105,12 @@ private fun WideLyrics(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onSeek: (Float) -> Unit,
-    meanings: com.aurora.music.data.LyricMeanings?,
-    onExplain: (List<com.aurora.music.data.GeniusReferent>) -> Unit,
+    meanings: com.mlls.music.data.LyricMeanings?,
+    onExplain: (List<com.mlls.music.data.GeniusReferent>) -> Unit,
     onAbout: () -> Unit,
 ) {
     val song = state.current
-    val ui = com.aurora.music.ui.theme.LocalUiPrefs.current
+    val ui = com.mlls.music.ui.theme.LocalUiPrefs.current
     Box(Modifier.fillMaxSize().background(Color(0xFF17191D)).clickable(
         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null,
     ) {}) {
@@ -127,7 +127,7 @@ private fun WideLyrics(
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(20.dp))
                     if (state.durationSec > 0) {
-                        com.aurora.music.ui.components.Waveform(
+                        com.mlls.music.ui.components.Waveform(
                             progress = state.progress, accent = Color.White, onSeek = onSeek,
                             modifier = Modifier.fillMaxWidth(), seed = song.id.hashCode(),
                             barCount = ui.playerWaveBars.coerceIn(24, 96), height = 40.dp,
@@ -145,7 +145,7 @@ private fun WideLyrics(
                         Spacer(Modifier.width(20.dp))
                         IconButton(onTogglePlay, Modifier.size(60.dp).background(Color.White.copy(alpha = .16f), CircleShape)) {
                             val playPause = appString(R.string.text_play_pause_14a1d0)
-                            com.aurora.music.ui.components.PlayPauseIcon(state.isPlaying, Color.White, Modifier.size(32.dp).semantics { contentDescription = playPause })
+                            com.mlls.music.ui.components.PlayPauseIcon(state.isPlaying, Color.White, Modifier.size(32.dp).semantics { contentDescription = playPause })
                         }
                         Spacer(Modifier.width(20.dp))
                         IconButton(onNext, Modifier.size(52.dp)) {
@@ -192,7 +192,7 @@ internal fun LyricsPane(
     modifier: Modifier = Modifier,
     compact: Boolean = !LocalLyricsRoomy.current,
     loadLyrics: suspend (Song) -> Lyrics? = LocalDesktopContainer.current.lyricsRepository::lyricsFor,
-    loadMeanings: suspend (Song) -> com.aurora.music.data.GeniusSong? = defaultMeaningsLoader(),
+    loadMeanings: suspend (Song) -> com.mlls.music.data.GeniusSong? = defaultMeaningsLoader(),
 ) {
     val song = state.current
     var lyrics by remember(song.id, song.playbackSource?.providerId) { mutableStateOf<Lyrics?>(null) }
@@ -202,7 +202,7 @@ internal fun LyricsPane(
         loading = false
     }
     val meanings = rememberMeanings(song, lyrics, loadMeanings)
-    var explain by remember(song.id) { mutableStateOf<List<com.aurora.music.data.GeniusReferent>?>(null) }
+    var explain by remember(song.id) { mutableStateOf<List<com.mlls.music.data.GeniusReferent>?>(null) }
     var about by remember(song.id) { mutableStateOf(false) }
     GeniusSheets(meanings, explain, about) { explain = null; about = false }
     val own = LocalLyricsInk.current
@@ -295,10 +295,10 @@ internal fun LyricsBackdrop(song: Song, playing: Boolean) {
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ImmersiveLyrics(source: Lyrics, positionSec: Float, playing: Boolean, durationSec: Int, onSeek: (Float) -> Unit, compact: Boolean = false,
-    meanings: com.aurora.music.data.LyricMeanings? = null, onExplain: (List<com.aurora.music.data.GeniusReferent>) -> Unit = {}) {
+    meanings: com.mlls.music.data.LyricMeanings? = null, onExplain: (List<com.mlls.music.data.GeniusReferent>) -> Unit = {}) {
     val explainLabel = appString(R.string.genius_explain)
     val ink = LocalLyricsInk.current.takeOrElse { Color.White }
-    val wordByWord = com.aurora.music.ui.theme.LocalUiPrefs.current.lyricsSync != com.aurora.music.data.LyricsSync.LINE
+    val wordByWord = com.mlls.music.ui.theme.LocalUiPrefs.current.lyricsSync != com.mlls.music.data.LyricsSync.LINE
     // off the main thread so a cached fetch doesn't put the timing pass in the slide-in
     val lyrics by produceState(source, source, wordByWord) {
         value = if (!wordByWord) source

@@ -1,36 +1,36 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.R
-import com.aurora.music.data.Autoplay
-import com.aurora.music.data.LastfmScrobbler
-import com.aurora.music.data.ListenBrainzScrobbler
-import com.aurora.music.data.MusicRepository
-import com.aurora.music.data.PlayHistoryStore
-import com.aurora.music.data.PlaybackCollectionIdentity
-import com.aurora.music.data.PlaybackReportDispatcher
-import com.aurora.music.data.QueueOrigin
-import com.aurora.music.data.QueueStore
-import com.aurora.music.data.SavedQueue
-import com.aurora.music.data.SavedTrack
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.SignalPath
-import com.aurora.music.data.isPodcast
-import com.aurora.music.data.isRadio
-import com.aurora.music.data.toSavedTrack
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.audio.EngineEvent
-import com.aurora.music.desktop.audio.EngineState
-import com.aurora.music.desktop.audio.PlaybackEngine
-import com.aurora.music.desktop.audio.QueueEntry
-import com.aurora.music.desktop.audio.ShuffleTarget
-import com.aurora.music.desktop.audio.TransitionReason
-import com.aurora.music.desktop.audio.bindSettings
-import com.aurora.music.desktop.audio.signalPath
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.platform.DesktopSettings
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
-import com.aurora.music.playback.VisualizerController
+import com.mlls.music.R
+import com.mlls.music.data.Autoplay
+import com.mlls.music.data.LastfmScrobbler
+import com.mlls.music.data.ListenBrainzScrobbler
+import com.mlls.music.data.MusicRepository
+import com.mlls.music.data.PlayHistoryStore
+import com.mlls.music.data.PlaybackCollectionIdentity
+import com.mlls.music.data.PlaybackReportDispatcher
+import com.mlls.music.data.QueueOrigin
+import com.mlls.music.data.QueueStore
+import com.mlls.music.data.SavedQueue
+import com.mlls.music.data.SavedTrack
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.SignalPath
+import com.mlls.music.data.isPodcast
+import com.mlls.music.data.isRadio
+import com.mlls.music.data.toSavedTrack
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.audio.EngineEvent
+import com.mlls.music.desktop.audio.EngineState
+import com.mlls.music.desktop.audio.PlaybackEngine
+import com.mlls.music.desktop.audio.QueueEntry
+import com.mlls.music.desktop.audio.ShuffleTarget
+import com.mlls.music.desktop.audio.TransitionReason
+import com.mlls.music.desktop.audio.bindSettings
+import com.mlls.music.desktop.audio.signalPath
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.platform.DesktopSettings
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
+import com.mlls.music.playback.VisualizerController
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +60,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
-import com.aurora.music.desktop.audio.RepeatMode as EngineRepeat
+import com.mlls.music.desktop.audio.RepeatMode as EngineRepeat
 
 data class PlayerDependencies(
     val scope: CoroutineScope,
@@ -79,22 +79,22 @@ data class PlayerDependencies(
     val offline: () -> Boolean,
     val visualizer: VisualizerController?,
     val artwork: suspend (String) -> ByteArray?,
-    val listeningDetails: com.aurora.music.data.DetailedPlaySink = com.aurora.music.data.DetailedPlaySink { },
+    val listeningDetails: com.mlls.music.data.DetailedPlaySink = com.mlls.music.data.DetailedPlaySink { },
     val platform: String = "desktop",
     val nowPlaying: (Song, Boolean, Float) -> Unit = { _, _, _ -> },
-    val location: (Boolean, Boolean) -> Pair<String?, com.aurora.music.desktop.platform.LocationFix?> = { _, _ -> null to null },
-    val sonic: com.aurora.music.data.SonicEngine? = null,
-    val listeningLevels: com.aurora.music.data.listening.ListeningLevelStore? = null,
-    val companion: com.aurora.music.desktop.video.CompanionVideo? = null,
-    val resumePoints: com.aurora.music.data.ResumePoints? = null,
-    val aiDj: com.aurora.music.ai.DjEngine? = null,
-    val aiDjVoice: com.aurora.music.ai.DjVoice? = null,
-    val aiDjEars: com.aurora.music.ai.DjEars? = null,
+    val location: (Boolean, Boolean) -> Pair<String?, com.mlls.music.desktop.platform.LocationFix?> = { _, _ -> null to null },
+    val sonic: com.mlls.music.data.SonicEngine? = null,
+    val listeningLevels: com.mlls.music.data.listening.ListeningLevelStore? = null,
+    val companion: com.mlls.music.desktop.video.CompanionVideo? = null,
+    val resumePoints: com.mlls.music.data.ResumePoints? = null,
+    val aiDj: com.mlls.music.ai.DjEngine? = null,
+    val aiDjVoice: com.mlls.music.ai.DjVoice? = null,
+    val aiDjEars: com.mlls.music.ai.DjEars? = null,
     // a song the listener moved to a source by hand plays from that source, not a local copy
     val pin: (String) -> Unit = {},
     val toggleMixLike: suspend (String) -> Boolean? = { null },
-    val followingMix: (Flow<String?>) -> Flow<com.aurora.music.foryou.GeneratedMix> = { emptyFlow() },
-    val follows: com.aurora.music.data.Follows? = null,
+    val followingMix: (Flow<String?>) -> Flow<com.mlls.music.foryou.GeneratedMix> = { emptyFlow() },
+    val follows: com.mlls.music.data.Follows? = null,
 )
 
 fun DesktopContainer.playerDependencies(): PlayerDependencies = PlayerDependencies(
@@ -118,7 +118,7 @@ fun DesktopContainer.playerDependencies(): PlayerDependencies = PlayerDependenci
     toggleMixLike = { madeForYou.toggleLike(it) },
     followingMix = madeForYou::following,
     follows = follows,
-    platform = com.aurora.music.desktop.platform.HostPlatform.name.lowercase(java.util.Locale.ROOT),
+    platform = com.mlls.music.desktop.platform.HostPlatform.name.lowercase(java.util.Locale.ROOT),
     nowPlaying = { song, playing, position -> discord.update(song, playing, position) },
     location = placesStore::sample,
     sonic = sonicEngine,
@@ -192,13 +192,13 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
     // bumped with every new queue, so picks fetched for an old one are dropped
     private var smartContext = 0L
     private var syncedShuffle = false
-    private var playbackPrefs = com.aurora.music.data.PlaybackPrefs()
+    private var playbackPrefs = com.mlls.music.data.PlaybackPrefs()
     private var resumeId = ""
     private var resumePositionMs = 0L
     private var resumeDurationSec = 0
     private var resumeSavedAt = 0L
     private var privateSession = false
-    private val likes = com.aurora.music.data.Likes(scope, deps.repository, deps.toggleMixLike, deps.settingsStore, deps.settingsStore::setPlaylistLiked)
+    private val likes = com.mlls.music.data.Likes(scope, deps.repository, deps.toggleMixLike, deps.settingsStore, deps.settingsStore::setPlaylistLiked)
     private var lastRecordedId: String? = null
     private var lastNowPlayingId: String? = null
     // account the live queue belongs to so it persists/restores under the right key
@@ -208,9 +208,9 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
     private var loadingRadio = false
 
     // sync reads these, and the scope runs it straight away inside init, so they're set up first
-    @Volatile private var mergeFeatures = com.aurora.music.data.MergeFeatures()
+    @Volatile private var mergeFeatures = com.mlls.music.data.MergeFeatures()
     private var lastKeyInfoId: String? = null
-    private var lastKeyInfo: com.aurora.music.data.SonicEngine.TrackKey? = null
+    private var lastKeyInfo: com.mlls.music.data.SonicEngine.TrackKey? = null
 
     init {
         engine.visualizer = deps.visualizer
@@ -305,7 +305,7 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
             }
         }
         scope.launch {
-            deps.followingMix(_state.map { com.aurora.music.foryou.queueMix(it.queue, it.currentIndex) }).collectLatest { followMix(it) }
+            deps.followingMix(_state.map { com.mlls.music.foryou.queueMix(it.queue, it.currentIndex) }).collectLatest { followMix(it) }
         }
         // account change saves the outgoing queue then restores the incoming one
         scope.launch {
@@ -370,14 +370,14 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
                 keyName = key?.name ?: "",
                 current = cur,
                 timelineDurationSec = (s.durationMs.coerceAtLeast(0) / 1000).toInt(),
-                isLive = s.live || (cur.isRadio() && !cur.id.startsWith(com.aurora.music.ai.DJ_SPEECH_PREFIX)),
+                isLive = s.live || (cur.isRadio() && !cur.id.startsWith(com.mlls.music.ai.DJ_SPEECH_PREFIX)),
                 isPlaying = s.effectivelyPlaying,
                 shuffle = s.shuffle,
                 repeat = RepeatMode.valueOf(s.repeat.name),
                 positionSec = (s.positionMs / 1000f).coerceAtLeast(0f),
                 queue = syncedQueue,
                 // a finished queue starts over from its page instead of resuming at the end
-                origin = origin.takeIf { s.phase != com.aurora.music.desktop.audio.EnginePhase.ENDED },
+                origin = origin.takeIf { s.phase != com.mlls.music.desktop.audio.EnginePhase.ENDED },
                 currentIndex = s.index.coerceAtLeast(0),
                 autoplayFrom = autoplayFrom(s),
                 smartShuffle = smartShuffle && s.shuffle,
@@ -412,7 +412,7 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
             saveResume(points)
             resumeId = song.id
             resumeSavedAt = uptime()
-            if (s.positionMs <= RESUME_START_MS && com.aurora.music.data.LongForm.resumes(song.id, duration, playbackPrefs))
+            if (s.positionMs <= RESUME_START_MS && com.mlls.music.data.LongForm.resumes(song.id, duration, playbackPrefs))
                 points.positionSec(song.id)?.let { engine.seekTo(it * 1000L); return }
         }
         resumePositionMs = s.positionMs
@@ -423,20 +423,20 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
         }
     }
 
-    private fun saveResume(points: com.aurora.music.data.ResumePoints) {
-        if (resumeId.isNotEmpty() && com.aurora.music.data.LongForm.resumes(resumeId, resumeDurationSec, playbackPrefs))
+    private fun saveResume(points: com.mlls.music.data.ResumePoints) {
+        if (resumeId.isNotEmpty() && com.mlls.music.data.LongForm.resumes(resumeId, resumeDurationSec, playbackPrefs))
             points.record(resumeId, (resumePositionMs / 1000).toInt(), resumeDurationSec)
     }
 
     // the meter reads the final output after aurora's own volume, so only an exclusive stream leaves no unmeasured gain
     // before the dac; desktop has one fixed volume step and a hardware volume change re-confirms the route instead
-    private suspend fun observeLevels(levels: com.aurora.music.data.listening.ListeningLevelStore) {
+    private suspend fun observeLevels(levels: com.mlls.music.data.listening.ListeningLevelStore) {
         while (true) {
             val state = engine.state.value
             val output = state.output
             // the signal path only measures once a source and an output are open
             val after = if (state.current == null || state.source == null || output == null) null else engine.afterMeter.snapshot()
-            levels.observe(com.aurora.music.data.listening.ListeningObservation(
+            levels.observe(com.mlls.music.data.listening.ListeningObservation(
                 route = deps.settingsStore.processingRoutes.current, playing = state.isPlaying, postDsp = after, downstreamGain = 1.0,
                 volumeIndex = 0, volumeMuted = state.volume <= 0f,
                 pathSupported = output?.exclusive == true && after != null && state.speed == 1f,
@@ -445,8 +445,8 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
         }
     }
 
-    override val video: StateFlow<com.aurora.music.desktop.video.VideoPlayer?> =
-        (deps.companion?.state ?: kotlinx.coroutines.flow.MutableStateFlow(com.aurora.music.desktop.video.CompanionVideoState()))
+    override val video: StateFlow<com.mlls.music.desktop.video.VideoPlayer?> =
+        (deps.companion?.state ?: kotlinx.coroutines.flow.MutableStateFlow(com.mlls.music.desktop.video.CompanionVideoState()))
             .map { it.player?.takeIf { _ -> it.ready } }.stateIn(scope, SharingStarted.Eagerly, null)
 
     override fun requestMusicVideo(canvas: Boolean, onResult: (String) -> Unit) {
@@ -465,13 +465,13 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
         val current = state.current?.song
         val target = runCatching { java.io.File(path).canonicalFile }.getOrNull()
         val holds = current != null && target != null &&
-            com.aurora.music.ui.components.CoverKey.localPath(current).takeIf { it.isNotBlank() }?.let { runCatching { java.io.File(it).canonicalFile }.getOrNull() } == target
+            com.mlls.music.ui.components.CoverKey.localPath(current).takeIf { it.isNotBlank() }?.let { runCatching { java.io.File(it).canonicalFile }.getOrNull() } == target
         if (!holds) return block()
         val index = state.index
         val position = state.positionMs
         val resume = state.playWhenReady
         engine.stop()
-        withTimeoutOrNull(2_000) { engine.state.first { it.phase == com.aurora.music.desktop.audio.EnginePhase.IDLE } }
+        withTimeoutOrNull(2_000) { engine.state.first { it.phase == com.mlls.music.desktop.audio.EnginePhase.IDLE } }
         try {
             return block()
         } finally {
@@ -545,7 +545,7 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
             if (more.isEmpty() || generation != queueGeneration || now.entries.lastOrNull()?.uid != current.uid) return@launch
             autoplayIds = autoplayIds + more.map { it.id }
             queueGeneration++
-            val ended = now.phase == com.aurora.music.desktop.audio.EnginePhase.ENDED
+            val ended = now.phase == com.mlls.music.desktop.audio.EnginePhase.ENDED
             engine.append(more)
             // the last song finished before the picks arrived, so carry on into them
             if (ended) { engine.next(); engine.play() }
@@ -629,20 +629,20 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
     }
 
     // a mix that moved on takes over behind the playing song; what the listener queued themself stays in front
-    private suspend fun followMix(next: com.aurora.music.foryou.GeneratedMix) {
-        val fresh = deps.repository.collectionTracks(com.aurora.music.foryou.MIX_KIND, next.id)
+    private suspend fun followMix(next: com.mlls.music.foryou.GeneratedMix) {
+        val fresh = deps.repository.collectionTracks(com.mlls.music.foryou.MIX_KIND, next.id)
         // a queue just handed to the engine is edited once the engine has it
         val s = engine.state.first { it.entries !== retiredEntries }
         if (s.index < 0 || queueFillJob?.isActive == true || _state.value.isMix || aiDj?.state?.value?.active == true) return
-        val tag = com.aurora.music.foryou.mixCollection(next.id)
-        val behind = com.aurora.music.foryou.mixFollowUp(s.entries.map { it.song }, s.index, autoplayIds + smartIds,
+        val tag = com.mlls.music.foryou.mixCollection(next.id)
+        val behind = com.mlls.music.foryou.mixFollowUp(s.entries.map { it.song }, s.index, autoplayIds + smartIds,
             (if (s.shuffle) fresh.shuffled() else fresh).map { it.copy(playbackCollection = tag) })
         if (behind.isEmpty()) return
         autoplayJob?.cancel()
         autoplayIds = emptySet()
         newSmartContext()
         queueGeneration++
-        origin = QueueOrigin.followed(origin, com.aurora.music.foryou.queueMix(s.entries.map { it.song }, s.index).orEmpty(), next.id)
+        origin = QueueOrigin.followed(origin, com.mlls.music.foryou.queueMix(s.entries.map { it.song }, s.index).orEmpty(), next.id)
         if (s.index < s.entries.lastIndex) engine.remove(s.index + 1, s.entries.size)
         engine.append(behind)
     }
@@ -827,10 +827,10 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
 
     override fun play(song: Song) = playAll(listOf(song), 0)
 
-    override val aiDj = deps.aiDj?.let { com.aurora.music.ai.DjMode(it, scope, deps.aiDjVoice, deps.aiDjEars) }
+    override val aiDj = deps.aiDj?.let { com.mlls.music.ai.DjMode(it, scope, deps.aiDjVoice, deps.aiDjEars) }
     private var djEntries: Any? = null
     private var djIndex = -1
-    private val djQueue = object : com.aurora.music.ai.DjMode.Queue {
+    private val djQueue = object : com.mlls.music.ai.DjMode.Queue {
         override val current: Song? get() = engine.state.value.current?.song
         override val upcoming: List<Song> get() = engine.state.value.let { s -> s.entries.drop(s.index + 1).map { it.song } }
         override val playing: Boolean get() = engine.state.value.playWhenReady
@@ -838,7 +838,7 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
         override fun play() = engine.play()
         override fun append(songs: List<Song>) {
             // the last set ran out before this one was ready
-            val ended = engine.state.value.phase == com.aurora.music.desktop.audio.EnginePhase.ENDED
+            val ended = engine.state.value.phase == com.mlls.music.desktop.audio.EnginePhase.ENDED
             queueGeneration++
             engine.append(songs)
             if (ended) engine.next()
@@ -1029,10 +1029,10 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
 
     // the song playing now starts over with its stream looked up again, as after its youtube match changed
     override fun reloadIfPlaying(songId: String) {
-        val id = com.aurora.music.data.stripMergeNamespace(songId)
+        val id = com.mlls.music.data.stripMergeNamespace(songId)
         val index = currentIndex()
         val current = engine.state.value.current?.song ?: return
-        if (com.aurora.music.data.stripMergeNamespace(current.id) == id && index in 0 until queueSize()) engine.reload(index)
+        if (com.mlls.music.data.stripMergeNamespace(current.id) == id && index in 0 until queueSize()) engine.reload(index)
     }
 
     // the song a swapped-in copy stands for, so its sources are found from the original's tags
@@ -1167,7 +1167,7 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
 
     override suspend fun likeOptions(song: Song) = likes.options(song)
 
-    override suspend fun setLikedOn(song: Song, option: com.aurora.music.data.LikeOption, liked: Boolean) = likes.set(song, option, liked)
+    override suspend fun setLikedOn(song: Song, option: com.mlls.music.data.LikeOption, liked: Boolean) = likes.set(song, option, liked)
     override fun likedSources() = likes.likedSources()
 
     override fun setExpanded(value: Boolean) = _state.update { it.copy(expanded = value) }
@@ -1208,7 +1208,7 @@ class DesktopPlayer(private val engine: PlaybackEngine, private val deps: Player
     // and sync reaches members declared further down, such as the dj queue, which would still be null
     init {
         // one bad update is logged and skipped; letting it escape would end the collector and freeze the player bar
-        fun safeSync(state: EngineState) = runCatching { sync(state) }.onFailure { com.aurora.music.util.AppLog.e("DesktopPlayer", "Player state sync failed", it) }
+        fun safeSync(state: EngineState) = runCatching { sync(state) }.onFailure { com.mlls.music.util.AppLog.e("DesktopPlayer", "Player state sync failed", it) }
         scope.launch { engine.state.collect { safeSync(it) } }
         deps.companion?.let { video -> scope.launch { video.state.collect { safeSync(engine.state.value) } } }
     }

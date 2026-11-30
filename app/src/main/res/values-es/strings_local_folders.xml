@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Solo la música de las carpetas que elijas"</string>
     <string name="local_folders_add">"Añadir carpeta"</string>
     <string name="local_folders_exclude">"Excluir una carpeta"</string>
-    <string name="local_folders_exclude_summary">"Las carpetas excluidas se omiten en ambos modos. Las canciones que Aurora guarda en Music/Aurora se mantienen salvo que excluyas esa carpeta."</string>
+    <string name="local_folders_exclude_summary">"Las carpetas excluidas se omiten en ambos modos. Las canciones que MLLS Music guarda en Music/MLLS Music se mantienen salvo que excluyas esa carpeta."</string>
     <string name="local_folders_unsupported">"Elige una carpeta del almacenamiento del dispositivo o de la tarjeta SD."</string>
 </resources>

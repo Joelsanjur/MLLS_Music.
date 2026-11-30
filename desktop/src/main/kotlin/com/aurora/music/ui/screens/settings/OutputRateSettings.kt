@@ -1,16 +1,16 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.OutputRatePolicyCodec
-import com.aurora.music.playback.engine.OutputRateMode
-import com.aurora.music.playback.engine.OutputRatePolicy
-import com.aurora.music.playback.engine.OutputDitherMode
+import com.mlls.music.data.OutputRatePolicyCodec
+import com.mlls.music.playback.engine.OutputRateMode
+import com.mlls.music.playback.engine.OutputRatePolicy
+import com.mlls.music.playback.engine.OutputDitherMode
 
 @Composable
 fun OutputRateSettings(policy: OutputRatePolicy, onChange: ((OutputRatePolicy) -> OutputRatePolicy) -> Unit) {

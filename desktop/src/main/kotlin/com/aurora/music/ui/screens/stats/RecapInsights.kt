@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.stats
+package com.mlls.music.ui.screens.stats
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,8 +15,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.*
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.data.*
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 fun RecapInsights(recap: ListeningRecap, previous: ListeningRecap, wide: Boolean = false) {

@@ -1,4 +1,4 @@
-package com.aurora.music.ui
+package com.mlls.music.ui
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

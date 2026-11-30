@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="match_change">"Gekoppelde bron wijzigen"</string>
-    <string name="match_hint">"Kies de YouTube-video die voor ‘%1$s’ moet spelen. Aurora onthoudt het overal waar dit nummer staat."</string>
+    <string name="match_hint">"Kies de YouTube-video die voor ‘%1$s’ moet spelen. MLLS Music onthoudt het overal waar dit nummer staat."</string>
     <string name="match_search">"YouTube doorzoeken"</string>
     <string name="match_failed">"Kan YouTube niet doorzoeken. Controleer je verbinding en probeer het opnieuw."</string>
     <string name="match_none">"Geen video’s gevonden."</string>

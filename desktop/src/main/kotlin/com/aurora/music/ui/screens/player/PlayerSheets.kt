@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -44,7 +44,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import com.aurora.music.ui.theme.Switch
+import com.mlls.music.ui.theme.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -62,12 +62,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.desktop.natives.AudioDevice
-import com.aurora.music.desktop.natives.DeviceKind
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.natives.AudioDevice
+import com.mlls.music.desktop.natives.DeviceKind
+import com.mlls.music.desktop.platform.HostPlatform
 import kotlin.math.roundToInt
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.themedCorner
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -85,7 +85,7 @@ fun OutputDeviceSheet(
 ) {
     val colors = MaterialTheme.colorScheme
     val systemDefault = devices.firstOrNull { it.isDefault }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = com.aurora.music.ui.theme.solidColors().surface) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = com.mlls.music.ui.theme.solidColors().surface) {
         Column(Modifier.fillMaxWidth().heightIn(max = 650.dp).verticalScroll(rememberScrollState()).padding(horizontal = 8.dp).padding(bottom = 28.dp)) {
             Text(appString(R.string.text_play_on_4bd6fc), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, modifier = Modifier.padding(start = 16.dp, bottom = 8.dp))
             ConnectDevicesSection(onDismiss)
@@ -155,7 +155,7 @@ fun SleepTimerSheet(
         currentMinutes > 0 -> appString(R.string.text_pausing_in_min_fades_out_741f18, (currentMinutes))
         else -> appString(R.string.text_pause_playback_after_a_set_time_ef485a)
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = com.aurora.music.ui.theme.solidColors().surface) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = com.mlls.music.ui.theme.solidColors().surface) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 28.dp)) {
             Text(appString(R.string.text_sleep_timer_e90613), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, modifier = Modifier.padding(bottom = 4.dp))
             Text(status, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

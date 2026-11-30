@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
-import com.aurora.music.desktop.linux.X11MoveResize
+import com.mlls.music.desktop.linux.X11MoveResize
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.awt.Dimension

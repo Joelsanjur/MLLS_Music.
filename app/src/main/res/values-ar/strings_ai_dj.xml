@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"منسق موسيقى بالذكاء الاصطناعي"</string>
     <string name="ai_dj_card_hint">"صف مزاجًا واحصل على قائمة تشغيل"</string>
-    <string name="ai_dj_intro">"صف مزاجًا أو لحظة أو مجموعة. يختار Aurora مقاطع حقيقية من مكتبتك ومصادرك."</string>
+    <string name="ai_dj_intro">"صف مزاجًا أو لحظة أو مجموعة. يختار MLLS Music مقاطع حقيقية من مكتبتك ومصادرك."</string>
     <string name="ai_dj_hint">"مجموعة هادئة في آخر الليل، بلا غناء، وتزداد حيوية في النهاية"</string>
     <string name="ai_dj_example_night">"مجموعة ليلية هادئة بلا غناء"</string>
     <string name="ai_dj_example_party">"حفلة مرحة من التسعينيات لمدة ساعة"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"اضغط مطولًا على زر الذكاء الاصطناعي في المشغّل للتحدث."</string>
     <string name="ai_dj_voice_model">"نموذج الإدخال الصوتي"</string>
     <string name="ai_dj_voice_missing">"تنزيل اختياري بحجم %1$s (Whisper base، MIT) للتحدث إلى منسق الموسيقى. يعمل على هذا الجهاز. عبر Wi-Fi فقط."</string>
-    <string name="ai_dj_mic_denied">"يحتاج Aurora إلى الميكروفون لسماع طلبك."</string>
+    <string name="ai_dj_mic_denied">"يحتاج MLLS Music إلى الميكروفون لسماع طلبك."</string>
     <string name="ai_dj_control">"عناصر تحكم منسق الموسيقى الذكي. اضغط للكتابة واضغط مطولًا للتحدث."</string>
     <string name="ai_dj_speaker_model">"صوت طبيعي لمنسق الموسيقى"</string>
     <string name="ai_dj_speaker_missing">"تنزيل اختياري بحجم %1$s (Supertonic 3) يمنح منسق الموسيقى صوتًا طبيعيًا بدلًا من صوت النظام. يعمل على هذا الجهاز. عبر Wi-Fi فقط."</string>

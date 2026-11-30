@@ -1,6 +1,6 @@
-package com.aurora.music.data
+package com.mlls.music.data
 
-import com.aurora.music.desktop.DesktopContainer
+import com.mlls.music.desktop.DesktopContainer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

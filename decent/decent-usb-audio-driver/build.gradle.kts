@@ -15,7 +15,7 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 
-    ndkVersion = "27.0.12077973"
+    ndkVersion = "28.2.13676358"
 
     externalNativeBuild {
         cmake { path("src/main/jni/CMakeLists.txt") }

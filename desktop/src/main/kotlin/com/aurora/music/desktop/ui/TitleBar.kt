@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -51,11 +51,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
-import com.aurora.music.R
-import com.aurora.music.desktop.linux.X11MoveResize
-import com.aurora.music.desktop.platform.CaptionFrame
-import com.aurora.music.desktop.resources.AuroraLogo
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.desktop.linux.X11MoveResize
+import com.mlls.music.desktop.platform.CaptionFrame
+import com.mlls.music.desktop.resources.AuroraLogo
+import com.mlls.music.localization.appString
 import java.awt.Cursor
 import java.awt.Dimension
 import java.awt.Frame

@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Alleen muziek uit de mappen die je kiest"</string>
     <string name="local_folders_add">"Map toevoegen"</string>
     <string name="local_folders_exclude">"Map uitsluiten"</string>
-    <string name="local_folders_exclude_summary">"Uitgesloten mappen worden in beide modi overgeslagen. Nummers die Aurora in Music/Aurora opslaat blijven, tenzij je die map zelf uitsluit."</string>
+    <string name="local_folders_exclude_summary">"Uitgesloten mappen worden in beide modi overgeslagen. Nummers die MLLS Music in Music/MLLS Music opslaat blijven, tenzij je die map zelf uitsluit."</string>
     <string name="local_folders_unsupported">"Kies een map in de opslag van dit apparaat of op de SD-kaart."</string>
 </resources>

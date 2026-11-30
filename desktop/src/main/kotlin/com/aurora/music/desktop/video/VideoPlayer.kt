@@ -1,12 +1,12 @@
-package com.aurora.music.desktop.video
+package com.mlls.music.desktop.video
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
-import com.aurora.music.desktop.audio.decode.HttpOptions
-import com.aurora.music.desktop.audio.decode.Interrupts
-import com.aurora.music.desktop.audio.decode.ffmpegUrl
-import com.aurora.music.desktop.audio.decode.httpOptions
-import com.aurora.music.desktop.audio.decode.isHttp
+import com.mlls.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.desktop.audio.decode.Interrupts
+import com.mlls.music.desktop.audio.decode.ffmpegUrl
+import com.mlls.music.desktop.audio.decode.httpOptions
+import com.mlls.music.desktop.audio.decode.isHttp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

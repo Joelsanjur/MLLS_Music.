@@ -1,11 +1,11 @@
-package com.aurora.music.mix
+package com.mlls.music.mix
 
-import com.aurora.music.data.diskBytes
-import com.aurora.music.data.persistBackupFileAtomically
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.decode.FfmpegDecoder
-import com.aurora.music.desktop.audio.decode.HttpOptions
-import com.aurora.music.model.Song
+import com.mlls.music.data.diskBytes
+import com.mlls.music.data.persistBackupFileAtomically
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.decode.FfmpegDecoder
+import com.mlls.music.desktop.audio.decode.HttpOptions
+import com.mlls.music.model.Song
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -122,7 +122,7 @@ class MixAnalyzer(root: File, private val resolve: (Song) -> ResolvedStream,
             check(samples > sr) { "Not enough decodable audio to analyze." }
             if (binFrames > 0) { peaks.add(binPeak); energy.add(sqrt(binSquare / binFrames).toFloat()) }
             val (bpm, confidence) = estimateTempo(energy)
-            val sonic = com.aurora.music.data.SonicFeatures.analyzeSamples(sonicSamples, sonicCount, sr) { !job.isActive }
+            val sonic = com.mlls.music.data.SonicFeatures.analyzeSamples(sonicSamples, sonicCount, sr) { !job.isActive }
                 ?: error("Not enough audio for Sonic discovery.")
             if (bpm > 0) sonic[sonic.lastIndex] = ((bpm - 60) / 120).coerceIn(0f, 1f)
             val threshold = max(0.001f, (energy.maxOrNull() ?: 0f) * 0.015f)

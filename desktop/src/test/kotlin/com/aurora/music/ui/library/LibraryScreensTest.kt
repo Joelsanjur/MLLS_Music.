@@ -1,4 +1,4 @@
-package com.aurora.music.ui.library
+package com.mlls.music.ui.library
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -17,20 +17,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.aurora.music.model.LibraryFilter
-import com.aurora.music.model.LibraryLayout
-import com.aurora.music.model.LibrarySort
-import com.aurora.music.ui.screens.detail.DetailScreen
-import com.aurora.music.ui.screens.library.AlphabetRail
-import com.aurora.music.ui.screens.library.DuplicatesScreen
-import com.aurora.music.ui.screens.library.FolderScreen
-import com.aurora.music.ui.screens.library.LibraryScreen
-import com.aurora.music.ui.screens.library.SmartPlaylistEditScreen
-import com.aurora.music.ui.testing.distinctColors
-import com.aurora.music.ui.testing.region
-import com.aurora.music.viewmodel.DetailUiState
-import com.aurora.music.viewmodel.LibraryUiState
-import com.aurora.music.viewmodel.sortLibrarySongs
+import com.mlls.music.model.LibraryFilter
+import com.mlls.music.model.LibraryLayout
+import com.mlls.music.model.LibrarySort
+import com.mlls.music.ui.screens.detail.DetailScreen
+import com.mlls.music.ui.screens.library.AlphabetRail
+import com.mlls.music.ui.screens.library.DuplicatesScreen
+import com.mlls.music.ui.screens.library.FolderScreen
+import com.mlls.music.ui.screens.library.LibraryScreen
+import com.mlls.music.ui.screens.library.SmartPlaylistEditScreen
+import com.mlls.music.ui.testing.distinctColors
+import com.mlls.music.ui.testing.region
+import com.mlls.music.viewmodel.DetailUiState
+import com.mlls.music.viewmodel.LibraryUiState
+import com.mlls.music.viewmodel.sortLibrarySongs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -193,7 +193,7 @@ class LibraryScreensTest {
             SmartPlaylistEditScreen(contentPadding = padding, playlist = Samples.smart, isNew = false, onUpdate = {}, onSave = {}, onBack = {})
         }
         val new = shot("smart-new") {
-            SmartPlaylistEditScreen(contentPadding = padding, playlist = com.aurora.music.data.SmartPlaylist(id = "x", name = "", rules = listOf(com.aurora.music.data.SmartRule())), isNew = true, onUpdate = {}, onSave = {}, onBack = {})
+            SmartPlaylistEditScreen(contentPadding = padding, playlist = com.mlls.music.data.SmartPlaylist(id = "x", name = "", rules = listOf(com.mlls.music.data.SmartRule())), isNew = true, onUpdate = {}, onSave = {}, onBack = {})
         }
         assertFalse(edit.pixels().contentEquals(new.pixels()))
     }

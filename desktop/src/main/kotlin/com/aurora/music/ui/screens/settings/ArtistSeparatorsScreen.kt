@@ -1,30 +1,30 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.Button
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.ArtistSeparator
-import com.aurora.music.data.ArtistSeparators
-import com.aurora.music.data.SeparatorMatch
+import com.mlls.music.data.ArtistSeparator
+import com.mlls.music.data.ArtistSeparators
+import com.mlls.music.data.SeparatorMatch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import com.aurora.music.data.label
+import com.mlls.music.data.label
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ArtistSeparatorsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
-    val store = com.aurora.music.desktop.ui.LocalDesktopContainer.current.settingsStore
+    val store = com.mlls.music.desktop.ui.LocalDesktopContainer.current.settingsStore
     val saved by store.artistSeparators.collectAsStateWithLifecycle(initialValue = null)
     var draft by remember { mutableStateOf<ArtistSeparators?>(null) }
     var example by remember { mutableStateOf("") }
@@ -85,7 +85,7 @@ fun ArtistSeparatorsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
             }
         }
     }
-    if (adding) AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { adding = false },
+    if (adding) AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, onDismissRequest = { adding = false },
         title = { Text(appString(R.string.text_add_separator_230f65), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = { OutlinedTextField(newText, { newText = it.take(32) }, label = { Text(appString(R.string.text_separator_b4b289)) }, singleLine = true) },
         confirmButton = { TextButton(enabled = newText.isNotBlank() && rules.none { it.text.equals(newText.trim(), true) }, onClick = {

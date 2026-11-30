@@ -1,7 +1,7 @@
-package com.aurora.music.desktop.library
+package com.mlls.music.desktop.library
 
-import com.aurora.music.desktop.audio.decode.wavBytes
-import com.aurora.music.desktop.platform.desktopFileUri
+import com.mlls.music.desktop.audio.decode.wavBytes
+import com.mlls.music.desktop.platform.desktopFileUri
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

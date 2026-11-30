@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"Solo la musica nelle cartelle che scegli"</string>
     <string name="local_folders_add">"Aggiungi cartella"</string>
     <string name="local_folders_exclude">"Escludi una cartella"</string>
-    <string name="local_folders_exclude_summary">"Le cartelle escluse vengono saltate in entrambe le modalità. I brani che Aurora salva in Music/Aurora restano, a meno che tu non escluda proprio quella cartella."</string>
+    <string name="local_folders_exclude_summary">"Le cartelle escluse vengono saltate in entrambe le modalità. I brani che MLLS Music salva in Music/MLLS Music restano, a meno che tu non escluda proprio quella cartella."</string>
     <string name="local_folders_unsupported">"Scegli una cartella nella memoria del dispositivo o sulla scheda SD."</string>
 </resources>

@@ -1,10 +1,39 @@
-// JNI bridge from com.aurora.music.data.Chromaprint to the vendored Chromaprint C API.
+// JNI bridge from com.mlls.music.data.Chromaprint to the vendored Chromaprint C API.
 // Kotlin streams decoded 16-bit PCM in; we return the AcoustID-compatible compressed fingerprint.
 #include <jni.h>
 #include <cstdint>
 #include <chromaprint.h>
 
 extern "C" {
+
+JNIEXPORT jlong JNICALL
+Java_com_aurora_music_data_Chromaprint_nativeNew(JNIEnv *, jobject, jint sampleRate, jint channels);
+JNIEXPORT void JNICALL
+Java_com_aurora_music_data_Chromaprint_nativeFeed(JNIEnv *env, jobject, jlong ctxPtr, jshortArray pcm, jint length);
+JNIEXPORT jstring JNICALL
+Java_com_aurora_music_data_Chromaprint_nativeFinish(JNIEnv *env, jobject, jlong ctxPtr);
+JNIEXPORT jintArray JNICALL
+Java_com_aurora_music_data_Chromaprint_nativeFinishRaw(JNIEnv *env, jobject, jlong ctxPtr);
+
+JNIEXPORT jlong JNICALL
+Java_com_mlls_music_data_Chromaprint_nativeNew(JNIEnv *env, jobject thiz, jint sampleRate, jint channels) {
+    return Java_com_aurora_music_data_Chromaprint_nativeNew(env, thiz, sampleRate, channels);
+}
+
+JNIEXPORT void JNICALL
+Java_com_mlls_music_data_Chromaprint_nativeFeed(JNIEnv *env, jobject thiz, jlong ctxPtr, jshortArray pcm, jint length) {
+    Java_com_aurora_music_data_Chromaprint_nativeFeed(env, thiz, ctxPtr, pcm, length);
+}
+
+JNIEXPORT jstring JNICALL
+Java_com_mlls_music_data_Chromaprint_nativeFinish(JNIEnv *env, jobject thiz, jlong ctxPtr) {
+    return Java_com_aurora_music_data_Chromaprint_nativeFinish(env, thiz, ctxPtr);
+}
+
+JNIEXPORT jintArray JNICALL
+Java_com_mlls_music_data_Chromaprint_nativeFinishRaw(JNIEnv *env, jobject thiz, jlong ctxPtr) {
+    return Java_com_aurora_music_data_Chromaprint_nativeFinishRaw(env, thiz, ctxPtr);
+}
 
 JNIEXPORT jlong JNICALL
 Java_com_aurora_music_data_Chromaprint_nativeNew(JNIEnv *, jobject, jint sampleRate, jint channels) {

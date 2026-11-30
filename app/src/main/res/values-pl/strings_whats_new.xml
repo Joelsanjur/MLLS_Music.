@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora zaktualizowana"</string>
+    <string name="whats_new_kicker">"MLLS Music zaktualizowana"</string>
     <string name="whats_new_title">"Co nowego"</string>
     <string name="whats_new_summary">"Nowe funkcje i poprawki. Zajmie to około minuty."</string>
     <string name="whats_new_more">"+%1$d więcej"</string>

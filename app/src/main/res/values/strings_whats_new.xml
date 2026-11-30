@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora updated"</string>
+    <string name="whats_new_kicker">"MLLS Music updated"</string>
     <string name="whats_new_title">"What's new"</string>
     <string name="whats_new_summary">"New features and fixes. It takes about a minute."</string>
     <string name="whats_new_more">"+%1$d more"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"You're up to date"</string>
     <string name="whats_new_fixes">"Also in this update"</string>
     <string name="whats_new_show_setting">"Show what's new after updates"</string>
-    <string name="whats_new_show_setting_detail">"A short tour of new features when Aurora updates"</string>
+    <string name="whats_new_show_setting_detail">"A short tour of new features when MLLS Music updates"</string>
     <string name="whats_new_finish">"Start listening"</string>
     <string name="whats_new_progress">"Feature %1$d of %2$d"</string>
     <string name="whats_new_settings_summary">"Past updates and the update tour"</string>

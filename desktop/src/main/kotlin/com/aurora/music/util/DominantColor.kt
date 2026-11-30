@@ -1,4 +1,4 @@
-package com.aurora.music.util
+package com.mlls.music.util
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Easing

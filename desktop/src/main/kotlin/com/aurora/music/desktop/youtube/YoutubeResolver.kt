@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.youtube
+package com.mlls.music.desktop.youtube
 
-import com.aurora.music.util.AppLog
+import com.mlls.music.util.AppLog
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -39,9 +39,9 @@ class YoutubeResolver(http: OkHttpClient, private val chosenVideo: (String) -> S
         }
     }
 
-    fun comments(videoId: String, page: Any?): com.aurora.music.data.CommentPage? {
+    fun comments(videoId: String, page: Any?): com.mlls.music.data.CommentPage? {
         ensureInit()
-        return com.aurora.music.data.remote.YouTubeComments.page(videoId, page)
+        return com.mlls.music.data.remote.YouTubeComments.page(videoId, page)
     }
 
     fun signatureTimestamp(videoId: String): Int? {
@@ -97,8 +97,8 @@ class YoutubeResolver(http: OkHttpClient, private val chosenVideo: (String) -> S
     }
 
     data class SearchResult(val videoId: String, val title: String, val artist: String, val durationSec: Int, val thumbnailUrl: String)
-    data class DownloadInfo(val tags: com.aurora.music.data.YouTubeTrackTags, val thumbnailUrl: String,
-        val options: List<com.aurora.music.data.YouTubeAudioOption>)
+    data class DownloadInfo(val tags: com.mlls.music.data.YouTubeTrackTags, val thumbnailUrl: String,
+        val options: List<com.mlls.music.data.YouTubeAudioOption>)
 
     fun searchSongs(query: String): List<SearchResult> {
         ensureInit()
@@ -120,18 +120,18 @@ class YoutubeResolver(http: OkHttpClient, private val chosenVideo: (String) -> S
             .filter { it.isUrl && it.content.isNotBlank() && it.deliveryMethod == DeliveryMethod.PROGRESSIVE_HTTP }
             .mapNotNull { stream ->
                 val format = when {
-                    stream.format == org.schabi.newpipe.extractor.MediaFormat.M4A -> com.aurora.music.data.YouTubeDownloadFormat.M4A
+                    stream.format == org.schabi.newpipe.extractor.MediaFormat.M4A -> com.mlls.music.data.YouTubeDownloadFormat.M4A
                     stream.format == org.schabi.newpipe.extractor.MediaFormat.WEBMA_OPUS || stream.format == org.schabi.newpipe.extractor.MediaFormat.OPUS ||
-                        stream.codec.orEmpty().contains("opus", ignoreCase = true) -> com.aurora.music.data.YouTubeDownloadFormat.OPUS
+                        stream.codec.orEmpty().contains("opus", ignoreCase = true) -> com.mlls.music.data.YouTubeDownloadFormat.OPUS
                     else -> null
                 }
-                format?.let { com.aurora.music.data.YouTubeAudioOption(stream.content, it, stream.averageBitrate) }
+                format?.let { com.mlls.music.data.YouTubeAudioOption(stream.content, it, stream.averageBitrate) }
             }
         val year = runCatching { info.uploadDate?.offsetDateTime()?.year }.getOrNull()
         val description = info.description?.let {
             if (it.type() == org.schabi.newpipe.extractor.stream.Description.Type.HTML) htmlText(it.content().orEmpty()) else it.content().orEmpty()
         }.orEmpty()
-        return DownloadInfo(com.aurora.music.data.YouTubeDownloads.tags(info.name.orEmpty(), info.uploaderName.orEmpty(), description, year),
+        return DownloadInfo(com.mlls.music.data.YouTubeDownloads.tags(info.name.orEmpty(), info.uploaderName.orEmpty(), description, year),
             info.thumbnails.maxByOrNull { it.height }?.url.orEmpty(), options)
     }
 
@@ -192,7 +192,7 @@ class YoutubeResolver(http: OkHttpClient, private val chosenVideo: (String) -> S
                     runCatching { resolveVisualStream(id, 720)?.let { MusicVideo(id, it) } }.getOrNull()
                 } else null
             }
-        }.getOrElse { com.aurora.music.util.AppLog.w("YoutubeResolver", "Video search failed: ${it.javaClass.simpleName}"); null }
+        }.getOrElse { com.mlls.music.util.AppLog.w("YoutubeResolver", "Video search failed: ${it.javaClass.simpleName}"); null }
     }
 
     fun resolveVisualStream(videoId: String, maxHeight: Int?): String? {

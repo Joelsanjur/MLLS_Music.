@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.audio.decode
+package com.mlls.music.desktop.audio.decode
 
-import com.aurora.music.data.CueClip
+import com.mlls.music.data.CueClip
 import com.sun.management.ThreadMXBean
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals

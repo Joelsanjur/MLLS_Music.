@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -42,12 +42,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.desktop.player.PlayerUiState
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.screens.home.ConsoleLabel
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.R
+import com.mlls.music.desktop.player.PlayerUiState
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.screens.home.ConsoleLabel
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.paperClip
 
 internal class PlayerParts(
     val state: PlayerUiState,

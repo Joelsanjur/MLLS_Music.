@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.HostPlatform
 import org.freedesktop.dbus.connections.impl.DBusConnection
 import org.freedesktop.dbus.connections.impl.DBusConnectionBuilder
 import org.junit.Assume.assumeTrue

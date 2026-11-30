@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.library
+package com.mlls.music.ui.screens.library
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -37,13 +37,13 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.localization.appString
-import com.aurora.music.data.PlaylistFolder
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.TextButton
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.pressClickable
+import com.mlls.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.data.PlaylistFolder
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.pressClickable
 import kotlinx.coroutines.launch
 
 // what a folder menu asks for; the library shows the matching dialog
@@ -99,7 +99,7 @@ private fun FolderEditDialog(
     var saving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
         onDismissRequest = { if (!saving) onDismiss() },
         title = { Text(title, fontWeight = FontWeight.Bold) },
         text = {

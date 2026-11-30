@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -40,12 +40,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 import kotlinx.coroutines.launch
 
 @Composable
 fun SonicSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
-    val app = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val app = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val progress by app.sonicEngine.progress.collectAsStateWithLifecycle()
     val analyzed by app.sonicEngine.analyzedCount.collectAsStateWithLifecycle()
     val auto by app.settingsStore.sonicAutoAnalyze.collectAsStateWithLifecycle(initialValue = false)

@@ -1,9 +1,9 @@
-package com.aurora.music.ui.screens.detail
+package com.mlls.music.ui.screens.detail
 
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PersonRemove
 import androidx.compose.material.icons.filled.GraphicEq
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.animation.AnimatedVisibility
@@ -83,47 +83,47 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.data.remote.ArtistInfo
-import com.aurora.music.localization.appPlural
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.localizedMediaType
-import com.aurora.music.model.Album
-import com.aurora.music.model.Song
-import com.aurora.music.model.accent
-import com.aurora.music.ui.components.AdaptiveShelf
-import com.aurora.music.ui.components.AlbumCard
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.CoverKey
-import com.aurora.music.ui.components.Eyebrow
-import com.aurora.music.ui.components.LottieLoader
-import com.aurora.music.ui.components.PageSection
-import com.aurora.music.ui.components.SectionHeader
-import com.aurora.music.ui.components.SongListHeader
-import com.aurora.music.ui.components.FullPageButton
-import com.aurora.music.ui.components.SongRow
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.pagePadding
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.auroraPanel
-import com.aurora.music.ui.theme.readableAccent
-import com.aurora.music.util.rememberDominantColor
-import com.aurora.music.viewmodel.DetailUiState
+import com.mlls.music.R
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.data.remote.ArtistInfo
+import com.mlls.music.localization.appPlural
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.localizedMediaType
+import com.mlls.music.model.Album
+import com.mlls.music.model.Song
+import com.mlls.music.model.accent
+import com.mlls.music.ui.components.AdaptiveShelf
+import com.mlls.music.ui.components.AlbumCard
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.CoverKey
+import com.mlls.music.ui.components.Eyebrow
+import com.mlls.music.ui.components.LottieLoader
+import com.mlls.music.ui.components.PageSection
+import com.mlls.music.ui.components.SectionHeader
+import com.mlls.music.ui.components.SongListHeader
+import com.mlls.music.ui.components.FullPageButton
+import com.mlls.music.ui.components.SongRow
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.pagePadding
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.auroraPanel
+import com.mlls.music.ui.theme.readableAccent
+import com.mlls.music.util.rememberDominantColor
+import com.mlls.music.viewmodel.DetailUiState
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.MusicNote
-import com.aurora.music.ui.components.EmptyState
-import com.aurora.music.ui.components.LoadingState
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.likePop
-import com.aurora.music.ui.theme.pressClickable
-import com.aurora.music.util.MotionTokens
+import com.mlls.music.ui.components.EmptyState
+import com.mlls.music.ui.components.LoadingState
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.likePop
+import com.mlls.music.ui.theme.pressClickable
+import com.mlls.music.util.MotionTokens
 
 private val MetaSeparator = Regex("\\s+[•·]\\s+|\\s*[•·]\\s*$")
 private val YearPattern = Regex("(19|20)\\d{2}")
@@ -171,10 +171,10 @@ fun DetailScreen(
     // "kind:id"; playlists and liked songs remember their sort under it
     collectionKey: String? = null,
     // an artist page follows instead of liking
-    follow: com.aurora.music.ui.components.FollowUi? = null,
+    follow: com.mlls.music.ui.components.FollowUi? = null,
     onToggleFollow: () -> Unit = {},
 ) {
-    val sortStore = com.aurora.music.desktop.ui.LocalDesktopContainer.current.settingsStore
+    val sortStore = com.mlls.music.desktop.ui.LocalDesktopContainer.current.settingsStore
     val sorts by sortStore.trackSorts.collectAsStateWithLifecycle(initialValue = emptyMap())
     val sortScope = androidx.compose.runtime.rememberCoroutineScope()
     var headerMenu by remember { mutableStateOf(false) }
@@ -206,9 +206,9 @@ fun DetailScreen(
     val sortKey = collectionKey?.takeIf {
         info.typeLabel.equals("Playlist", true) || info.typeLabel.equals("Smart playlist", true) || info.typeLabel.equals("Liked", true)
     }
-    val sortOrder = sortKey?.let { sorts[it] } ?: com.aurora.music.data.TrackSortOrder()
+    val sortOrder = sortKey?.let { sorts[it] } ?: com.mlls.music.data.TrackSortOrder()
     val tracks = remember(data.tracks, sortOrder) { sortOrder.apply(data.tracks) }
-    val hiddenSongs = com.aurora.music.ui.components.LocalHiddenSongs.current
+    val hiddenSongs = com.mlls.music.ui.components.LocalHiddenSongs.current
     val effectiveArt = artistInfo?.imageUrl?.takeIf { info.isArtist && it.isNotBlank() } ?: info.artUrl
     val albumCover = if (itemKind == "album") CoverKey(info.title, info.subtitle,
         tracks.firstNotNullOfOrNull { CoverKey.localPath(it).takeIf(String::isNotBlank) }.orEmpty()) else null
@@ -216,7 +216,7 @@ fun DetailScreen(
     // only the header and chips read the tween; the scheme and rows take the target once
     val accent by animateColorAsState(accentTarget, Motion.state(MotionTokens.SLOW), label = "dominant")
     val anchors = remember(data.tracks, itemKind, info.isArtist, info.title) {
-        if (itemKind == "album" || info.isArtist) com.aurora.music.ui.screens.player.sourcesAnchors(data.tracks, itemKind == "album", info.title) else emptyList()
+        if (itemKind == "album" || info.isArtist) com.mlls.music.ui.screens.player.sourcesAnchors(data.tracks, itemKind == "album", info.title) else emptyList()
     }
     val baseScheme = MaterialTheme.colorScheme
     val accentInk = readableAccent(accentTarget, baseScheme.onBackground.luminance() > 0.5f)
@@ -272,7 +272,7 @@ fun DetailScreen(
             verticalArrangement = Arrangement.spacedBy(4.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            com.aurora.music.ui.components.CollectionPlayButton(collectionKey, { onPlayAll(tracks, 0) }, enabled = tracks.isNotEmpty(), accent = accent)
+            com.mlls.music.ui.components.CollectionPlayButton(collectionKey, { onPlayAll(tracks, 0) }, enabled = tracks.isNotEmpty(), accent = accent)
             Spacer(Modifier.width(10.dp))
             HeaderIcon(Icons.Filled.Shuffle, appString(R.string.text_shuffle_5b772b), MaterialTheme.colorScheme.onSurface, enabled = tracks.isNotEmpty()) {
                 onShufflePlay(tracks)
@@ -281,11 +281,11 @@ fun DetailScreen(
                 HeaderIcon(Icons.Filled.GraphicEq, appString(R.string.text_mix_fd7391), MaterialTheme.colorScheme.onSurface, enabled = tracks.size >= 2) { mix() }
             }
             if (!wrap) Spacer(Modifier.weight(1f))
-            if (follow != null) com.aurora.music.ui.components.FollowButton(follow, onToggleFollow, Modifier.padding(end = 4.dp))
-            if (sortKey != null) com.aurora.music.ui.components.TrackSortButton(sortOrder, accent, enabled = tracks.size > 1) { choice ->
+            if (follow != null) com.mlls.music.ui.components.FollowButton(follow, onToggleFollow, Modifier.padding(end = 4.dp))
+            if (sortKey != null) com.mlls.music.ui.components.TrackSortButton(sortOrder, accent, enabled = tracks.size > 1) { choice ->
                 sortScope.launch { sortStore.setTrackSort(sortKey, sortOrder.pick(choice)) }
             }
-            if (canLikeItem && (itemKind == "album" || itemKind == "playlist" || (itemKind == "artist" && follow == null) || itemKind == com.aurora.music.foryou.MIX_KIND)) {
+            if (canLikeItem && (itemKind == "album" || itemKind == "playlist" || (itemKind == "artist" && follow == null) || itemKind == com.mlls.music.foryou.MIX_KIND)) {
                 val likeTint by animateColorAsState(if (isItemLiked) accent else MaterialTheme.colorScheme.onSurface, Motion.state(), label = "like")
                 HeaderIcon(
                     if (isItemLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
@@ -315,20 +315,20 @@ fun DetailScreen(
                 DropdownMenuItem(text = { Text(appString(R.string.text_play_5d12bd)) }, enabled = tracks.isNotEmpty(), onClick = { headerMenu = false; onPlayAll(tracks, 0) }, leadingIcon = { Icon(Icons.Filled.PlayArrow, null) })
                 DropdownMenuItem(text = { Text(appString(R.string.text_shuffle_5b772b)) }, enabled = tracks.isNotEmpty(), onClick = { headerMenu = false; onShufflePlay(tracks) }, leadingIcon = { Icon(Icons.Filled.Shuffle, null) })
                 DropdownMenuItem(text = { Text(appString(R.string.text_add_all_to_queue_6cb104)) }, enabled = tracks.isNotEmpty(), onClick = { headerMenu = false; hiddenSongs.visible(tracks).forEach { onAddToQueue(it) } }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.QueueMusic, null) })
-                com.aurora.music.ui.components.LocalStartRadio.current?.let { startRadio ->
+                com.mlls.music.ui.components.LocalStartRadio.current?.let { startRadio ->
                     DropdownMenuItem(text = { Text(appString(R.string.discovery_start_radio)) }, enabled = tracks.isNotEmpty(),
                         onClick = { headerMenu = false; startRadio(tracks.first()) }, leadingIcon = { Icon(Icons.Filled.Radio, null) })
                 }
                 if (follow != null) DropdownMenuItem(text = { Text(appString(if (follow.followed) R.string.unfollow else R.string.follow)) },
                     onClick = { headerMenu = false; onToggleFollow() },
                     leadingIcon = { Icon(if (follow.followed) Icons.Filled.PersonRemove else Icons.Filled.PersonAdd, null) })
-                if (info.isArtist) com.aurora.music.ui.components.LocalBlockArtist.current?.let { block ->
+                if (info.isArtist) com.mlls.music.ui.components.LocalBlockArtist.current?.let { block ->
                     val blocked = hiddenSongs.isBlocked(info.title)
                     DropdownMenuItem(text = { Text(appString(if (blocked) R.string.unblock_artist else R.string.block_artist)) },
                         onClick = { headerMenu = false; block(info.title, !blocked) }, leadingIcon = { Icon(Icons.Filled.Block, null) })
                 }
                 // a generated mix lives on home only
-                if (itemKind != com.aurora.music.foryou.MIX_KIND) DropdownMenuItem(
+                if (itemKind != com.mlls.music.foryou.MIX_KIND) DropdownMenuItem(
                     text = { Text(appString(if (isPinned) R.string.text_unpin_from_library_5b3f2e else R.string.text_pin_to_library_7b01e2)) },
                     onClick = { headerMenu = false; onTogglePin() },
                     leadingIcon = { Icon(if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin, null) },
@@ -361,7 +361,7 @@ fun DetailScreen(
             serverTagEditing = serverTagEditing,
             showAlbum = !isAlbum,
             showArt = !isAlbum,
-            hidden = com.aurora.music.data.stripMergeNamespace(s.id) in hiddenIds,
+            hidden = com.mlls.music.data.stripMergeNamespace(s.id) in hiddenIds,
             onToggleHidden = onToggleHidden?.let { cb -> { cb(s) } },
         )
     }
@@ -393,11 +393,11 @@ fun DetailScreen(
     val columnGap = 32.dp
     val popularWidth = (contentWidth - columnGap) * 0.6f
 
-    val isSongMix = info.typeLabel.equals("Playlist", true) || info.typeLabel.equals("Smart playlist", true) || info.typeLabel.equals("Liked", true) || itemKind == com.aurora.music.foryou.MIX_KIND
+    val isSongMix = info.typeLabel.equals("Playlist", true) || info.typeLabel.equals("Smart playlist", true) || info.typeLabel.equals("Liked", true) || itemKind == com.mlls.music.foryou.MIX_KIND
     val genres = remember(tracks, isSongMix) {
-        if (isSongMix) tracks.flatMap { com.aurora.music.data.GenreText.split(it.genre) }.distinctBy { it.lowercase() }.sortedBy { it.lowercase() } else emptyList()
+        if (isSongMix) tracks.flatMap { com.mlls.music.data.GenreText.split(it.genre) }.distinctBy { it.lowercase() }.sortedBy { it.lowercase() } else emptyList()
     }
-    val genreShown = genreFilter?.let { g -> tracks.filter { com.aurora.music.data.GenreText.matches(it.genre, g) } } ?: tracks
+    val genreShown = genreFilter?.let { g -> tracks.filter { com.mlls.music.data.GenreText.matches(it.genre, g) } } ?: tracks
     val filtering = searchOpen && query.isNotBlank()
     val shown = if (!filtering) genreShown
         else genreShown.filter { it.title.contains(query, true) || it.artist.contains(query, true) }
@@ -425,7 +425,7 @@ fun DetailScreen(
                     Column(Modifier.weight(1f)) {
                         Eyebrow(info.typeLabel.localizedMediaType().uppercase(java.util.Locale.getDefault()), accentInk)
                         Spacer(Modifier.height(6.dp))
-                        com.aurora.music.ui.screens.player.SourcesTitle(anchors, !info.isArtist) {
+                        com.mlls.music.ui.screens.player.SourcesTitle(anchors, !info.isArtist) {
                             Text(info.title, style = titleStyle, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = it)
                         }
@@ -471,7 +471,7 @@ fun DetailScreen(
                     Column(Modifier.align(Alignment.BottomStart).padding(start = gutter, end = gutter, bottom = 14.dp)) {
                         Eyebrow(info.typeLabel.localizedMediaType().uppercase(java.util.Locale.getDefault()), if (lightPage) MaterialTheme.colorScheme.primary else accent)
                         Spacer(Modifier.height(6.dp))
-                        com.aurora.music.ui.screens.player.SourcesTitle(anchors, !info.isArtist) {
+                        com.mlls.music.ui.screens.player.SourcesTitle(anchors, !info.isArtist) {
                             Text(info.title, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black, color = ink,
                                 maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = it)
                         }
@@ -504,7 +504,7 @@ fun DetailScreen(
                             modifier = Modifier.size(40.dp).paperClip(CircleShape).clickable { query = "" }.pointerHoverIcon(PointerIcon.Hand).padding(8.dp))
                     },
                     singleLine = true,
-                    shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
+                    shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(themedCorner(14.dp))),
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -535,7 +535,7 @@ fun DetailScreen(
                         modifier = Modifier
                             .paperClip(RoundedCornerShape(50))
                             .background(chipFill)
-                            .border(1.dp, chipLine, com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(50)))
+                            .border(1.dp, chipLine, com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(50)))
                             .clickable { genreFilter = genre }
                             .pointerHoverIcon(PointerIcon.Hand)
                             .padding(horizontal = 14.dp, vertical = 7.dp),
@@ -755,7 +755,7 @@ private fun EditPlaylistDialog(initialName: String, initialDesc: String, onSave:
     var saving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    androidx.compose.material3.AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    androidx.compose.material3.AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = { if (!saving) onDismiss() },
         title = { Text(appString(R.string.text_edit_playlist_1528d5), fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
@@ -770,7 +770,7 @@ private fun EditPlaylistDialog(initialName: String, initialDesc: String, onSave:
             }
         },
         confirmButton = {
-            com.aurora.music.ui.theme.TextButton(onClick = {
+            com.mlls.music.ui.theme.TextButton(onClick = {
                 saving = true
                 failed = false
                 scope.launch {
@@ -784,6 +784,6 @@ private fun EditPlaylistDialog(initialName: String, initialDesc: String, onSave:
                 Text(appString(if (saving) R.string.playlist_saving else R.string.text_save_efc007))
             }
         },
-        dismissButton = { com.aurora.music.ui.theme.TextButton(onClick = onDismiss, enabled = !saving) { Text(appString(R.string.text_cancel_77dfd2)) } },
+        dismissButton = { com.mlls.music.ui.theme.TextButton(onClick = onDismiss, enabled = !saving) { Text(appString(R.string.text_cancel_77dfd2)) } },
     )
 }

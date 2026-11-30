@@ -1,14 +1,14 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.ui.theme.LocalGlass
-import com.aurora.music.ui.theme.fade
-import com.aurora.music.ui.theme.glassEdge
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.LocalGlass
+import com.mlls.music.ui.theme.fade
+import com.mlls.music.ui.theme.glassEdge
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,9 +58,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavBackStackEntry
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.ui.theme.LocalUiPrefs
-import com.aurora.music.ui.theme.auroraPanel
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.ui.theme.LocalUiPrefs
+import com.mlls.music.ui.theme.auroraPanel
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -74,11 +74,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import com.aurora.music.ui.components.FullPageButton
-import com.aurora.music.ui.components.PageHeader
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.components.FullPageButton
+import com.mlls.music.ui.components.PageHeader
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.theme.themedCorner
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -276,7 +276,7 @@ fun SettingsNavRow(icon: ImageVector, title: String, subtitle: String? = null, v
 fun SettingsSwitchRow(icon: ImageVector? = null, title: String, subtitle: String? = null, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     RowScaffold(icon, title, subtitle, { onCheckedChange(!checked) }) {
         if (LocalUiPrefs.current.themeStyle == ThemeStyle.PAPER)
-            com.aurora.music.ui.theme.PaperSwitch(checked, onCheckedChange, Modifier.padding(start = 12.dp).pointerHoverIcon(PointerIcon.Hand))
+            com.mlls.music.ui.theme.PaperSwitch(checked, onCheckedChange, Modifier.padding(start = 12.dp).pointerHoverIcon(PointerIcon.Hand))
         else Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,

@@ -1,56 +1,56 @@
-package com.aurora.music.desktop
+package com.mlls.music.desktop
 
 import coil3.ImageLoader
-import com.aurora.music.R
-import com.aurora.music.data.ArtistInfoStore
-import com.aurora.music.data.BackupManager
-import com.aurora.music.data.DEFAULT_SOURCE_PRIORITY
-import com.aurora.music.data.DEFAULT_SQUIG_BASE
-import com.aurora.music.data.DEFAULT_SQUIG_TARGET
-import com.aurora.music.data.DownloadManager
-import com.aurora.music.data.LastfmScrobbler
-import com.aurora.music.data.ListenBrainzScrobbler
-import com.aurora.music.data.LocalStore
-import com.aurora.music.data.LyricsRepository
-import com.aurora.music.data.MediaBackend
-import com.aurora.music.data.MergedBackend
-import com.aurora.music.data.MusicRepository
-import com.aurora.music.data.PlayHistoryStore
-import com.aurora.music.data.PlaybackReportDispatcher
-import com.aurora.music.data.QueueStore
-import com.aurora.music.data.ResumePoints
-import com.aurora.music.data.ReplayGainStore
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.data.SettingsStore
-import com.aurora.music.data.SmartPlaylistEngine
-import com.aurora.music.data.SourceLocalizer
-import com.aurora.music.data.SquigEqRepository
-import com.aurora.music.data.accountKey
-import com.aurora.music.data.artwork.ArtworkRepository
-import com.aurora.music.data.artwork.ArtworkUrls
-import com.aurora.music.data.container.BackendFactory
-import com.aurora.music.data.container.SessionCoordinator
-import com.aurora.music.data.remote.ArtistInfoClient
-import com.aurora.music.data.remote.AuroraHttp
-import com.aurora.music.data.remote.ClientInfo
-import com.aurora.music.data.remote.SquigClient
-import com.aurora.music.desktop.auth.AccountAuthenticator
-import com.aurora.music.desktop.library.FolderLibrary
-import com.aurora.music.desktop.platform.DesktopPaths
-import com.aurora.music.desktop.platform.DesktopSettings
-import com.aurora.music.desktop.platform.SkiaArtworkImages
-import com.aurora.music.desktop.platform.desktopClientInfo
-import com.aurora.music.desktop.platform.desktopFileUri
-import com.aurora.music.desktop.platform.desktopImageLoader
-import com.aurora.music.desktop.platform.openDesktopUri
-import com.aurora.music.desktop.platform.preferencesStore
-import com.aurora.music.desktop.platform.protectedPreferencesStore
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.mixName
-import com.aurora.music.model.Song
-import com.aurora.music.playback.VisualizerController
+import com.mlls.music.R
+import com.mlls.music.data.ArtistInfoStore
+import com.mlls.music.data.BackupManager
+import com.mlls.music.data.DEFAULT_SOURCE_PRIORITY
+import com.mlls.music.data.DEFAULT_SQUIG_BASE
+import com.mlls.music.data.DEFAULT_SQUIG_TARGET
+import com.mlls.music.data.DownloadManager
+import com.mlls.music.data.LastfmScrobbler
+import com.mlls.music.data.ListenBrainzScrobbler
+import com.mlls.music.data.LocalStore
+import com.mlls.music.data.LyricsRepository
+import com.mlls.music.data.MediaBackend
+import com.mlls.music.data.MergedBackend
+import com.mlls.music.data.MusicRepository
+import com.mlls.music.data.PlayHistoryStore
+import com.mlls.music.data.PlaybackReportDispatcher
+import com.mlls.music.data.QueueStore
+import com.mlls.music.data.ResumePoints
+import com.mlls.music.data.ReplayGainStore
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.data.SettingsStore
+import com.mlls.music.data.SmartPlaylistEngine
+import com.mlls.music.data.SourceLocalizer
+import com.mlls.music.data.SquigEqRepository
+import com.mlls.music.data.accountKey
+import com.mlls.music.data.artwork.ArtworkRepository
+import com.mlls.music.data.artwork.ArtworkUrls
+import com.mlls.music.data.container.BackendFactory
+import com.mlls.music.data.container.SessionCoordinator
+import com.mlls.music.data.remote.ArtistInfoClient
+import com.mlls.music.data.remote.AuroraHttp
+import com.mlls.music.data.remote.ClientInfo
+import com.mlls.music.data.remote.SquigClient
+import com.mlls.music.desktop.auth.AccountAuthenticator
+import com.mlls.music.desktop.library.FolderLibrary
+import com.mlls.music.desktop.platform.DesktopPaths
+import com.mlls.music.desktop.platform.DesktopSettings
+import com.mlls.music.desktop.platform.SkiaArtworkImages
+import com.mlls.music.desktop.platform.desktopClientInfo
+import com.mlls.music.desktop.platform.desktopFileUri
+import com.mlls.music.desktop.platform.desktopImageLoader
+import com.mlls.music.desktop.platform.openDesktopUri
+import com.mlls.music.desktop.platform.preferencesStore
+import com.mlls.music.desktop.platform.protectedPreferencesStore
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.mixName
+import com.mlls.music.model.Song
+import com.mlls.music.playback.VisualizerController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -66,7 +66,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
-import com.aurora.music.data.settings.skipsDevice
+import com.mlls.music.data.settings.skipsDevice
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.job
@@ -93,7 +93,7 @@ class DesktopContainer(
         scope.launch(Dispatchers.IO) { http }
         paths.createDirectories()
         paths.moveLegacyQueue()
-        com.aurora.music.util.NativeLibraries.loader = com.aurora.music.desktop.natives.NativeLoader::load
+        com.mlls.music.util.NativeLibraries.loader = com.mlls.music.desktop.natives.NativeLoader::load
     }
 
     val settingsStore = SettingsStore(protectedPreferencesStore(paths.settingsFile, storageScope), paths.roaming, paths.staging)
@@ -108,21 +108,21 @@ class DesktopContainer(
 
     val playHistory = PlayHistoryStore(paths.roaming)
     // machine-local, never in the roaming profile
-    val listeningDetails by lazy { com.aurora.music.data.JsonLinesDetailedListeningStore(java.io.File(paths.local, "listening_details.jsonl"), com.aurora.music.desktop.platform.HostPlatform.name.lowercase(java.util.Locale.ROOT)) }
+    val listeningDetails by lazy { com.mlls.music.data.JsonLinesDetailedListeningStore(java.io.File(paths.local, "listening_details.jsonl"), com.mlls.music.desktop.platform.HostPlatform.name.lowercase(java.util.Locale.ROOT)) }
     val queueStore = QueueStore(paths.local)
     val resumePoints = ResumePoints(paths.local)
     val replayGainStore = ReplayGainStore(paths.roaming)
     val artistInfoStore = ArtistInfoStore(paths.roaming)
     val artistInfoClient by lazy { ArtistInfoClient(http) }
-    val genius by lazy { com.aurora.music.data.GeniusMeanings(com.aurora.music.data.remote.GeniusClient(http), com.aurora.music.data.GeniusStore(java.io.File(paths.cache, com.aurora.music.data.GENIUS_CACHE))) }
-    val radioBrowser by lazy { com.aurora.music.data.remote.RadioBrowserClient(http) }
-    val podcastClient by lazy { com.aurora.music.data.remote.PodcastClient(http) }
-    val tagEditor = com.aurora.music.desktop.library.TagEditor()
-    val musicBrainz by lazy { com.aurora.music.data.remote.MusicBrainzClient(http) }
+    val genius by lazy { com.mlls.music.data.GeniusMeanings(com.mlls.music.data.remote.GeniusClient(http), com.mlls.music.data.GeniusStore(java.io.File(paths.cache, com.mlls.music.data.GENIUS_CACHE))) }
+    val radioBrowser by lazy { com.mlls.music.data.remote.RadioBrowserClient(http) }
+    val podcastClient by lazy { com.mlls.music.data.remote.PodcastClient(http) }
+    val tagEditor = com.mlls.music.desktop.library.TagEditor()
+    val musicBrainz by lazy { com.mlls.music.data.remote.MusicBrainzClient(http) }
     private val acoustIdKey = settingsStore.acoustIdKey.stateIn(scope, SharingStarted.Eagerly, "")
-    val acoustId by lazy { com.aurora.music.data.remote.AcoustIdClient(apiKeyProvider = { acoustIdKey.value }, base = http) }
+    val acoustId by lazy { com.mlls.music.data.remote.AcoustIdClient(apiKeyProvider = { acoustIdKey.value }, base = http) }
     private val localStore = LocalStore(paths.roaming)
-    val listeningLevels = com.aurora.music.data.listening.ListeningLevelStore(java.io.File(paths.local, "listening_levels.json"), settingsStore.processingRoutes)
+    val listeningLevels = com.mlls.music.data.listening.ListeningLevelStore(java.io.File(paths.local, "listening_levels.json"), settingsStore.processingRoutes)
     val backupManager = BackupManager(settingsStore, localStore, playHistory, paths.roaming, paths.cache, listeningLevels)
 
     val folderLibrary = FolderLibrary(paths.library, folders = { desktopSettings.musicFolders.first() }, fileUri = ::desktopFileUri,
@@ -131,22 +131,22 @@ class DesktopContainer(
     val authenticator = AccountAuthenticator(clientInfo)
 
     // streaming services sign in through the embedded browser; their logins stay encrypted on this pc
-    val youtubeMusicCredentials = com.aurora.music.desktop.platform.WebCredentials.youtubeMusic(paths.local)
-    val spotifyCredentials = com.aurora.music.desktop.platform.WebCredentials.spotify(paths.local)
-    val soundcloudCredentials = com.aurora.music.desktop.platform.WebCredentials.soundcloud(paths.local)
-    val appleMusicCredentials = com.aurora.music.desktop.platform.WebCredentials.appleMusic(paths.local)
-    val soundcloudWriter = com.aurora.music.desktop.web.SoundCloudWebWriter()
-    private val soundcloudPendingLikes = com.aurora.music.data.SoundCloudPendingLikes(paths.local)
-    val guestLikes = com.aurora.music.data.GuestLikes(paths.local)
-    val spotifyWeb = com.aurora.music.desktop.web.SpotifyWebBridge(java.io.File(paths.local, "web"))
-    val trackChoices = com.aurora.music.data.TrackChoices(paths.local)
-    val youtubeResolver by lazy { com.aurora.music.desktop.youtube.YoutubeResolver(http) { trackChoices.matchFor(it)?.videoId } }
+    val youtubeMusicCredentials = com.mlls.music.desktop.platform.WebCredentials.youtubeMusic(paths.local)
+    val spotifyCredentials = com.mlls.music.desktop.platform.WebCredentials.spotify(paths.local)
+    val soundcloudCredentials = com.mlls.music.desktop.platform.WebCredentials.soundcloud(paths.local)
+    val appleMusicCredentials = com.mlls.music.desktop.platform.WebCredentials.appleMusic(paths.local)
+    val soundcloudWriter = com.mlls.music.desktop.web.SoundCloudWebWriter()
+    private val soundcloudPendingLikes = com.mlls.music.data.SoundCloudPendingLikes(paths.local)
+    val guestLikes = com.mlls.music.data.GuestLikes(paths.local)
+    val spotifyWeb = com.mlls.music.desktop.web.SpotifyWebBridge(java.io.File(paths.local, "web"))
+    val trackChoices = com.mlls.music.data.TrackChoices(paths.local)
+    val youtubeResolver by lazy { com.mlls.music.desktop.youtube.YoutubeResolver(http) { trackChoices.matchFor(it)?.videoId } }
 
     init {
-        com.aurora.music.desktop.web.Chromium.configure(java.io.File(paths.local, "chromium"))
+        com.mlls.music.desktop.web.Chromium.configure(java.io.File(paths.local, "chromium"))
     }
 
-    suspend fun verifySoundCloud(session: Session): Boolean = (backends.build(session) as? com.aurora.music.data.SoundCloudBackend)?.verify() == true
+    suspend fun verifySoundCloud(session: Session): Boolean = (backends.build(session) as? com.mlls.music.data.SoundCloudBackend)?.verify() == true
 
     // adds the songs liked while signed out to the account that took the guest's place
     suspend fun acceptsGuestLikes(session: Session): Boolean = runCatching { backends.build(session)?.acceptsLikes() == true }.getOrDefault(false)
@@ -154,24 +154,24 @@ class DesktopContainer(
     suspend fun moveGuestLikes(session: Session): Int {
         val moved = backends.build(session)?.let { guestLikes.moveTo(it) } ?: 0
         // soundcloud holds every like behind its bot check until it is passed, so the check opens now rather than leaving them queued
-        if (moved > 0 && session.type == com.aurora.music.data.ServerType.SOUNDCLOUD) verifySoundCloud(session)
+        if (moved > 0 && session.type == com.mlls.music.data.ServerType.SOUNDCLOUD) verifySoundCloud(session)
         return moved
     }
     // followed artists, on each service where it can keep them; the local player pulls them with likes
     val follows by lazy {
-        com.aurora.music.data.Follows(CoroutineScope(SupervisorJob(scope.coroutineContext.job) + Dispatchers.Main.immediate), repository,
+        com.mlls.music.data.Follows(CoroutineScope(SupervisorJob(scope.coroutineContext.job) + Dispatchers.Main.immediate), repository,
             settingsStore.followedArtists) { a, on -> settingsStore.setArtistFollowed(a, on) }
     }
     // follows aurora kept for an account move to it once its service can keep them
     suspend fun keepsFollows(session: Session): Boolean = runCatching { backends.build(session)?.followsOnServer("") == true }.getOrDefault(false)
-    suspend fun moveFollows(session: Session, waiting: List<com.aurora.music.data.FollowedArtist>): Int =
-        backends.build(session)?.let { target -> com.aurora.music.data.moveFollows(target, waiting) { settingsStore.setArtistFollowed(it, false) } } ?: 0
+    suspend fun moveFollows(session: Session, waiting: List<com.mlls.music.data.FollowedArtist>): Int =
+        backends.build(session)?.let { target -> com.mlls.music.data.moveFollows(target, waiting) { settingsStore.setArtistFollowed(it, false) } } ?: 0
 
     // likes the account took but its service hasn't accepted yet
-    fun guestLikesHeld(session: Session): Int = if (session.type == com.aurora.music.data.ServerType.SOUNDCLOUD) soundCloudWaiting(session) else 0
+    fun guestLikesHeld(session: Session): Int = if (session.type == com.mlls.music.data.ServerType.SOUNDCLOUD) soundCloudWaiting(session) else 0
     fun soundCloudWaiting(session: Session): Int = soundcloudPendingLikes.waiting(session.userId)
 
-    val playlistImporter by lazy { com.aurora.music.data.PlaylistImporter(repository, com.aurora.music.data.PlaylistLinks(http), backends::catalogue) }
+    val playlistImporter by lazy { com.mlls.music.data.PlaylistImporter(repository, com.mlls.music.data.PlaylistLinks(http), backends::catalogue) }
 
     // soundcloud previews and drm-only tracks play from a youtube match instead
     fun resolveSoundCloud(song: Song): String? {
@@ -181,37 +181,37 @@ class DesktopContainer(
         return youtubeResolver.resolveSentinel("aurora-yt://sc$id?q=$query&dur=${song.durationSec}")
     }
 
-    private suspend fun soundcloudSource() = backend as? com.aurora.music.data.SoundCloudBackend
-        ?: backends.catalogue(ServerType.SOUNDCLOUD) as? com.aurora.music.data.SoundCloudBackend
+    private suspend fun soundcloudSource() = backend as? com.mlls.music.data.SoundCloudBackend
+        ?: backends.catalogue(ServerType.SOUNDCLOUD) as? com.mlls.music.data.SoundCloudBackend
     private val preferSoundCloud = settingsStore.playbackPrefs.map { it.preferSoundCloud }.stateIn(scope, SharingStarted.Eagerly, false)
     private val soundcloudStandIn by lazy {
-        com.aurora.music.data.SoundCloudStandIn(::soundcloudSource, relaxed = { catalogueMatch.value.relaxed }, preferred = { preferSoundCloud.value })
+        com.mlls.music.data.SoundCloudStandIn(::soundcloudSource, relaxed = { catalogueMatch.value.relaxed }, preferred = { preferSoundCloud.value })
     }
 
-    private val audioCacheDelegate = lazy { com.aurora.music.desktop.audio.AudioCache(java.io.File(paths.cache, "audio-streams"), http, settingsStore, offline = { offlineFlag }) }
+    private val audioCacheDelegate = lazy { com.mlls.music.desktop.audio.AudioCache(java.io.File(paths.cache, "audio-streams"), http, settingsStore, offline = { offlineFlag }) }
     val audioCache by audioCacheDelegate
 
     val pinnedPlayback: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
-    val streamResolver = com.aurora.music.desktop.audio.StreamResolver { song ->
-        (if (song.id in pinnedPlayback) null else localCopy(song))?.let { com.aurora.music.desktop.audio.StreamResolver.Default.resolve(it) }
+    val streamResolver = com.mlls.music.desktop.audio.StreamResolver { song ->
+        (if (song.id in pinnedPlayback) null else localCopy(song))?.let { com.mlls.music.desktop.audio.StreamResolver.Default.resolve(it) }
             ?: audioCache.resolve(song) { resolveUpstream(song) }
     }
 
     // a song's audio for offline work like analysis or comparison: the cached file when there is one, never filling the cache
-    fun sourceFor(song: Song): com.aurora.music.desktop.audio.ResolvedStream = audioCache.local(song) ?: resolveUpstream(song)
+    fun sourceFor(song: Song): com.mlls.music.desktop.audio.ResolvedStream = audioCache.local(song) ?: resolveUpstream(song)
 
-    private fun resolveUpstream(song: Song): com.aurora.music.desktop.audio.ResolvedStream {
+    private fun resolveUpstream(song: Song): com.mlls.music.desktop.audio.ResolvedStream {
         val url = song.streamUrl.trim()
         return when {
             url.startsWith("aurora-yt:") -> runBlocking {
                 soundcloudStandIn.play(song, { youtubeResolver.resolveSentinel(url)
-                    ?.let { com.aurora.music.desktop.audio.ResolvedStream(it, userAgent = com.aurora.music.desktop.youtube.YoutubeResolver.USER_AGENT) } }
-                ) { com.aurora.music.desktop.audio.ResolvedStream(it) }
+                    ?.let { com.mlls.music.desktop.audio.ResolvedStream(it, userAgent = com.mlls.music.desktop.youtube.YoutubeResolver.USER_AGENT) } }
+                ) { com.mlls.music.desktop.audio.ResolvedStream(it) }
             } ?: throw java.io.IOException(appString(R.string.stand_in_skipped, song.title))
-            url.startsWith("aurora-sc:") -> resolveSoundCloud(song)?.let { com.aurora.music.desktop.audio.ResolvedStream(it) }
+            url.startsWith("aurora-sc:") -> resolveSoundCloud(song)?.let { com.mlls.music.desktop.audio.ResolvedStream(it) }
                 ?: throw java.io.IOException("SoundCloud could not play ${song.title}")
-            else -> com.aurora.music.desktop.audio.StreamResolver.Default.resolve(song)
+            else -> com.mlls.music.desktop.audio.StreamResolver.Default.resolve(song)
         }
     }
 
@@ -227,9 +227,9 @@ class DesktopContainer(
     @Volatile private var offlineFlag: Boolean = false
     private val lrclibEnabled = settingsStore.lrclibEnabled.stateIn(scope, SharingStarted.Eagerly, true)
     private val smartPlaylists = settingsStore.smartPlaylists.stateIn(scope, SharingStarted.Eagerly, emptyList())
-    val hiddenSongs: StateFlow<com.aurora.music.data.HiddenSongs> = kotlinx.coroutines.flow.combine(settingsStore.hiddenSongs, settingsStore.blockedArtists, settingsStore.artistSeparators) { songs, artists, separators ->
-        com.aurora.music.data.HiddenSongs(songs, artists, separators) }
-        .stateIn(scope, SharingStarted.Eagerly, com.aurora.music.data.HiddenSongs.NONE)
+    val hiddenSongs: StateFlow<com.mlls.music.data.HiddenSongs> = kotlinx.coroutines.flow.combine(settingsStore.hiddenSongs, settingsStore.blockedArtists, settingsStore.artistSeparators) { songs, artists, separators ->
+        com.mlls.music.data.HiddenSongs(songs, artists, separators) }
+        .stateIn(scope, SharingStarted.Eagerly, com.mlls.music.data.HiddenSongs.NONE)
     private val localMergeSession = AccountAuthenticator.LOCAL_SESSION
 
     @Volatile
@@ -254,7 +254,7 @@ class DesktopContainer(
         copyCached = { uri, file, progress -> audioCache.copyTo(uri, file, progress) },
     )
 
-    private val catalogueMatch = settingsStore.catalogueMatch.stateIn(scope, SharingStarted.Eagerly, com.aurora.music.data.CatalogueMatchPrefs())
+    private val catalogueMatch = settingsStore.catalogueMatch.stateIn(scope, SharingStarted.Eagerly, com.mlls.music.data.CatalogueMatchPrefs())
 
     private val sourceLocalizer = SourceLocalizer(localMergeSession, downloadManager,
         preferLocal = { preferLocalSources }, priority = { sourcePriority.value },
@@ -275,61 +275,61 @@ class DesktopContainer(
     val listenBrainz = ListenBrainzScrobbler(settingsStore, scope)
 
     val visualizer = VisualizerController(scope)
-    val placesStore = com.aurora.music.desktop.platform.PlacesStore(paths.local)
-    val sonicStore = com.aurora.music.data.SonicStore(paths.local)
-    val autoEqController = com.aurora.music.data.AutoEqController(settingsStore, scope)
+    val placesStore = com.mlls.music.desktop.platform.PlacesStore(paths.local)
+    val sonicStore = com.mlls.music.data.SonicStore(paths.local)
+    val autoEqController = com.mlls.music.data.AutoEqController(settingsStore, scope)
     val mixAnalyzer by lazy {
-        com.aurora.music.mix.MixAnalyzer(paths.local, ::sourceFor) { account, id, vector -> sonicStore.put(id, vector, account) }
+        com.mlls.music.mix.MixAnalyzer(paths.local, ::sourceFor) { account, id, vector -> sonicStore.put(id, vector, account) }
     }
-    val mixController = com.aurora.music.mix.MixController()
-    val animatedCovers = com.aurora.music.data.AnimatedCovers(settingsStore, scope)
+    val mixController = com.mlls.music.mix.MixController()
+    val animatedCovers = com.mlls.music.data.AnimatedCovers(settingsStore, scope)
     val youTubeDownloader by lazy {
-        com.aurora.music.desktop.youtube.YouTubeDownloader(youtubeResolver, { settingsStore.youTubeDownloadPrefs.first() }, http,
+        com.mlls.music.desktop.youtube.YouTubeDownloader(youtubeResolver, { settingsStore.youTubeDownloadPrefs.first() }, http,
             java.io.File(paths.cache, "youtube-downloads"), { youTubeDownloadFolder }, onSaved = { saved ->
             val folder = saved.parentFile.canonicalFile
             val folders = desktopSettings.musicFolders.first().map { java.io.File(it).canonicalFile }
             if (folders.none { folder.startsWith(it) }) desktopSettings.addMusicFolder(folder.path) else folderLibrary.refresh()
         })
     }
-    val storage by lazy { com.aurora.music.data.StorageInventory(this) }
+    val storage by lazy { com.mlls.music.data.StorageInventory(this) }
     val youTubeDownloadFolder: java.io.File get() = java.io.File(System.getProperty("user.home"), "Music${java.io.File.separator}Aurora")
-    val appUpdater by lazy { com.aurora.music.desktop.updates.DesktopUpdater(http, java.io.File(paths.cache, "updates"),
-        com.aurora.music.desktop.platform.BuildInfo.VERSION_NAME, com.aurora.music.desktop.platform.HostPlatform.isWindows) }
-    val companionVideo by lazy { com.aurora.music.desktop.video.CompanionVideo(youtubeResolver, { repository.canvasUrl(it) }, ::sourceFor,
+    val appUpdater by lazy { com.mlls.music.desktop.updates.DesktopUpdater(http, java.io.File(paths.cache, "updates"),
+        com.mlls.music.desktop.platform.BuildInfo.VERSION_NAME, com.mlls.music.desktop.platform.HostPlatform.isWindows) }
+    val companionVideo by lazy { com.mlls.music.desktop.video.CompanionVideo(youtubeResolver, { repository.canvasUrl(it) }, ::sourceFor,
         http, java.io.File(paths.cache, "canvas")) }
-    val mixStore = com.aurora.music.mix.MixStore(paths.local)
-    val stemSeparator by lazy { com.aurora.music.mix.StemSeparator(paths.local, paths.cache, ::sourceFor) }
-    val mixService by lazy { com.aurora.music.desktop.audio.mix.MixService(mixController, settingsStore, { song -> if (song.streamUrl.startsWith("file:")) com.aurora.music.desktop.audio.ResolvedStream(song.streamUrl) else streamResolver.resolve(song) }, scope) }
+    val mixStore = com.mlls.music.mix.MixStore(paths.local)
+    val stemSeparator by lazy { com.mlls.music.mix.StemSeparator(paths.local, paths.cache, ::sourceFor) }
+    val mixService by lazy { com.mlls.music.desktop.audio.mix.MixService(mixController, settingsStore, { song -> if (song.streamUrl.startsWith("file:")) com.mlls.music.desktop.audio.ResolvedStream(song.streamUrl) else streamResolver.resolve(song) }, scope) }
     val sonicEngine by lazy {
-        com.aurora.music.data.SonicEngine(sonicStore, { repository.allLibrarySongs(cap = Int.MAX_VALUE) },
+        com.mlls.music.data.SonicEngine(sonicStore, { repository.allLibrarySongs(cap = Int.MAX_VALUE) },
             { settingsStore.session.first()?.accountKey().orEmpty() }, mixAnalyzer, libraryKey = { offline.value to libraryReload.value })
     }
-    val aiDjModels by lazy { com.aurora.music.ai.DjModelStore(java.io.File(paths.local, "ai-dj-model"), http) }
-    private val aiDjLlm by lazy { com.aurora.music.ai.LocalLlm({ aiDjModels.model() }, (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 8)) }
-    val aiDjMemory by lazy { com.aurora.music.ai.DjMemory(java.io.File(paths.local, "ai-dj-memory.json")) }
+    val aiDjModels by lazy { com.mlls.music.ai.DjModelStore(java.io.File(paths.local, "ai-dj-model"), http) }
+    private val aiDjLlm by lazy { com.mlls.music.ai.LocalLlm({ aiDjModels.model() }, (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 8)) }
+    val aiDjMemory by lazy { com.mlls.music.ai.DjMemory(java.io.File(paths.local, "ai-dj-memory.json")) }
     private val aiDjDelegate = lazy {
-        com.aurora.music.ai.DjEngine(repository, playHistory, aiDjLlm, { aiDjModels.state.value == com.aurora.music.ai.DjModelState.Ready },
+        com.mlls.music.ai.DjEngine(repository, playHistory, aiDjLlm, { aiDjModels.state.value == com.mlls.music.ai.DjModelState.Ready },
             { sonicStore.snapshot() }, { seed, count, pool -> if (sonicStore.get(seed.id) != null) sonicEngine.buildRadio(seed, count, pool) else emptyList() }, aiDjMemory)
     }
     val aiDj by aiDjDelegate
     fun downloadAiDjModel() = aiDjModels.download()
     suspend fun deleteAiDjModel() = aiDjModels.delete { aiDjLlm.release() }
-    val aiDjVoiceModels by lazy { com.aurora.music.ai.DjModelStore(java.io.File(paths.local, "ai-dj-voice"), http, com.aurora.music.ai.DjModelStore.WHISPER) }
-    private val aiDjWhisper by lazy { com.aurora.music.ai.LocalWhisper({ aiDjVoiceModels.model() }, (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 8)) }
-    val aiDjSpeakerModels by lazy { com.aurora.music.ai.DjModelStore(java.io.File(paths.local, "ai-dj-speaker"), http, com.aurora.music.ai.DjModelStore.SPEAKER) }
-    private val aiDjSpeaker by lazy { com.aurora.music.ai.DjSpeaker({ aiDjSpeakerModels.model() }, (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 8)) }
-    val aiDjVoice by lazy { com.aurora.music.desktop.platform.DesktopDjVoice(paths.cache, aiDjSpeaker) { settingsStore.aiDjSpoken.first() } }
+    val aiDjVoiceModels by lazy { com.mlls.music.ai.DjModelStore(java.io.File(paths.local, "ai-dj-voice"), http, com.mlls.music.ai.DjModelStore.WHISPER) }
+    private val aiDjWhisper by lazy { com.mlls.music.ai.LocalWhisper({ aiDjVoiceModels.model() }, (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 8)) }
+    val aiDjSpeakerModels by lazy { com.mlls.music.ai.DjModelStore(java.io.File(paths.local, "ai-dj-speaker"), http, com.mlls.music.ai.DjModelStore.SPEAKER) }
+    private val aiDjSpeaker by lazy { com.mlls.music.ai.DjSpeaker({ aiDjSpeakerModels.model() }, (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 8)) }
+    val aiDjVoice by lazy { com.mlls.music.desktop.platform.DesktopDjVoice(paths.cache, aiDjSpeaker) { settingsStore.aiDjSpoken.first() } }
     fun downloadAiDjSpeakerModel() = aiDjSpeakerModels.download()
     suspend fun deleteAiDjSpeakerModel() = aiDjSpeakerModels.delete { aiDjSpeaker.release() }
     val aiDjEars by lazy {
-        com.aurora.music.ai.WhisperEars(com.aurora.music.desktop.platform.DesktopDjMic(), aiDjWhisper) { com.aurora.music.localization.AppStrings.locale.language }
+        com.mlls.music.ai.WhisperEars(com.mlls.music.desktop.platform.DesktopDjMic(), aiDjWhisper) { com.mlls.music.localization.AppStrings.locale.language }
     }
     fun downloadAiDjVoiceModel() = aiDjVoiceModels.download()
     suspend fun deleteAiDjVoiceModel() = aiDjVoiceModels.delete { aiDjWhisper.release() }
-    val mapTiles by lazy { com.aurora.music.ui.components.MapTiles(java.io.File(paths.cache, "map-tiles"), http) }
+    val mapTiles by lazy { com.mlls.music.ui.components.MapTiles(java.io.File(paths.cache, "map-tiles"), http) }
     // the local discord account, null while the discord app isn't running
     val discordUser = MutableStateFlow<String?>(null)
-    private val discordDelegate = lazy { com.aurora.music.data.DiscordRpc(settingsStore, scope, discordUser) { url -> com.aurora.music.desktop.player.artworkBytes(url, http, artworkRepository) } }
+    private val discordDelegate = lazy { com.mlls.music.data.DiscordRpc(settingsStore, scope, discordUser) { url -> com.mlls.music.desktop.player.artworkBytes(url, http, artworkRepository) } }
     val discord by discordDelegate
 
     val lyricsRepository by lazy {
@@ -346,7 +346,7 @@ class DesktopContainer(
         ArtworkRepository(paths.artwork, ::openDesktopUri, SkiaArtworkImages,
             offline = { offlineToggle }, enabled = { settingsStore.artworkLookupEnabled.first() },
             separators = { settingsStore.artistSeparators.first() },
-            client = com.aurora.music.data.artwork.CoverArtClient(artworkHttp), http = artworkHttp)
+            client = com.mlls.music.data.artwork.CoverArtClient(artworkHttp), http = artworkHttp)
     }
     // keeps the startup trim, the storage page reads its total once
     init { scope.launch(Dispatchers.IO) { artworkRepository } }
@@ -371,23 +371,23 @@ class DesktopContainer(
     )
 
     val madeForYou by lazy {
-        com.aurora.music.foryou.MadeForYou(repository, playHistory, java.io.File(paths.local, "made-for-you.json"),
-            { currentAccountKey() }, settingsStore.uiPrefs.map { com.aurora.music.foryou.mixKinds(it.hiddenHomeSections) },
+        com.mlls.music.foryou.MadeForYou(repository, playHistory, java.io.File(paths.local, "made-for-you.json"),
+            { currentAccountKey() }, settingsStore.uiPrefs.map { com.mlls.music.foryou.mixKinds(it.hiddenHomeSections) },
             settingsStore.mixSnapshots, { id, playlist -> settingsStore.setMixLiked(id, playlist) }, { settingsStore.keepMixLikes(it) },
             { it.mixName() }, { sonicStore.snapshot() }, ::detailedSkips)
     }
 
     val historyImporter by lazy {
-        com.aurora.music.data.HistoryImporter(playHistory, repository, { listeningDetails }, { settingsStore.insightsPrefs.first().enabled }, { madeForYou.invalidate() })
+        com.mlls.music.data.HistoryImporter(playHistory, repository, { listeningDetails }, { settingsStore.insightsPrefs.first().enabled }, { madeForYou.invalidate() })
     }
 
     private suspend fun detailedSkips(since: Long): Map<String, Int> {
         if (!settingsStore.insightsPrefs.first().enabled) return emptyMap()
-        return listeningDetails.plays(since, System.currentTimeMillis()).filter { it.ending == com.aurora.music.data.PlayEnding.SKIPPED }
-            .groupingBy { com.aurora.music.foryou.mixTrackKey(it.track.artist, it.track.title) }.eachCount()
+        return listeningDetails.plays(since, System.currentTimeMillis()).filter { it.ending == com.mlls.music.data.PlayEnding.SKIPPED }
+            .groupingBy { com.mlls.music.foryou.mixTrackKey(it.track.artist, it.track.title) }.eachCount()
     }
 
-    private val likeAccounts = com.aurora.music.data.LikeAccounts { if (AccountAuthenticator.supports(it)) backends.build(it) else null }
+    private val likeAccounts = com.mlls.music.data.LikeAccounts { if (AccountAuthenticator.supports(it)) backends.build(it) else null }
 
     private val sessions: SessionCoordinator = SessionCoordinator(settingsStore, settingsStore, scope, backends::buildActive,
         backend = { backend }, setBackend = { backend = it }, rememberRestored = ::rememberSession, rememberApplied = ::rememberSession,
@@ -429,7 +429,7 @@ class DesktopContainer(
     init {
         scope.launch { offline.drop(1).collect { madeForYou.recheck() } }
         scope.launch { madeForYou.warm() }
-        scope.launch { runCatching { com.aurora.music.data.moveStationLikes(localStore, settingsStore, radioBrowser::byUuids) } }
+        scope.launch { runCatching { com.mlls.music.data.moveStationLikes(localStore, settingsStore, radioBrowser::byUuids) } }
     }
 
     init {
@@ -485,10 +485,10 @@ class DesktopContainer(
             ServerType.YOUTUBE_MUSIC -> if (!session.isGuest) youtubeMusicCredentials.remove(session.token)
             ServerType.SOUNDCLOUD -> { backends.forgetSoundCloud(session.token); if (!session.isGuest) soundcloudCredentials.remove(session.token) }
             ServerType.APPLE_MUSIC -> if (!session.isGuest) appleMusicCredentials.remove(session.token)
-            ServerType.SPOTIFY -> if (session.salt == com.aurora.music.data.SpotifyWebBackend.WEB_PLAYER) {
+            ServerType.SPOTIFY -> if (session.salt == com.mlls.music.data.SpotifyWebBackend.WEB_PLAYER) {
                 spotifyCredentials.remove(session.token)
                 spotifyWeb.reset()
-                runCatching { com.aurora.music.desktop.web.SpotifyWebPlayer.clearCookies() }
+                runCatching { com.mlls.music.desktop.web.SpotifyWebPlayer.clearCookies() }
             }
             else -> Unit
         }

@@ -1,7 +1,7 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.animation.core.animateDpAsState
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.ui.theme.paperClip
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -45,11 +45,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurora.music.R
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.layout.TabletMetrics
+import com.mlls.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.layout.TabletMetrics
 import java.awt.Cursor
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.ui.theme.themedCorner
 
 @Stable
 class PaneWidth internal constructor(saved: Float?) {

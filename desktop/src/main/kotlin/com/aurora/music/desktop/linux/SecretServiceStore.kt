@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.linux
+package com.mlls.music.desktop.linux
 
-import com.aurora.music.desktop.platform.SecretStore
+import com.mlls.music.desktop.platform.SecretStore
 import org.freedesktop.dbus.DBusPath
 import org.freedesktop.dbus.connections.impl.DBusConnection
 import org.freedesktop.dbus.types.Variant
@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit
 class SecretServiceStore(
     private val connection: () -> DBusConnection? = SessionBus::connection,
     private val label: String = "Aurora settings key",
-    private val attributes: Map<String, String> = mapOf("application" to "com.aurora.music", "purpose" to "settings-key"),
+    private val attributes: Map<String, String> = mapOf("application" to "com.mlls.music", "purpose" to "settings-key"),
     private val promptTimeoutMs: Long = 60_000,
 ) : SecretStore {
     override fun read(): ByteArray? {

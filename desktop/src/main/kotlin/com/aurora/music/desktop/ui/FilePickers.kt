@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.ui
+package com.mlls.music.desktop.ui
 
 import java.awt.FileDialog
 import java.awt.Frame

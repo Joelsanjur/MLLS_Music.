@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.model.Song
+import com.mlls.music.model.Song
 import org.junit.Assert.*
 import org.junit.Test
 import kotlin.random.Random

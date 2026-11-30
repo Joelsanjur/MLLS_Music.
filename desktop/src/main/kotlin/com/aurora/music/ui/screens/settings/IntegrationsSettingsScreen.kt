@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.ui.theme.paperClip
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.ui.theme.paperClip
+import com.mlls.music.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -18,7 +18,7 @@ import androidx.compose.material.icons.outlined.Animation
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.*
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
@@ -28,9 +28,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.*
-import com.aurora.music.data.remote.LastfmException
-import com.aurora.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.*
+import com.mlls.music.data.remote.LastfmException
+import com.mlls.music.desktop.ui.LocalDesktopContainer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -115,8 +115,8 @@ private fun AnimatedCoverSettings() {
             }
             SettingsRowDivider()
             SettingsNavRow(Icons.Outlined.FolderOpen, appString(R.string.animated_covers_folder),
-                value = if (config.folder.isBlank()) appString(R.string.animated_covers_folder_none) else com.aurora.music.data.AnimatedCovers.label(config.folder)) {
-                val folder = com.aurora.music.desktop.ui.FilePickers.pickFolder(pickTitle, config.folder.takeIf { it.isNotBlank() }?.let { java.io.File(it) })
+                value = if (config.folder.isBlank()) appString(R.string.animated_covers_folder_none) else com.mlls.music.data.AnimatedCovers.label(config.folder)) {
+                val folder = com.mlls.music.desktop.ui.FilePickers.pickFolder(pickTitle, config.folder.takeIf { it.isNotBlank() }?.let { java.io.File(it) })
                 if (folder != null) scope.launch { covers.setFolder(folder) }
             }
             SettingsRowDivider()
@@ -124,7 +124,7 @@ private fun AnimatedCoverSettings() {
                 Text(appString(R.string.animated_covers_help), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 SettingsReveal(config.folder.isNotBlank()) {
-                    com.aurora.music.ui.theme.TextButton(onClick = { scope.launch { covers.setFolder(null) } }, modifier = Modifier.pointerHoverIcon(PointerIcon.Hand)) {
+                    com.mlls.music.ui.theme.TextButton(onClick = { scope.launch { covers.setFolder(null) } }, modifier = Modifier.pointerHoverIcon(PointerIcon.Hand)) {
                         Text(appString(R.string.animated_covers_remove))
                     }
                 }
@@ -430,7 +430,7 @@ fun DiscordIntegrationScreen(contentPadding: PaddingValues, onBack: () -> Unit, 
 @Composable
 private fun DiscordPreview(acct: DiscordAccount) {
     val activity = when (acct.activityName) { "artist" -> appString(R.string.text_listening_to_aurora_24a92c); "song" -> appString(R.string.text_listening_to_midnight_drive_35328b); else -> appString(R.string.text_aurora_eeee9b) }
-    Surface(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(com.aurora.music.ui.theme.themedCorner(18.dp)))) {
+    Surface(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(com.mlls.music.ui.theme.themedCorner(18.dp)))) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(42.dp).paperClip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = .18f)), contentAlignment = Alignment.Center) { Icon(Icons.Filled.Forum, null, tint = MaterialTheme.colorScheme.primary) }
@@ -458,7 +458,7 @@ private fun DiscordPreview(acct: DiscordAccount) {
 private fun ArtistRuleDialog(initial: ScrobbleArtistRule?, onDismiss: () -> Unit, onSave: (ScrobbleArtistRule) -> Unit, onDelete: (() -> Unit)?) {
     var source by remember(initial) { mutableStateOf(initial?.sourceArtist.orEmpty()) }
     var replacement by remember(initial) { mutableStateOf(initial?.replacementArtist.orEmpty()) }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = onDismiss,
         title = { Text(if (initial == null) appString(R.string.text_add_artist_replacement_1379e2) else appString(R.string.text_edit_artist_replacement_2b228e),
             maxLines = 2, overflow = TextOverflow.Ellipsis) },

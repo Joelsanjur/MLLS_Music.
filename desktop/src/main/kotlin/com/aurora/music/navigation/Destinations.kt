@@ -1,7 +1,7 @@
-package com.aurora.music.navigation
+package com.mlls.music.navigation
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import java.net.URLEncoder
 

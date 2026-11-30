@@ -4,9 +4,9 @@
     <string name="apple_music_connect_title">"Collega Apple Music"</string>
     <string name="apple_music_connect_subtitle">"Sfoglia il catalogo e le classifiche di Apple Music. I brani vengono riprodotti tramite YouTube."</string>
     <string name="apple_music_sign_in">"Accedi ad Apple Music"</string>
-    <string name="apple_music_sign_in_hint">"Accedi sulla pagina di Apple Music. Aurora si collega appena hai effettuato l\'accesso."</string>
+    <string name="apple_music_sign_in_hint">"Accedi sulla pagina di Apple Music. MLLS Music si collega appena hai effettuato l\'accesso."</string>
     <string name="apple_music_waiting">"Accedi con il tuo ID Apple per continuare."</string>
-    <string name="apple_music_details">"Aurora usa l\'interfaccia web non ufficiale di Apple Music e conserva il tuo accesso cifrato su questo dispositivo. I brani vengono riprodotti tramite YouTube, non con gli stream di Apple."</string>
+    <string name="apple_music_details">"MLLS Music usa l\'interfaccia web non ufficiale di Apple Music e conserva il tuo accesso cifrato su questo dispositivo. I brani vengono riprodotti tramite YouTube, non con gli stream di Apple."</string>
     <string name="apple_music_connect_failed">"Impossibile collegare Apple Music. Riprova."</string>
     <string name="merge_apple_lyrics">"Testi di Apple Music"</string>
     <string name="merge_apple_lyrics_summary">"I testi sincronizzati parola per parola di Apple Music per i brani di qualsiasi fonte. Richiede un abbonamento ad Apple Music."</string>

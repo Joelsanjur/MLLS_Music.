@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"AI DJ"</string>
     <string name="ai_dj_card_hint">"मूड बताइए, प्लेलिस्ट पाइए"</string>
-    <string name="ai_dj_intro">"कोई मूड, पल या सेट बताइए। Aurora आपकी लाइब्रेरी और स्रोतों से असली ट्रैक चुनता है।"</string>
+    <string name="ai_dj_intro">"कोई मूड, पल या सेट बताइए। MLLS Music आपकी लाइब्रेरी और स्रोतों से असली ट्रैक चुनता है।"</string>
     <string name="ai_dj_hint">"देर रात का शांत सेट, बिना वोकल, अंत में एनर्जी बढ़े"</string>
     <string name="ai_dj_example_night">"देर रात का शांत सेट, बिना वोकल"</string>
     <string name="ai_dj_example_party">"एक घंटे की जोशीली 90s पार्टी"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"बोलने के लिए प्लेयर में AI बटन दबाए रखें।"</string>
     <string name="ai_dj_voice_model">"वॉइस इनपुट मॉडल"</string>
     <string name="ai_dj_voice_missing">"DJ से बात करने के लिए वैकल्पिक %1$s डाउनलोड (Whisper base, MIT)। इसी डिवाइस पर चलता है। केवल Wi-Fi।"</string>
-    <string name="ai_dj_mic_denied">"आपका अनुरोध सुनने के लिए Aurora को माइक्रोफ़ोन चाहिए।"</string>
+    <string name="ai_dj_mic_denied">"आपका अनुरोध सुनने के लिए MLLS Music को माइक्रोफ़ोन चाहिए।"</string>
     <string name="ai_dj_control">"AI DJ नियंत्रण। लिखने के लिए दबाएँ, बोलने के लिए दबाए रखें।"</string>
     <string name="ai_dj_speaker_model">"DJ की स्वाभाविक आवाज़"</string>
     <string name="ai_dj_speaker_missing">"वैकल्पिक %1$s डाउनलोड (Supertonic 3): सिस्टम आवाज़ की जगह DJ को स्वाभाविक आवाज़ देता है। इसी डिवाइस पर चलता है। केवल Wi-Fi।"</string>

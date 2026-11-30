@@ -1,4 +1,4 @@
-package com.aurora.music.ui.search
+package com.mlls.music.ui.search
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,18 +8,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerButton
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.PageLayout
-import com.aurora.music.data.SearchResults
-import com.aurora.music.data.SearchSourceChoice
-import com.aurora.music.data.ThemeMode
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.ui.components.SongRow
-import com.aurora.music.ui.home.BrowseScene
-import com.aurora.music.ui.home.Sample
-import com.aurora.music.ui.screens.search.SearchScreen
-import com.aurora.music.ui.testing.differsFrom
-import com.aurora.music.ui.testing.distinctColors
-import com.aurora.music.viewmodel.SearchUiState
+import com.mlls.music.data.PageLayout
+import com.mlls.music.data.SearchResults
+import com.mlls.music.data.SearchSourceChoice
+import com.mlls.music.data.ThemeMode
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.ui.components.SongRow
+import com.mlls.music.ui.home.BrowseScene
+import com.mlls.music.ui.home.Sample
+import com.mlls.music.ui.screens.search.SearchScreen
+import com.mlls.music.ui.testing.differsFrom
+import com.mlls.music.ui.testing.distinctColors
+import com.mlls.music.viewmodel.SearchUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -122,7 +122,7 @@ class SearchScreenTest {
         // every catalogue has its own icon in the source picker, in paper's square tiles too
         val everySource = sources + listOf(SearchSourceChoice("spotify", "Spotify"), SearchSourceChoice("soundcloud", "SoundCloud"))
         search("search-sources-paper", SearchUiState(query = "night", results = results, sources = everySource, selectedSource = "soundcloud"),
-            prefs = UiPrefs(themeStyle = com.aurora.music.data.ThemeStyle.PAPER)).use { assertTrue(it.shot().distinctColors(6) > 20) }
+            prefs = UiPrefs(themeStyle = com.mlls.music.data.ThemeStyle.PAPER)).use { assertTrue(it.shot().distinctColors(6) > 20) }
         search("search-recents", SearchUiState(), recents = listOf("lunar tide", "neon hours", "paper planes")).use { it.shot() }
         search("search-empty", SearchUiState(query = "zzz")).use { assertTrue(it.shot().distinctColors(6) > 5) }
         search("search-loading", SearchUiState(query = "zzz", loading = true)).use { it.shot() }

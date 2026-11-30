@@ -1,9 +1,9 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.data.PlaceZones
-import com.aurora.music.data.Places
-import com.aurora.music.data.persistBackupFileAtomically
-import com.aurora.music.desktop.linux.PortalLocation
+import com.mlls.music.data.PlaceZones
+import com.mlls.music.data.Places
+import com.mlls.music.data.persistBackupFileAtomically
+import com.mlls.music.desktop.linux.PortalLocation
 import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

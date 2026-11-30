@@ -1,4 +1,4 @@
-package com.aurora.music.ui.detail
+package com.mlls.music.ui.detail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -18,16 +18,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.DetailData
-import com.aurora.music.data.ThemeStyle
-import com.aurora.music.navigation.Routes
-import com.aurora.music.ui.components.AmbientBackground
-import com.aurora.music.ui.layout.LocalPageGutter
-import com.aurora.music.ui.layout.PageMetrics
-import com.aurora.music.ui.layout.TabletMetrics
-import com.aurora.music.ui.screens.detail.DetailScreen
-import com.aurora.music.ui.uxaudit.AuditScene
-import com.aurora.music.viewmodel.DetailUiState
+import com.mlls.music.data.DetailData
+import com.mlls.music.data.ThemeStyle
+import com.mlls.music.navigation.Routes
+import com.mlls.music.ui.components.AmbientBackground
+import com.mlls.music.ui.layout.LocalPageGutter
+import com.mlls.music.ui.layout.PageMetrics
+import com.mlls.music.ui.layout.TabletMetrics
+import com.mlls.music.ui.screens.detail.DetailScreen
+import com.mlls.music.ui.uxaudit.AuditScene
+import com.mlls.music.viewmodel.DetailUiState
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Before

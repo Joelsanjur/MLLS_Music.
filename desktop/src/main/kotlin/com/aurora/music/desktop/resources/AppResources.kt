@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.resources
+package com.mlls.music.desktop.resources
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor

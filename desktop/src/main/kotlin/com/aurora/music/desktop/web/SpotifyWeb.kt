@@ -1,8 +1,8 @@
-package com.aurora.music.desktop.web
+package com.mlls.music.desktop.web
 
-import com.aurora.music.data.remote.SpotifyGraphql
-import com.aurora.music.data.remote.SpotifyGraphqlException
-import com.aurora.music.util.AppLog
+import com.mlls.music.data.remote.SpotifyGraphql
+import com.mlls.music.data.remote.SpotifyGraphqlException
+import com.mlls.music.util.AppLog
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser

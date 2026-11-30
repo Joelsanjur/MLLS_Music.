@@ -1,9 +1,9 @@
-package com.aurora.music.ui.theme
+package com.mlls.music.ui.theme
 
 import coil3.PlatformContext
-import com.aurora.music.util.ArtworkPalette
-import com.aurora.music.util.Swatch
-import com.aurora.music.util.artworkPalette
+import com.mlls.music.util.ArtworkPalette
+import com.mlls.music.util.Swatch
+import com.mlls.music.util.artworkPalette
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO

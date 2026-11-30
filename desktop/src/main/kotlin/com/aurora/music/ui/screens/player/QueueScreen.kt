@@ -1,10 +1,10 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
-import com.aurora.music.localization.appPlural
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.localization.appPlural
+import com.mlls.music.ui.theme.paperClip
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -52,7 +52,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -77,15 +77,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurora.music.model.Song
-import com.aurora.music.ui.components.Artwork
-import com.aurora.music.ui.components.Eyebrow
-import com.aurora.music.ui.components.formatTime
+import com.mlls.music.model.Song
+import com.mlls.music.ui.components.Artwork
+import com.mlls.music.ui.components.Eyebrow
+import com.mlls.music.ui.components.formatTime
 import java.awt.Cursor
-import com.aurora.music.util.edgeScrollStep
-import com.aurora.music.util.queueDropTarget
-import com.aurora.music.model.accent
-import com.aurora.music.ui.theme.themedCorner
+import com.mlls.music.util.edgeScrollStep
+import com.mlls.music.util.queueDropTarget
+import com.mlls.music.model.accent
+import com.mlls.music.ui.theme.themedCorner
 
 @Composable
 fun QueueContent(
@@ -144,7 +144,7 @@ fun QueueContent(
                     Text(current.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(current.artist, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                com.aurora.music.ui.components.PlayingBars(accent, Modifier.padding(end = 4.dp).size(22.dp), playing = isPlaying)
+                com.mlls.music.ui.components.PlayingBars(accent, Modifier.padding(end = 4.dp).size(22.dp), playing = isPlaying)
             }
         }
 
@@ -404,7 +404,7 @@ private fun QueueTrackRow(
 @Composable
 private fun SaveQueueDialog(onSave: (String) -> Unit, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf("") }
-    AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = onDismiss,
         title = { Text(appString(R.string.text_save_queue_as_playlist_7f09d8), fontWeight = FontWeight.Bold) },
         text = {

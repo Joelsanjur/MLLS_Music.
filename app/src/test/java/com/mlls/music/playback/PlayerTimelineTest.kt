@@ -1,0 +1,29 @@
+package com.mlls.music.playback
+
+import com.mlls.music.model.Song
+import com.mlls.music.viewmodel.PlayerUiState
+import org.junit.Assert.*
+import org.junit.Test
+
+class PlayerTimelineTest {
+    private val video = Song("video", "Music video", "Artist", "", "", 0)
+
+    @Test fun missingCatalogDurationDoesNotMeanLive() {
+        val state = PlayerUiState(current = video)
+        assertFalse(state.isLive)
+        assertEquals(0, state.durationSec)
+    }
+
+    @Test fun vodUsesDecodedDurationForProgressAndSeeking() {
+        val state = PlayerUiState(current = video, timelineDurationSec = 240)
+        assertFalse(state.isLive)
+        assertEquals(240, state.durationSec)
+        assertEquals(0.25f, state.progressAt(60f), 0.0001f)
+    }
+
+    @Test fun liveDvrWindowDoesNotBecomeSongDuration() {
+        val state = PlayerUiState(current = video, timelineDurationSec = 14_400, isLive = true)
+        assertEquals(0, state.durationSec)
+        assertEquals(0f, state.progressAt(60f))
+    }
+}

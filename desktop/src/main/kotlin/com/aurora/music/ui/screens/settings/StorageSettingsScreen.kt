@@ -1,8 +1,8 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.appPlural
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.appPlural
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,10 +44,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.Session
-import com.aurora.music.data.StorageUsage
-import com.aurora.music.data.qualifiesAsPlay
-import com.aurora.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.Session
+import com.mlls.music.data.StorageUsage
+import com.mlls.music.data.qualifiesAsPlay
+import com.mlls.music.desktop.ui.LocalDesktopContainer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
@@ -72,7 +72,7 @@ fun StorageSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onO
     val usage by inventory.usage.collectAsStateWithLifecycle()
     val downloads by container.downloadManager.downloads.collectAsStateWithLifecycle()
     val offline by store.offlineMode.collectAsStateWithLifecycle(initialValue = false)
-    val prefs by store.playbackPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.data.PlaybackPrefs())
+    val prefs by store.playbackPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.data.PlaybackPrefs())
     val sessions by store.savedSessions.collectAsStateWithLifecycle(initialValue = emptyList())
     val isLocal = container.isLocal
     val scope = rememberCoroutineScope()
@@ -165,7 +165,7 @@ fun StorageSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onO
                 }
                 SettingsRowDivider()
                 StorageRow(Icons.Filled.Image, appString(R.string.storage_cover_cache),
-                    appString(R.string.storage_cover_cache_detail, storageSize(usage.artwork), storageSize(com.aurora.music.data.artwork.ArtworkRepository.LIMIT_BYTES)),
+                    appString(R.string.storage_cover_cache_detail, storageSize(usage.artwork), storageSize(com.mlls.music.data.artwork.ArtworkRepository.LIMIT_BYTES)),
                     appString(R.string.storage_clear), enabled = usage.artwork > 0, working = "artwork" in working) {
                     perform("artwork", R.string.storage_cleared) { inventory.clearArtwork(); true }
                 }
@@ -239,9 +239,9 @@ fun StorageSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onO
 private fun YouTubeDownloadSettings(onOpen: () -> Unit, onOpenFolder: () -> Unit) {
     val container = LocalDesktopContainer.current
     val scope = rememberCoroutineScope()
-    val youTube by container.settingsStore.youTubeDownloadPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.data.YouTubeDownloadPrefs())
-    val formats = com.aurora.music.data.YouTubeDownloadFormat.entries
-    val bitrates = com.aurora.music.data.YouTubeDownloadPrefs.bitrates
+    val youTube by container.settingsStore.youTubeDownloadPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.data.YouTubeDownloadPrefs())
+    val formats = com.mlls.music.data.YouTubeDownloadFormat.entries
+    val bitrates = com.mlls.music.data.YouTubeDownloadPrefs.bitrates
     SettingsSectionTitle(appString(R.string.youtube_download_settings))
     SettingsGroup {
         SettingsNavRow(Icons.Filled.CloudDownload, appString(R.string.youtube_download_title),
@@ -273,7 +273,7 @@ private fun YouTubeDownloadSettings(onOpen: () -> Unit, onOpenFolder: () -> Unit
 
 @Composable
 private fun AiDjModelRow(
-    store: com.aurora.music.ai.DjModelStore,
+    store: com.mlls.music.ai.DjModelStore,
     title: String,
     key: String,
     bytes: Long,
@@ -286,7 +286,7 @@ private fun AiDjModelRow(
 ) {
     val model by store.state.collectAsStateWithLifecycle()
     when {
-        model == com.aurora.music.ai.DjModelState.Ready -> {
+        model == com.mlls.music.ai.DjModelState.Ready -> {
             val delete = appString(R.string.storage_delete)
             StorageRow(Icons.Filled.AutoAwesome, title, storageDetail(bytes, store.spec.name), delete,
                 working = key in working, destructive = true) {
@@ -295,14 +295,14 @@ private fun AiDjModelRow(
                 }
             }
         }
-        model is com.aurora.music.ai.DjModelState.Downloading -> {
-            val d = model as com.aurora.music.ai.DjModelState.Downloading
+        model is com.mlls.music.ai.DjModelState.Downloading -> {
+            val d = model as com.mlls.music.ai.DjModelState.Downloading
             StorageRow(Icons.Filled.AutoAwesome, title, appString(R.string.ai_dj_model_downloading, storageSize(d.bytes), storageSize(d.total)),
                 appString(R.string.ai_dj_model_cancel)) { store.cancel() }
         }
-        model == com.aurora.music.ai.DjModelState.Verifying -> StorageRow(Icons.Filled.AutoAwesome, title, appString(R.string.ai_dj_model_verifying), null, working = true)
+        model == com.mlls.music.ai.DjModelState.Verifying -> StorageRow(Icons.Filled.AutoAwesome, title, appString(R.string.ai_dj_model_verifying), null, working = true)
         else -> StorageRow(Icons.Filled.AutoAwesome, title,
-            (model as? com.aurora.music.ai.DjModelState.Failed)?.let { com.aurora.music.ui.screens.aidj.aiDjFailure(it.reason) }
+            (model as? com.mlls.music.ai.DjModelState.Failed)?.let { com.mlls.music.ui.screens.aidj.aiDjFailure(it.reason) }
                 ?: missing,
             appString(R.string.ai_dj_model_download)) { onDownload() }
     }
@@ -349,15 +349,15 @@ private fun AnalysisSettings(usage: StorageUsage, working: Set<String>, perform:
         }
         SettingsRowDivider()
         AiDjModelRow(container.aiDjModels, appString(R.string.ai_dj_model), "ai_dj", usage.aiDjModel,
-            appString(R.string.ai_dj_model_missing, storageSize(com.aurora.music.ai.DjModelStore.BYTES)), working, perform, ask,
+            appString(R.string.ai_dj_model_missing, storageSize(com.mlls.music.ai.DjModelStore.BYTES)), working, perform, ask,
             container::downloadAiDjModel, container::deleteAiDjModel)
         SettingsRowDivider()
         AiDjModelRow(container.aiDjVoiceModels, appString(R.string.ai_dj_voice_model), "ai_dj_voice", usage.aiDjVoiceModel,
-            appString(R.string.ai_dj_voice_missing, storageSize(com.aurora.music.ai.DjModelStore.WHISPER.bytes)), working, perform, ask,
+            appString(R.string.ai_dj_voice_missing, storageSize(com.mlls.music.ai.DjModelStore.WHISPER.bytes)), working, perform, ask,
             container::downloadAiDjVoiceModel, container::deleteAiDjVoiceModel)
         SettingsRowDivider()
         AiDjModelRow(container.aiDjSpeakerModels, appString(R.string.ai_dj_speaker_model), "ai_dj_speaker", usage.aiDjSpeakerModel,
-            appString(R.string.ai_dj_speaker_missing, storageSize(com.aurora.music.ai.DjModelStore.SPEAKER.bytes)), working, perform, ask,
+            appString(R.string.ai_dj_speaker_missing, storageSize(com.mlls.music.ai.DjModelStore.SPEAKER.bytes)), working, perform, ask,
             container::downloadAiDjSpeakerModel, container::deleteAiDjSpeakerModel)
         val measured = container.replayGainStore.size
         SettingsReveal(measured > 0) {
@@ -381,7 +381,7 @@ private fun HistorySettings(usage: StorageUsage, working: Set<String>, perform: 
     val history by container.playHistory.history.collectAsStateWithLifecycle()
     val saveSearches by store.saveRecentSearches.collectAsStateWithLifecycle(initialValue = true)
     val searches by store.recentSearches.collectAsStateWithLifecycle(initialValue = emptyList())
-    val insights by store.insightsPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.data.InsightsPrefs())
+    val insights by store.insightsPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.data.InsightsPrefs())
     val places by container.placesStore.places.collectAsStateWithLifecycle()
     val levels by container.listeningLevels.state.collectAsStateWithLifecycle()
     val clear = appString(R.string.storage_clear)
@@ -400,7 +400,7 @@ private fun HistorySettings(usage: StorageUsage, working: Set<String>, perform: 
             }
         }
         SettingsRowDivider()
-        val imports = remember(history) { com.aurora.music.data.HistoryImports.records(history) }
+        val imports = remember(history) { com.mlls.music.data.HistoryImports.records(history) }
         StorageRow(Icons.Filled.History, appString(R.string.history_import_storage),
             if (imports.isEmpty()) appString(R.string.history_import_none)
             else appPlural(R.plurals.history_import_plays, imports.sumOf { it.plays }) + " · " + appPlural(R.plurals.history_import_imports, imports.size),

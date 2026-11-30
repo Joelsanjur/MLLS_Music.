@@ -1,13 +1,13 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.Session
-import com.aurora.music.desktop.auth.AccountAuthenticator
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.Session
+import com.mlls.music.desktop.auth.AccountAuthenticator
 import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

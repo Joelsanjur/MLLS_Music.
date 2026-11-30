@@ -1,7 +1,7 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,10 +16,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.DEFAULT_LYRICS_SOURCES
-import com.aurora.music.data.LyricsSync
-import com.aurora.music.data.UiPrefs
-import com.aurora.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.DEFAULT_LYRICS_SOURCES
+import com.mlls.music.data.LyricsSync
+import com.mlls.music.data.UiPrefs
+import com.mlls.music.desktop.ui.LocalDesktopContainer
 import kotlinx.coroutines.launch
 
 private fun lyricsSourceLabel(id: String) = when (id) {
@@ -41,7 +41,7 @@ private fun lyricsSourceDetail(id: String) = when (id) {
 @Composable
 fun LyricsSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
     val store = LocalDesktopContainer.current.settingsStore
-    val prefs by store.uiPrefs.collectAsStateWithLifecycle(initialValue = com.aurora.music.ui.theme.LocalUiPrefs.current)
+    val prefs by store.uiPrefs.collectAsStateWithLifecycle(initialValue = com.mlls.music.ui.theme.LocalUiPrefs.current)
     val order by store.lyricsSources.collectAsStateWithLifecycle(initialValue = DEFAULT_LYRICS_SOURCES)
     val scope = rememberCoroutineScope()
     val line = prefs.lyricsSync == LyricsSync.LINE

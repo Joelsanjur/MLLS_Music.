@@ -1,10 +1,10 @@
-package com.aurora.music.localization
+package com.mlls.music.localization
 
-import com.aurora.music.R
-import com.aurora.music.foryou.DayPart
-import com.aurora.music.foryou.GeneratedMix
-import com.aurora.music.foryou.MixKind
-import com.aurora.music.foryou.MixName
+import com.mlls.music.R
+import com.mlls.music.foryou.DayPart
+import com.mlls.music.foryou.GeneratedMix
+import com.mlls.music.foryou.MixKind
+import com.mlls.music.foryou.MixName
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -49,4 +49,4 @@ fun mixRowsOf(mixes: List<GeneratedMix>): List<Pair<Int, List<GeneratedMix>>> =
 fun GeneratedMix.mixName(): MixName =
     MixName(mixTitle(), mixSubtitle(), "${mixTitle()} · ${LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))}")
 
-fun GeneratedMix.asPlaylist() = com.aurora.music.model.Playlist(id, mixTitle(), mixSubtitle(), coverUrl, songs.size, com.aurora.music.util.accentArgbFor(slot))
+fun GeneratedMix.asPlaylist() = com.mlls.music.model.Playlist(id, mixTitle(), mixSubtitle(), coverUrl, songs.size, com.mlls.music.util.accentArgbFor(slot))

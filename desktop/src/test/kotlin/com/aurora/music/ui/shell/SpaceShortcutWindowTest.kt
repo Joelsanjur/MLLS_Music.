@@ -1,4 +1,4 @@
-package com.aurora.music.ui.shell
+package com.mlls.music.ui.shell
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -16,9 +16,9 @@ import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
-import com.aurora.music.desktop.ui.Shortcut
-import com.aurora.music.desktop.ui.claimsSpace
-import com.aurora.music.desktop.ui.shortcut
+import com.mlls.music.desktop.ui.Shortcut
+import com.mlls.music.desktop.ui.claimsSpace
+import com.mlls.music.desktop.ui.shortcut
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeFalse
 import org.junit.Test

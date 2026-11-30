@@ -1,13 +1,13 @@
-package com.aurora.music.desktop.audio.mix
+package com.mlls.music.desktop.audio.mix
 
-import com.aurora.music.desktop.audio.FakeBackend
-import com.aurora.music.desktop.audio.ResolvedStream
-import com.aurora.music.desktop.audio.decode.wavBytes
-import com.aurora.music.desktop.platform.desktopFileUri
-import com.aurora.music.mix.MixClip
-import com.aurora.music.mix.MixController
-import com.aurora.music.mix.MixProject
-import com.aurora.music.model.Song
+import com.mlls.music.desktop.audio.FakeBackend
+import com.mlls.music.desktop.audio.ResolvedStream
+import com.mlls.music.desktop.audio.decode.wavBytes
+import com.mlls.music.desktop.platform.desktopFileUri
+import com.mlls.music.mix.MixClip
+import com.mlls.music.mix.MixController
+import com.mlls.music.mix.MixProject
+import com.mlls.music.model.Song
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

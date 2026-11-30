@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,10 +23,10 @@ import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material3.AlertDialog
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,15 +41,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.R
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.data.InsightsPrefs
-import com.aurora.music.data.InsightsSummary
-import com.aurora.music.localization.appString
+import com.mlls.music.R
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.InsightsPrefs
+import com.mlls.music.data.InsightsSummary
+import com.mlls.music.localization.appString
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.text.style.TextOverflow
-import com.aurora.music.ui.theme.screenEnter
+import com.mlls.music.ui.theme.screenEnter
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
@@ -165,7 +165,7 @@ fun DetailedStatsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpe
             }
         }
     }
-    if (confirmDelete) AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh, 
+    if (confirmDelete) AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh, 
         onDismissRequest = { confirmDelete = false },
         icon = { androidx.compose.material3.Icon(Icons.Filled.Delete, null) },
         title = { Text(appString(R.string.insights_delete), maxLines = 2, overflow = TextOverflow.Ellipsis) },
@@ -185,12 +185,12 @@ fun DetailedStatsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpe
 
 @Composable
 private fun LocationAccess() {
-    val placesStore = com.aurora.music.desktop.ui.LocalDesktopContainer.current.placesStore
+    val placesStore = com.mlls.music.desktop.ui.LocalDesktopContainer.current.placesStore
     val denied by placesStore.denied.collectAsStateWithLifecycle()
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     when {
         !placesStore.supported -> Note(appString(R.string.location_unsupported))
-        denied && !com.aurora.music.desktop.platform.HostPlatform.isWindows -> Note(appString(R.string.location_linux_off))
+        denied && !com.mlls.music.desktop.platform.HostPlatform.isWindows -> Note(appString(R.string.location_linux_off))
         denied -> {
             Note(appString(R.string.location_windows_off))
             TextButton(onClick = { runCatching { uri.openUri("ms-settings:privacy-location") } }, modifier = Modifier.padding(horizontal = 8.dp)) {
@@ -202,22 +202,22 @@ private fun LocationAccess() {
 
 @Composable
 private fun PlacesSettings(enabled: Boolean) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val placesStore = container.placesStore
     val places by placesStore.places.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf<String?>(null) }
     val radius = places.home?.radiusM ?: places.work?.radiusM ?: 250
-    fun setHere(apply: (com.aurora.music.data.Places, com.aurora.music.data.Place) -> com.aurora.music.data.Places) {
+    fun setHere(apply: (com.mlls.music.data.Places, com.mlls.music.data.Place) -> com.mlls.music.data.Places) {
         status = null
         scope.launch {
             when (val result = placesStore.currentLocation()) {
-                is com.aurora.music.desktop.platform.LocationResult.Found -> {
-                    placesStore.update { apply(it, com.aurora.music.data.Place(result.fix.latitude, result.fix.longitude, radius)) }
+                is com.mlls.music.desktop.platform.LocationResult.Found -> {
+                    placesStore.update { apply(it, com.mlls.music.data.Place(result.fix.latitude, result.fix.longitude, radius)) }
                     status = appString(R.string.insights_place_saved)
                 }
-                com.aurora.music.desktop.platform.LocationResult.Denied -> status = null
-                com.aurora.music.desktop.platform.LocationResult.Unavailable -> status = appString(R.string.insights_location_failed)
+                com.mlls.music.desktop.platform.LocationResult.Denied -> status = null
+                com.mlls.music.desktop.platform.LocationResult.Unavailable -> status = appString(R.string.insights_location_failed)
             }
         }
     }
@@ -246,7 +246,7 @@ private fun PlacesSettings(enabled: Boolean) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LocationHistorySettings(enabled: Boolean, refreshKey: Int, onOpenMap: () -> Unit) {
-    val container = com.aurora.music.desktop.ui.LocalDesktopContainer.current
+    val container = com.mlls.music.desktop.ui.LocalDesktopContainer.current
     val placesStore = container.placesStore
     val scope = rememberCoroutineScope()
     var count by remember { mutableStateOf(0) }
@@ -272,7 +272,7 @@ private fun LocationHistorySettings(enabled: Boolean, refreshKey: Int, onOpenMap
             }
         }
     }
-    if (confirm) AlertDialog(containerColor = com.aurora.music.ui.theme.solidColors().surfaceContainerHigh,
+    if (confirm) AlertDialog(containerColor = com.mlls.music.ui.theme.solidColors().surfaceContainerHigh,
         onDismissRequest = { confirm = false },
         title = { Text(appString(R.string.insights_delete_locations), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = { Text(appString(R.string.insights_delete_locations_body)) },

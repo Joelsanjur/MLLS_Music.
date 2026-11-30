@@ -1,11 +1,11 @@
-package com.aurora.music.ui.screens.auth
+package com.mlls.music.ui.screens.auth
 
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
-import com.aurora.music.localization.appString
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.R
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -13,8 +13,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import com.aurora.music.ui.components.LottieLoader
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.components.LottieLoader
+import com.mlls.music.ui.theme.Motion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,13 +26,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.aurora.music.ui.theme.Button
+import com.mlls.music.ui.theme.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import com.aurora.music.ui.theme.OutlinedButton
+import com.mlls.music.ui.theme.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.ui.theme.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -47,21 +47,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aurora.music.data.SpotifyWebBackend
-import com.aurora.music.data.SpotifyWebProfile
-import com.aurora.music.data.remote.AppleMusicClient
-import com.aurora.music.data.remote.AppleMusicWebSession
-import com.aurora.music.data.remote.SoundCloudWebSession
-import com.aurora.music.data.remote.YouTubeMusicClient
-import com.aurora.music.data.remote.YouTubeMusicLoginRecovery
-import com.aurora.music.data.remote.YouTubeMusicWebSession
-import com.aurora.music.desktop.web.Chromium
-import com.aurora.music.desktop.web.SoundCloudWebWriter
-import com.aurora.music.desktop.web.SpotifyOperations
-import com.aurora.music.desktop.web.SpotifyPage
-import com.aurora.music.desktop.web.SpotifyWebPlayer
-import com.aurora.music.desktop.web.WebPage
-import com.aurora.music.viewmodel.AuthUiState
+import com.mlls.music.data.SpotifyWebBackend
+import com.mlls.music.data.SpotifyWebProfile
+import com.mlls.music.data.remote.AppleMusicClient
+import com.mlls.music.data.remote.AppleMusicWebSession
+import com.mlls.music.data.remote.SoundCloudWebSession
+import com.mlls.music.data.remote.YouTubeMusicClient
+import com.mlls.music.data.remote.YouTubeMusicLoginRecovery
+import com.mlls.music.data.remote.YouTubeMusicWebSession
+import com.mlls.music.desktop.web.Chromium
+import com.mlls.music.desktop.web.SoundCloudWebWriter
+import com.mlls.music.desktop.web.SpotifyOperations
+import com.mlls.music.desktop.web.SpotifyPage
+import com.mlls.music.desktop.web.SpotifyWebPlayer
+import com.mlls.music.desktop.web.WebPage
+import com.mlls.music.viewmodel.AuthUiState
 import com.google.gson.JsonParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -211,7 +211,7 @@ private fun rememberPage(origins: Set<String>, prepare: suspend () -> Unit, star
             Chromium.client()
             prepare()
             Chromium.open(start, hidden = false, origins = origins)
-        }.onFailure { com.aurora.music.util.AppLog.w("WebSignIn", "sign-in page could not open", it) }.getOrNull() ?: return@LaunchedEffect
+        }.onFailure { com.mlls.music.util.AppLog.w("WebSignIn", "sign-in page could not open", it) }.getOrNull() ?: return@LaunchedEffect
         onOpened(opened)
         page = opened
     }
@@ -227,7 +227,7 @@ fun YouTubeMusicStep(state: AuthUiState, onConnect: (String) -> Unit, onGuest: (
         Text(appString(R.string.text_sign_in_on_google_s_page_then_choose_your_youtube_music_profile_n_0b2a03),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Button(onClick = { browserOpen = true }, enabled = !state.loading,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
+            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
             Text(appString(R.string.text_sign_in_with_google_4a0b72), style = MaterialTheme.typography.titleSmall)
         }
         GuestOption(!state.loading, onGuest)
@@ -336,7 +336,7 @@ fun SpotifyWebStep(state: AuthUiState, operations: SpotifyOperations, onConnect:
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(appString(R.string.spotify_web_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Button(onClick = { browserOpen = true }, enabled = !state.loading,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
+            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
             Text(appString(R.string.spotify_web_login), style = MaterialTheme.typography.titleSmall)
         }
         Text(appString(R.string.spotify_web_login_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -385,7 +385,7 @@ fun SoundCloudStep(state: AuthUiState, onConnect: (String) -> Unit, onGuest: () 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Text(appString(R.string.soundcloud_sign_in_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Button(onClick = { browserOpen = true }, enabled = !state.loading,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
+            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
             Text(appString(R.string.soundcloud_sign_in), style = MaterialTheme.typography.titleSmall)
         }
         GuestOption(!state.loading, onGuest)
@@ -403,7 +403,7 @@ fun SoundCloudStep(state: AuthUiState, onConnect: (String) -> Unit, onGuest: () 
 private fun GuestOption(enabled: Boolean, onClick: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = onClick, enabled = enabled,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
+            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
             Text(appString(R.string.guest_continue), style = MaterialTheme.typography.titleSmall)
         }
         Text(appString(R.string.guest_detail), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -451,7 +451,7 @@ fun AppleMusicStep(state: AuthUiState, onConnect: (String) -> Unit, onGuest: () 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Text(appString(R.string.apple_music_sign_in_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Button(onClick = { browserOpen = true }, enabled = !state.loading,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.aurora.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
+            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).pointerHoverIcon(PointerIcon.Hand), shape = com.mlls.music.ui.theme.paperSquare(RoundedCornerShape(16.dp))) {
             Text(appString(R.string.apple_music_sign_in), style = MaterialTheme.typography.titleSmall)
         }
         GuestOption(!state.loading, onGuest)

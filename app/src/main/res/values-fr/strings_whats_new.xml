@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="whats_new_kicker">"Aurora mis à jour"</string>
+    <string name="whats_new_kicker">"MLLS Music mis à jour"</string>
     <string name="whats_new_title">"Nouveautés"</string>
     <string name="whats_new_summary">"Nouvelles fonctions et corrections. Environ une minute."</string>
     <string name="whats_new_more">"+%1$d de plus"</string>
@@ -14,7 +14,7 @@
     <string name="whats_new_done_title">"Vous êtes à jour"</string>
     <string name="whats_new_fixes">"Aussi dans cette mise à jour"</string>
     <string name="whats_new_show_setting">"Afficher les nouveautés après les mises à jour"</string>
-    <string name="whats_new_show_setting_detail">"Une courte visite des nouvelles fonctions quand Aurora se met à jour"</string>
+    <string name="whats_new_show_setting_detail">"Une courte visite des nouvelles fonctions quand MLLS Music se met à jour"</string>
     <string name="whats_new_finish">"Commencer l'écoute"</string>
     <string name="whats_new_progress">"Fonction %1$d sur %2$d"</string>
     <string name="whats_new_settings_summary">"Mises à jour précédentes et visite des nouveautés"</string>

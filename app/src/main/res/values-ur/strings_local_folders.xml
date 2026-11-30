@@ -7,6 +7,6 @@
     <string name="local_folders_chosen_summary">"صرف آپ کے منتخب کردہ فولڈرز کی موسیقی"</string>
     <string name="local_folders_add">"فولڈر شامل کریں"</string>
     <string name="local_folders_exclude">"فولڈر خارج کریں"</string>
-    <string name="local_folders_exclude_summary">"خارج کیے گئے فولڈر دونوں موڈز میں چھوڑ دیے جاتے ہیں۔ Aurora جو گانے Music/Aurora میں محفوظ کرتا ہے وہ برقرار رہتے ہیں جب تک آپ اسی فولڈر کو خارج نہ کریں۔"</string>
+    <string name="local_folders_exclude_summary">"خارج کیے گئے فولڈر دونوں موڈز میں چھوڑ دیے جاتے ہیں۔ MLLS Music جو گانے Music/MLLS Music میں محفوظ کرتا ہے وہ برقرار رہتے ہیں جب تک آپ اسی فولڈر کو خارج نہ کریں۔"</string>
     <string name="local_folders_unsupported">"آلے کی اسٹوریج یا SD کارڈ پر کوئی فولڈر منتخب کریں۔"</string>
 </resources>

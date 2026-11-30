@@ -1,11 +1,11 @@
-package com.aurora.music.ui.screens.settings
+package com.mlls.music.ui.screens.settings
 
-import com.aurora.music.localization.localizedMediaType
-import com.aurora.music.ui.theme.paperClip
+import com.mlls.music.localization.localizedMediaType
+import com.mlls.music.ui.theme.paperClip
 
-import com.aurora.music.localization.appString
-import com.aurora.music.localization.appPlural
-import com.aurora.music.R
+import com.mlls.music.localization.appString
+import com.mlls.music.localization.appPlural
+import com.mlls.music.R
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
@@ -53,15 +53,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aurora.music.data.DEFAULT_SOURCE_PRIORITY
-import com.aurora.music.data.MERGE_NONE
-import com.aurora.music.data.ServerType
-import com.aurora.music.data.accountKey
-import com.aurora.music.desktop.ui.FilePickers
-import com.aurora.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.data.DEFAULT_SOURCE_PRIORITY
+import com.mlls.music.data.MERGE_NONE
+import com.mlls.music.data.ServerType
+import com.mlls.music.data.accountKey
+import com.mlls.music.desktop.ui.FilePickers
+import com.mlls.music.desktop.ui.LocalDesktopContainer
 import kotlinx.coroutines.launch
 import java.io.File
-import com.aurora.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Motion
 
 private fun tierLabel(t: String) = when (t) {
     "local" -> appString(R.string.text_on_device_file_7d2f79)
@@ -95,7 +95,7 @@ fun SourcesSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onA
     val mergeLocal by store.mergeLocal.collectAsStateWithLifecycle(initialValue = true)
     val activeLocal = store.session.collectAsStateWithLifecycle(initialValue = null).value?.type == ServerType.LOCAL
     val saved by store.savedSessions.collectAsStateWithLifecycle(initialValue = emptyList())
-    val catalogue by store.catalogueMatch.collectAsStateWithLifecycle(initialValue = com.aurora.music.data.CatalogueMatchPrefs())
+    val catalogue by store.catalogueMatch.collectAsStateWithLifecycle(initialValue = com.mlls.music.data.CatalogueMatchPrefs())
 
     val servers = remember(saved) {
         saved.filter { it.type.supportsMergedLibrary && it.type != ServerType.LOCAL }.distinctBy { it.accountKey() }
@@ -186,7 +186,7 @@ fun SourcesSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onA
                         modifier = Modifier.padding(start = 20.dp, top = 10.dp, bottom = 4.dp),
                     )
                     val noneSelected = mergeKeys == setOf(MERGE_NONE)
-                    fun merged(s: com.aurora.music.data.Session) = !noneSelected && (mergeKeys.isEmpty() || s.accountKey() in mergeKeys)
+                    fun merged(s: com.mlls.music.data.Session) = !noneSelected && (mergeKeys.isEmpty() || s.accountKey() in mergeKeys)
                     val deviceIn = mergeLocal || activeLocal
                     // the merge always keeps one source, and the active local account keeps the device
                     val serversIn = servers.count(::merged)

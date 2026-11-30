@@ -1,15 +1,15 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.ai.DjAudio
-import com.aurora.music.ai.DjMic
-import com.aurora.music.ai.DjMoment
-import com.aurora.music.ai.DjScript
-import com.aurora.music.ai.DjSpeaker
-import com.aurora.music.ai.DjVoice
-import com.aurora.music.ai.wavSeconds
-import com.aurora.music.desktop.natives.SpeechNative
-import com.aurora.music.localization.AppStrings
-import com.aurora.music.ui.screens.aidj.aiDjScript
+import com.mlls.music.ai.DjAudio
+import com.mlls.music.ai.DjMic
+import com.mlls.music.ai.DjMoment
+import com.mlls.music.ai.DjScript
+import com.mlls.music.ai.DjSpeaker
+import com.mlls.music.ai.DjVoice
+import com.mlls.music.ai.wavSeconds
+import com.mlls.music.desktop.natives.SpeechNative
+import com.mlls.music.localization.AppStrings
+import com.mlls.music.ui.screens.aidj.aiDjScript
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

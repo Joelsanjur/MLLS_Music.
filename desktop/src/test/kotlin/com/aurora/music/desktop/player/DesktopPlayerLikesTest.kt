@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.player
+package com.mlls.music.desktop.player
 
-import com.aurora.music.data.MediaBackend
-import com.aurora.music.data.MusicRepository
-import com.aurora.music.data.Session
-import com.aurora.music.desktop.DesktopContainer
-import com.aurora.music.desktop.closeAndJoin
-import com.aurora.music.desktop.platform.DesktopPaths
+import com.mlls.music.data.MediaBackend
+import com.mlls.music.data.MusicRepository
+import com.mlls.music.data.Session
+import com.mlls.music.desktop.DesktopContainer
+import com.mlls.music.desktop.closeAndJoin
+import com.mlls.music.desktop.platform.DesktopPaths
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob

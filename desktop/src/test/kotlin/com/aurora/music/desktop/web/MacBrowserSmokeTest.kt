@@ -1,6 +1,6 @@
-package com.aurora.music.desktop.web
+package com.mlls.music.desktop.web
 
-import com.aurora.music.desktop.platform.HostPlatform
+import com.mlls.music.desktop.platform.HostPlatform
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout

@@ -2,7 +2,7 @@
 <resources>
     <string name="ai_dj_title">"Yapay zekâ DJ"</string>
     <string name="ai_dj_card_hint">"Bir ruh hâli anlatın, çalma listesi alın"</string>
-    <string name="ai_dj_intro">"Bir ruh hâlini, anı ya da seti anlatın. Aurora kitaplığınızdan ve kaynaklarınızdan gerçek parçalar seçer."</string>
+    <string name="ai_dj_intro">"Bir ruh hâlini, anı ya da seti anlatın. MLLS Music kitaplığınızdan ve kaynaklarınızdan gerçek parçalar seçer."</string>
     <string name="ai_dj_hint">"Sakin gece seti, vokalsiz, sona doğru enerji artsın"</string>
     <string name="ai_dj_example_night">"Sakin gece seti, vokalsiz"</string>
     <string name="ai_dj_example_party">"Bir saatlik hareketli 90'lar partisi"</string>
@@ -73,7 +73,7 @@
     <string name="ai_dj_hold_hint">"Konuşmak için oynatıcıdaki yapay zekâ düğmesini basılı tutun."</string>
     <string name="ai_dj_voice_model">"Ses girişi modeli"</string>
     <string name="ai_dj_voice_missing">"DJ ile konuşabilmeniz için isteğe bağlı %1$s indirme (Whisper base, MIT). Bu cihazda çalışır. Yalnızca Wi-Fi."</string>
-    <string name="ai_dj_mic_denied">"Aurora'nın isteğinizi duyması için mikrofon gerekiyor."</string>
+    <string name="ai_dj_mic_denied">"MLLS Music'nın isteğinizi duyması için mikrofon gerekiyor."</string>
     <string name="ai_dj_control">"Yapay zekâ DJ denetimleri. Yazmak için dokunun, konuşmak için basılı tutun."</string>
     <string name="ai_dj_speaker_model">"Doğal DJ sesi"</string>
     <string name="ai_dj_speaker_missing">"İsteğe bağlı %1$s indirme (Supertonic 3): DJ'e sistem sesi yerine doğal bir ses verir. Bu cihazda çalışır. Yalnızca Wi-Fi."</string>

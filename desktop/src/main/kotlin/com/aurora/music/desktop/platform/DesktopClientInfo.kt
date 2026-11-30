@@ -1,5 +1,5 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
-import com.aurora.music.data.remote.ClientInfo
+import com.mlls.music.data.remote.ClientInfo
 
 val desktopClientInfo = ClientInfo("Aurora", BuildInfo.VERSION_NAME, HostPlatform.name, HostPlatform.name, "Aurora ${HostPlatform.name}")

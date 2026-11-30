@@ -1,4 +1,4 @@
-package com.aurora.music.desktop.platform
+package com.mlls.music.desktop.platform
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

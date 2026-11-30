@@ -1,11 +1,11 @@
-package com.aurora.music.desktop.audio
+package com.mlls.music.desktop.audio
 
-import com.aurora.music.R
-import com.aurora.music.desktop.natives.OutputEncoding
-import com.aurora.music.localization.appString
-import com.aurora.music.playback.engine.OutputRateDecision
-import com.aurora.music.playback.engine.OutputRateNegotiator
-import com.aurora.music.playback.engine.OutputRatePolicy
+import com.mlls.music.R
+import com.mlls.music.desktop.natives.OutputEncoding
+import com.mlls.music.localization.appString
+import com.mlls.music.playback.engine.OutputRateDecision
+import com.mlls.music.playback.engine.OutputRateNegotiator
+import com.mlls.music.playback.engine.OutputRatePolicy
 import kotlin.math.abs
 
 data class NegotiatedOutput(

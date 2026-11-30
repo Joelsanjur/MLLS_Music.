@@ -1,4 +1,4 @@
-package com.aurora.music.ui.screens.player
+package com.mlls.music.ui.screens.player
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -31,17 +31,17 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import com.aurora.music.R
-import com.aurora.music.data.GeniusReferent
-import com.aurora.music.data.GeniusSong
-import com.aurora.music.data.LyricMeanings
-import com.aurora.music.data.Lyrics
-import com.aurora.music.desktop.ui.LocalDesktopContainer
-import com.aurora.music.localization.appString
-import com.aurora.music.model.Song
-import com.aurora.music.ui.theme.Motion
-import com.aurora.music.ui.theme.Space
-import com.aurora.music.ui.theme.TextButton
+import com.mlls.music.R
+import com.mlls.music.data.GeniusReferent
+import com.mlls.music.data.GeniusSong
+import com.mlls.music.data.LyricMeanings
+import com.mlls.music.data.Lyrics
+import com.mlls.music.desktop.ui.LocalDesktopContainer
+import com.mlls.music.localization.appString
+import com.mlls.music.model.Song
+import com.mlls.music.ui.theme.Motion
+import com.mlls.music.ui.theme.Space
+import com.mlls.music.ui.theme.TextButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -116,7 +116,7 @@ private fun MeaningSheet(title: String, entries: List<MeaningEntry>, onDismiss: 
     val links = LocalUriHandler.current
     val colors = MaterialTheme.colorScheme
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(),
-        containerColor = com.aurora.music.ui.theme.solidColors().surface) {
+        containerColor = com.mlls.music.ui.theme.solidColors().surface) {
         LazyColumn(Modifier.fillMaxWidth().widthIn(max = 760.dp).align(Alignment.CenterHorizontally),
             contentPadding = PaddingValues(start = Space.gutter, end = Space.gutter, bottom = Space.xl),
             verticalArrangement = Arrangement.spacedBy(Space.l)) {

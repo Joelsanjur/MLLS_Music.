@@ -1,15 +1,15 @@
-package com.aurora.music.ui.explore
+package com.mlls.music.ui.explore
 
 import androidx.compose.foundation.layout.PaddingValues
-import com.aurora.music.data.ExploreCategory
-import com.aurora.music.data.ExploreData
-import com.aurora.music.data.ExploreGroup
-import com.aurora.music.data.HomeFeedItem
-import com.aurora.music.data.HomeFeedSection
-import com.aurora.music.ui.home.BrowseScene
-import com.aurora.music.ui.home.Sample
-import com.aurora.music.ui.screens.explore.ExploreScreen
-import com.aurora.music.ui.testing.distinctColors
+import com.mlls.music.data.ExploreCategory
+import com.mlls.music.data.ExploreData
+import com.mlls.music.data.ExploreGroup
+import com.mlls.music.data.HomeFeedItem
+import com.mlls.music.data.HomeFeedSection
+import com.mlls.music.ui.home.BrowseScene
+import com.mlls.music.ui.home.Sample
+import com.mlls.music.ui.screens.explore.ExploreScreen
+import com.mlls.music.ui.testing.distinctColors
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

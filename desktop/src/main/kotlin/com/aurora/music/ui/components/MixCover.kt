@@ -1,4 +1,4 @@
-package com.aurora.music.ui.components
+package com.mlls.music.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -38,7 +38,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import com.aurora.music.ui.theme.isPaperTheme
+import com.mlls.music.ui.theme.isPaperTheme
 import kotlin.random.Random
 
 // the app's logo as ic_aurora_logo draws it: a 64 box, stroke 9, round ends
