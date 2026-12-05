@@ -10,7 +10,7 @@ import javax.imageio.ImageIO
 val appVersion: String = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
     .getProperty("versionName").replace('-', '~')
 val appId = "aurora-Aurora"
-val homepage = "https://github.com/nessli420/aurora"
+val homepage = "https://github.com/Joelsanjur/MLLS_Music."
 val maintainer = "shuja <raikommix@gmail.com>"
 val summary = "Music player for local files and home music servers"
 val details = listOf(

@@ -95,7 +95,7 @@ class AuroraActivity : AppCompatActivity() {
         playerViewModel.playFromSearch(request)
     }
 
-    /** Deliver the Spotify OAuth code from `aurora://spotify?code=...` to the auth flow. */
+    /** Deliver the Spotify OAuth code from `mlls://spotify?code=...` to the auth flow. */
     private fun handleAuthRedirect(intent: Intent?) {
         val data = intent?.data ?: return
         if (data.scheme == "aurora" && data.host == "spotify") {

@@ -100,7 +100,7 @@ class MapTiles(private val directory: File, http: OkHttpClient) {
     }.getOrNull()
 
     private companion object {
-        const val USER_AGENT = "Aurora-Desktop/3 (+https://github.com/nessli420/aurora)"
+        const val USER_AGENT = "MLLS_Music-Desktop/3 (+https://github.com/Joelsanjur/MLLS_Music.)"
         const val MAX_AGE_MS = 14L * 24 * 60 * 60 * 1000
     }
 }

@@ -19,7 +19,7 @@ fun StarPrompt(onClose: () -> Unit) {
         text = { Text(appString(R.string.star_prompt_body)) },
         confirmButton = {
             TextButton(onClick = { runCatching { uriHandler.openUri(GitHubRelease.REPOSITORY_URL) } }) { Text(appString(R.string.star_prompt_github)) }
-            TextButton(onClick = { runCatching { uriHandler.openUri(GitHubRelease.DISCORD_URL) } }) { Text(appString(R.string.star_prompt_discord)) }
+            TextButton(onClick = { runCatching { uriHandler.openUri(GitHubRelease.WEBSITE_URL) } }) { Text(appString(R.string.about_website)) }
         },
         dismissButton = { TextButton(onClick = onClose) { Text(appString(R.string.text_close_bbfa77)) } },
     )

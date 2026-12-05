@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"Aurora는 YouTube를 통해 Spotify 보관함을 스트리밍하므로 본인의 무료 Spotify 앱이 필요합니다:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"MLLS Music 튜닝"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"Aurora는 YouTube Music의 비공식 웹 인터페이스를 사용하며 세션을 이 기기에 암호화해 저장합니다. 스트림은 손실 압축이며, 업로드한 곡이나 계정 제한이 있는 곡은 재생되지 않을 수 있습니다."</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / 나의 %1$s 요약"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / 나의 %1$s 요약"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"인증이 준비되지 않았습니다. 액세스를 허용한 뒤 다시 시도하세요."</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"Discord 계정 인증"</string>
     <string name="text_auto_50c3f1" formatted="false">"자동"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"서버 오류 (%1$s)."</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"서버를 찾을 수 없습니다 — 주소를 확인하세요."</string>
     <string name="text_servers_accounts_59e105" formatted="false">"서버 및 계정"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Redirect URI를 정확히 다음으로 설정하세요:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Redirect URI를 정확히 다음으로 설정하세요:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"Spotify 앱 설정"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"설정이 저장되었습니다."</string>
     <string name="text_settings_c7f73b" formatted="false">"설정"</string>

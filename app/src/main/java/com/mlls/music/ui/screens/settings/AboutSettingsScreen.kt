@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.MaterialTheme
@@ -64,7 +63,7 @@ fun AboutSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
             confirmButton = { TextButton(onClick = { showDstLicense = false }) { Text(appString(R.string.text_close_bbfa77)) } },
             dismissButton = { TextButton(onClick = {
                 context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse("https://github.com/nessli420/aurora/tree/main/app/src/main/cpp/dst")))
+                    android.net.Uri.parse("https://github.com/Joelsanjur/MLLS_Music./tree/main/app/src/main/cpp/dst")))
             }) { Text(appString(R.string.text_source_6da13a)) } })
     }
     if (showFontLicenses) {
@@ -118,13 +117,13 @@ fun AboutSettingsScreen(contentPadding: PaddingValues, onBack: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(24.dp))
 
-            AppUpdateCard(container.appUpdater)
-            Spacer(Modifier.height(16.dp))
+            if (com.mlls.music.data.updates.AppUpdater.IN_APP_UPDATES_ENABLED) {
+                AppUpdateCard(container.appUpdater)
+                Spacer(Modifier.height(16.dp))
+            }
             val uriHandler = LocalUriHandler.current
             SettingsGroup {
                 SettingsNavRow(Icons.Filled.Public, appString(R.string.about_website), GitHubRelease.WEBSITE_URL.substringAfter("//")) { runCatching { uriHandler.openUri(GitHubRelease.WEBSITE_URL) } }
-                SettingsRowDivider()
-                SettingsNavRow(Icons.Filled.Forum, appString(R.string.about_discord), GitHubRelease.DISCORD_URL.substringAfter("//")) { runCatching { uriHandler.openUri(GitHubRelease.DISCORD_URL) } }
             }
             Spacer(Modifier.height(16.dp))
             val source = when (session?.type) {

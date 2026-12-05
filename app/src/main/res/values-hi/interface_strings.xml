@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"MLLS Music आपकी Spotify लाइब्रेरी को YouTube के ज़रिए स्ट्रीम करता है, इसलिए इसे आपके अपने मुफ़्त Spotify ऐप की ज़रूरत है:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"MLLS Music ट्यूनिंग"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"MLLS Music, YouTube Music के अनौपचारिक वेब इंटरफ़ेस का उपयोग करता है और आपका सेशन इस डिवाइस पर एन्क्रिप्ट करके रखता है। स्ट्रीम लॉसी हैं; अपलोड किए गए और खाते से प्रतिबंधित ट्रैक शायद न चलें।"</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / आपका %1$s रीकैप"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / आपका %1$s रीकैप"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"ऑथराइज़ेशन तैयार नहीं है। एक्सेस की अनुमति दें, फिर दोबारा कोशिश करें।"</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"अपना Discord खाता ऑथराइज़ करें"</string>
     <string name="text_auto_50c3f1" formatted="false">"ऑटो"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"सर्वर एरर (%1$s)।"</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"सर्वर नहीं मिला — पता जाँचें।"</string>
     <string name="text_servers_accounts_59e105" formatted="false">"सर्वर और खाते"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Redirect URI को ठीक इस पर सेट करें:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Redirect URI को ठीक इस पर सेट करें:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"अपना Spotify ऐप सेट अप करें"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"सेटिंग सहेजी गई।"</string>
     <string name="text_settings_c7f73b" formatted="false">"सेटिंग"</string>

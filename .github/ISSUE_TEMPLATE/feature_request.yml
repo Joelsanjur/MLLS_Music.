@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Search [existing issues](https://github.com/nessli420/aurora/issues) first. Keep each request focused on one change.
+        Search [existing issues](https://github.com/Joelsanjur/MLLS_Music./issues) first. Keep each request focused on one change.
   - type: textarea
     id: problem
     attributes:

@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"MLLS Music 通过 YouTube 播放你的 Spotify 音乐库，因此需要你自己的免费 Spotify 应用："</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"MLLS Music 调校"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"MLLS Music 使用 YouTube Music 的非官方网页接口，并将你的会话加密存储在此设备上。流媒体为有损音质；上传的曲目和受账号限制的曲目可能无法播放。"</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / 你的%1$s回顾"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / 你的%1$s回顾"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"授权尚未就绪。请允许访问，然后重试。"</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"授权你的 Discord 账号"</string>
     <string name="text_auto_50c3f1" formatted="false">"自动"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"服务器错误 (%1$s)。"</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"未找到服务器，请检查地址。"</string>
     <string name="text_servers_accounts_59e105" formatted="false">"服务器与账号"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"将 Redirect URI 精确设置为：  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"将 Redirect URI 精确设置为：  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"设置你的 Spotify 应用"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"设置已保存。"</string>
     <string name="text_settings_c7f73b" formatted="false">"设置"</string>

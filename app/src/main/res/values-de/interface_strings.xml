@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"MLLS Music streamt deine Spotify-Bibliothek über YouTube und braucht daher deine eigene kostenlose Spotify-App:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"MLLS Music-Abstimmung"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"MLLS Music nutzt die inoffizielle Weboberfläche von YouTube Music und speichert deine Sitzung verschlüsselt auf diesem Gerät. Streams sind verlustbehaftet; hochgeladene und kontobeschränkte Titel werden eventuell nicht abgespielt."</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / DEIN %1$s-RÜCKBLICK"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / DEIN %1$s-RÜCKBLICK"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"Die Autorisierung ist nicht bereit. Erlaube den Zugriff und versuch es noch einmal."</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"Autorisiere dein Discord-Konto"</string>
     <string name="text_auto_50c3f1" formatted="false">"AUTO"</string>
@@ -415,7 +415,7 @@
     <string name="text_connection_details_ab30a5" formatted="false">"Verbindungsdetails"</string>
     <string name="text_connection_timed_out_647bf9" formatted="false">"Zeitüberschreitung der Verbindung."</string>
     <string name="text_connections_8f3509" formatted="false">"Verbindungen"</string>
-    <string name="text_connections_are_optional_aurora_s_own_library_playback_history_an_d7c6c7" formatted="false">"Verbindungen sind optional. Auroras eigene Bibliothek, Wiedergabeverlauf und Rückblicke funktionieren auch ohne sie."</string>
+    <string name="text_connections_are_optional_aurora_s_own_library_playback_history_an_d7c6c7" formatted="false">"Verbindungen sind optional. MLLS Musics eigene Bibliothek, Wiedergabeverlauf und Rückblicke funktionieren auch ohne sie."</string>
     <string name="text_constellation_785bdc" formatted="false">"Konstellation"</string>
     <string name="text_container_e6443a" formatted="false">"Container"</string>
     <string name="text_context_cc11b3" formatted="false">"Kontext"</string>
@@ -1749,12 +1749,12 @@
     <string name="text_server_error_c28ed6">"Serverfehler (%1$s)."</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"Server nicht gefunden – prüfe die Adresse."</string>
     <string name="text_servers_accounts_59e105" formatted="false">"Server &amp; Konten"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Setze die Redirect URI genau auf:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Setze die Redirect URI genau auf:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"Richte deine Spotify-App ein"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"Einstellung gespeichert."</string>
     <string name="text_settings_c7f73b" formatted="false">"Einstellungen"</string>
     <string name="text_settings_racks_presets_impulse_responses_playlists_and_history_22c4f0" formatted="false">"Einstellungen, Racks, Presets, Impulsantworten, Playlists und Verlauf"</string>
-    <string name="text_shape_your_sound_with_aurora_s_eq_and_audio_effects_0b9ed1" formatted="false">"Forme deinen Klang mit Auroras EQ und Audioeffekten."</string>
+    <string name="text_shape_your_sound_with_aurora_s_eq_and_audio_effects_0b9ed1" formatted="false">"Forme deinen Klang mit MLLS Musics EQ und Audioeffekten."</string>
     <string name="text_share_your_current_track_and_artwork_11d20a" formatted="false">"Teile deinen aktuellen Titel und das Cover"</string>
     <string name="text_shared_secret_4e19fd" formatted="false">"Gemeinsames Geheimnis"</string>
     <string name="text_sharp_cf3e9a" formatted="false">"Scharf"</string>
@@ -1929,7 +1929,7 @@
     <string name="text_the_rack_does_not_have_enough_space_reduce_the_fit_s_band_budget_f8764d" formatted="false">"Das Rack hat nicht genug Platz. Verringere das Bandbudget der Anpassung oder entferne zuerst Rack-Stufen."</string>
     <string name="text_the_rack_is_still_loading_0720e5" formatted="false">"Das Rack wird noch geladen."</string>
     <string name="text_the_rack_stays_inactive_until_you_select_rack_mode_44737b" formatted="false">"Das Rack bleibt inaktiv, bis du den Rack-Modus wählst."</string>
-    <string name="text_the_receiver_plays_the_source_aurora_s_effects_are_bypassed_e273f5" formatted="false">"Der Empfänger spielt die Quelle ab. Auroras Effekte werden umgangen."</string>
+    <string name="text_the_receiver_plays_the_source_aurora_s_effects_are_bypassed_e273f5" formatted="false">"Der Empfänger spielt die Quelle ab. MLLS Musics Effekte werden umgangen."</string>
     <string name="text_the_release_apk_is_empty_38a3c2" formatted="false">"Die Release-APK ist leer."</string>
     <string name="text_the_release_has_no_version_745070" formatted="false">"Das Release hat keine Version."</string>
     <string name="text_the_release_version_is_not_supported_0ce4b4" formatted="false">"Die Release-Version wird nicht unterstützt."</string>

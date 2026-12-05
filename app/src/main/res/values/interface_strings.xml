@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"MLLS Music streams your Spotify library through YouTube, so it needs your own free Spotify app:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"MLLS Music tuning"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"MLLS Music uses YouTube Music’s unofficial web interface and stores your session encrypted on this device. Streams are lossy; uploaded and account-restricted tracks may not play."</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / YOUR %1$s RECAP"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / YOUR %1$s RECAP"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"Authorization is not ready. Allow access, then try again."</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"Authorize your Discord account"</string>
     <string name="text_auto_50c3f1" formatted="false">"AUTO"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"Server error (%1$s)."</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"Server not found — check the address."</string>
     <string name="text_servers_accounts_59e105" formatted="false">"Servers &amp; Accounts"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Set the Redirect URI to exactly:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Set the Redirect URI to exactly:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"Set up your Spotify app"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"Setting saved."</string>
     <string name="text_settings_c7f73b" formatted="false">"Settings"</string>

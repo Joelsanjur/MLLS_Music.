@@ -42,7 +42,7 @@
     <string name="history_import_skip_not_a_play">Ereignisse, die keine Wiedergaben sind</string>
     <string name="history_import_skip_duplicate">Doppelt in diesen Dateien aufgeführt</string>
     <string name="history_import_skip_already">Bereits importiert</string>
-    <string name="history_import_skip_aurora">Bereits in Auroras eigenem Verlauf</string>
+    <string name="history_import_skip_aurora">Bereits in MLLS Musics eigenem Verlauf</string>
     <string name="history_import_skip_full">Über dem Verlaufslimit von 250.000 Wiedergaben</string>
     <string name="history_import_storage">Importierter Hörverlauf</string>
     <string name="history_import_manage">Verwalten</string>

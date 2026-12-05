@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"\u2067Aurora آپ کی Spotify لائبریری کو YouTube کے ذریعے اسٹریم کرتا ہے، اس لیے اسے آپ کی اپنی مفت Spotify ایپ درکار ہے:\u2069"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"\u2067Aurora ٹیوننگ\u2069"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"\u2067Aurora، YouTube Music کا غیر سرکاری ویب انٹرفیس استعمال کرتا ہے اور آپ کا سیشن اس آلے پر خفیہ کر کے محفوظ رکھتا ہے۔ اسٹریمز لوسی ہیں؛ اپ لوڈ شدہ اور اکاؤنٹ سے محدود ٹریک شاید نہ چلیں۔\u2069"</string>
-    <string name="text_aurora_your_recap_a6f4df">"\u2067AURORA / آپ کا %1$s ری کیپ\u2069"</string>
+    <string name="text_aurora_your_recap_a6f4df">"\u2067MLLS MUSIC / آپ کا %1$s ری کیپ\u2069"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"\u2067اجازت تیار نہیں ہے۔ رسائی کی اجازت دیں، پھر دوبارہ کوشش کریں۔\u2069"</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"\u2067اپنا Discord اکاؤنٹ مجاز کریں\u2069"</string>
     <string name="text_auto_50c3f1" formatted="false">"\u2067آٹو\u2069"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"\u2067سرور کی خرابی (%1$s)۔\u2069"</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"\u2067سرور نہیں ملا — پتہ چیک کریں۔\u2069"</string>
     <string name="text_servers_accounts_59e105" formatted="false">"\u2067سرورز اور اکاؤنٹس\u2069"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"\u2067Redirect URI کو بالکل اس پر سیٹ کریں:  aurora://spotify\u2069"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"\u2067Redirect URI کو بالکل اس پر سیٹ کریں:  mlls://spotify\u2069"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"\u2067اپنی Spotify ایپ سیٹ اپ کریں\u2069"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"\u2067ترتیب محفوظ ہو گئی۔\u2069"</string>
     <string name="text_settings_c7f73b" formatted="false">"\u2067ترتیبات\u2069"</string>

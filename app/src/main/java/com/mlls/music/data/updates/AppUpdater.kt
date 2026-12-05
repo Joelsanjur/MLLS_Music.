@@ -61,7 +61,12 @@ class AppUpdater(context: Context, base: OkHttpClient = OkHttpClient()) {
     private var downloadJob: Job? = null
     private var lastCheck = 0L
     private var releaseJson: String? = null
-    private val apkFile: File get() = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "updates/Aurora.apk")
+    private val apkFile: File get() = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "updates/MLLS_Music.apk")
+
+    companion object {
+        // Disabled until releases are published on the new MLLS Music repository.
+        const val IN_APP_UPDATES_ENABLED = false
+    }
 
     init {
         val saved = prefs.getString("release", null)
@@ -85,6 +90,7 @@ class AppUpdater(context: Context, base: OkHttpClient = OkHttpClient()) {
     }
 
     fun checkForUpdate(force: Boolean = false) {
+        if (!IN_APP_UPDATES_ENABLED) return
         if (checkJob?.isActive == true || state.value.download != UpdateDownload.IDLE) return
         if (!force && lastCheck != 0L && SystemClock.elapsedRealtime() - lastCheck < TimeUnit.HOURS.toMillis(1)) return
         lastCheck = SystemClock.elapsedRealtime()
@@ -95,7 +101,7 @@ class AppUpdater(context: Context, base: OkHttpClient = OkHttpClient()) {
                     val request = Request.Builder().url(GitHubRelease.LATEST_API)
                         .header("Accept", "application/vnd.github+json")
                         .header("X-GitHub-Api-Version", "2022-11-28")
-                        .header("User-Agent", "Aurora/${BuildConfig.VERSION_NAME}").build()
+                        .header("User-Agent", "MLLS_Music/${BuildConfig.VERSION_NAME}").build()
                     client.newCall(request).execute().use { response ->
                         if (response.code == 403 || response.code == 429) throw IOException(appString(R.string.text_github_is_busy_try_again_later_83f29b))
                         if (response.code == 404) throw IOException(appString(R.string.text_no_public_release_is_available_yet_54a115))
@@ -119,6 +125,7 @@ class AppUpdater(context: Context, base: OkHttpClient = OkHttpClient()) {
     }
 
     fun downloadUpdate() {
+        if (!IN_APP_UPDATES_ENABLED) return
         val current = state.value
         val release = current.release ?: return
         val apk = release.apk ?: return
@@ -130,11 +137,11 @@ class AppUpdater(context: Context, base: OkHttpClient = OkHttpClient()) {
                     clearDownload()
                     check(apkFile.parentFile?.mkdirs() == true || apkFile.parentFile?.isDirectory == true)
                     val request = DownloadManager.Request(Uri.parse(apk.url))
-                        .setTitle("Aurora ${release.tag}")
+                        .setTitle("MLLS Music ${release.tag}")
                         .setDescription(appString(R.string.text_app_update_45b5d1))
                         .setMimeType("application/vnd.android.package-archive")
                         .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
-                        .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, "updates/Aurora.apk")
+                        .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, "updates/MLLS_Music.apk")
                     downloads.enqueue(request).also { downloadId ->
                         prefs.edit().putLong("download_id", downloadId).putString("release", releaseJson).commit()
                     }

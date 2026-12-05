@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"MLLS Music, Spotify kitaplığınızı YouTube üzerinden çalar, bu yüzden kendi ücretsiz Spotify uygulamanız gerekir:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"MLLS Music ayarı"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"MLLS Music, YouTube Music\'in resmi olmayan web arayüzünü kullanır ve oturumunuzu bu cihazda şifreli olarak saklar. Akışlar kayıplıdır; yüklenen ve hesaba kısıtlı parçalar çalmayabilir."</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / %1$s ÖZETİNİZ"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / %1$s ÖZETİNİZ"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"Yetkilendirme hazır değil. Erişime izin verin, sonra tekrar deneyin."</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"Discord hesabınızı yetkilendirin"</string>
     <string name="text_auto_50c3f1" formatted="false">"OTO"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"Sunucu hatası (%1$s)."</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"Sunucu bulunamadı — adresi denetleyin."</string>
     <string name="text_servers_accounts_59e105" formatted="false">"Sunucular ve hesaplar"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Yönlendirme URI\'sini tam olarak şuna ayarlayın:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Yönlendirme URI\'sini tam olarak şuna ayarlayın:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"Spotify uygulamanızı kurun"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"Ayar kaydedildi."</string>
     <string name="text_settings_c7f73b" formatted="false">"Ayarlar"</string>

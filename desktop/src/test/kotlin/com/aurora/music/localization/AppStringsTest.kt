@@ -97,7 +97,7 @@ class AppStringsTest {
         assertEquals("A home for\nyour music.", appString(R.string.text_a_home_for_your_music_20a46f))
         assertEquals("A matching file in your device's music library", appString(R.string.text_a_matching_file_in_your_device_s_music_library_691446))
         assertEquals("  Live preview", appString(R.string.text_live_preview_d44c24))
-        assertEquals("Set the Redirect URI to exactly:  aurora://spotify", appString(R.string.text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c))
+        assertEquals("Set the Redirect URI to exactly:  mlls://spotify", appString(R.string.text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c))
         assertEquals("Access & Delivery", appString(R.string.text_access_delivery_270b49))
         assertEquals("Now playing controls", appString(R.string.widget_description))
     }

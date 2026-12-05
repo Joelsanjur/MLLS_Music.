@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"O MLLS Music toca sua biblioteca do Spotify pelo YouTube, então precisa do seu próprio app gratuito do Spotify:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"Ajuste do MLLS Music"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"O MLLS Music usa a interface web não oficial do YouTube Music e guarda sua sessão criptografada neste dispositivo. Os streams têm perdas; faixas enviadas e restritas pela conta podem não tocar."</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / SUA RETROSPECTIVA DE %1$s"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / SUA RETROSPECTIVA DE %1$s"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"A autorização não está pronta. Permita o acesso e tente de novo."</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"Autorize sua conta do Discord"</string>
     <string name="text_auto_50c3f1" formatted="false">"AUTO"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"Erro do servidor (%1$s)."</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"Servidor não encontrado — verifique o endereço."</string>
     <string name="text_servers_accounts_59e105" formatted="false">"Servidores e contas"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Defina o Redirect URI exatamente como:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Defina o Redirect URI exatamente como:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"Configure seu app do Spotify"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"Ajuste salvo."</string>
     <string name="text_settings_c7f73b" formatted="false">"Ajustes"</string>

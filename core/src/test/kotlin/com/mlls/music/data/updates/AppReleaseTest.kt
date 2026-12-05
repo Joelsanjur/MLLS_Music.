@@ -24,10 +24,10 @@ class AppReleaseTest {
         }
     }
 
-    @Test fun parsesPublishedAuroraReleaseAndChecksum() {
+    @Test fun parsesPublishedMllsReleaseAndChecksum() {
         val release = GitHubRelease.parse(releaseJson())
         assertEquals("V2.6.0", release.tag)
-        assertEquals("https://github.com/nessli420/aurora/releases/tag/V2.6.0", release.pageUrl)
+        assertEquals("https://github.com/Joelsanjur/MLLS_Music./releases/tag/V2.6.0", release.pageUrl)
         assertEquals(123L, release.apk?.size)
         assertEquals("a".repeat(64), release.apk?.sha256)
     }
@@ -55,26 +55,26 @@ class AppReleaseTest {
 
     @Test fun rejectsApksOutsideTheOfficialRelease() {
         listOf(
-            "http://github.com/nessli420/aurora/releases/download/V2.6.0/Aurora.apk",
-            "https://example.com/nessli420/aurora/releases/download/V2.6.0/Aurora.apk",
-            "https://github.com/someone/aurora/releases/download/V2.6.0/Aurora.apk",
-            "https://github.com/nessli420/aurora/releases/download/V2.5.0/Aurora.apk",
+            "http://github.com/Joelsanjur/MLLS_Music./releases/download/V2.6.0/MLLS_Music.apk",
+            "https://example.com/Joelsanjur/MLLS_Music./releases/download/V2.6.0/MLLS_Music.apk",
+            "https://github.com/someone/MLLS_Music./releases/download/V2.6.0/MLLS_Music.apk",
+            "https://github.com/Joelsanjur/MLLS_Music./releases/download/V2.5.0/MLLS_Music.apk",
         ).forEach { url ->
             assertTrue(runCatching { GitHubRelease.parse(releaseJson(url)) }.isFailure)
         }
     }
 
     @Test fun prefersUniversalAssetAndDoesNotGuessBetweenSplitApks() {
-        val arm = asset("Aurora-arm64.apk")
-        val x86 = asset("Aurora-x86_64.apk")
-        val universal = asset("Aurora-universal.apk")
+        val arm = asset("MLLS_Music-arm64.apk")
+        val x86 = asset("MLLS_Music-x86_64.apk")
+        val universal = asset("MLLS_Music-universal.apk")
         assertNull(GitHubRelease.parse("""{"tag_name":"V2.6.0","assets":[$arm,$x86]}""").apk)
         assertTrue(GitHubRelease.parse("""{"tag_name":"V2.6.0","assets":[$arm,$universal,$x86]}""")
-            .apk!!.url.endsWith("Aurora-universal.apk"))
+            .apk!!.url.endsWith("MLLS_Music-universal.apk"))
     }
 
     private fun version(text: String) = requireNotNull(AppVersion.parse(text))
-    private fun asset(name: String) = """{"name":"$name","size":123,"browser_download_url":"https://github.com/nessli420/aurora/releases/download/V2.6.0/$name"}"""
-    private fun releaseJson(url: String = "https://github.com/nessli420/aurora/releases/download/V2.6.0/Aurora.apk") =
-        """{"tag_name":"V2.6.0","draft":false,"prerelease":false,"assets":[{"name":"Aurora.apk","size":123,"browser_download_url":"$url","digest":"sha256:${"a".repeat(64)}"}]}"""
+    private fun asset(name: String) = """{"name":"$name","size":123,"browser_download_url":"https://github.com/Joelsanjur/MLLS_Music./releases/download/V2.6.0/$name"}"""
+    private fun releaseJson(url: String = "https://github.com/Joelsanjur/MLLS_Music./releases/download/V2.6.0/MLLS_Music.apk") =
+        """{"tag_name":"V2.6.0","draft":false,"prerelease":false,"assets":[{"name":"MLLS_Music.apk","size":123,"browser_download_url":"$url","digest":"sha256:${"a".repeat(64)}"}]}"""
 }

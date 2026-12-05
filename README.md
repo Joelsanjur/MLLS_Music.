@@ -1,26 +1,26 @@
 <div align="center">
 
-<img src="docs/assets/aurora-paper.svg" alt="Aurora logo" width="96" height="96">
+<img src="docs/assets/aurora-paper.svg" alt="MLLS Music logo" width="96" height="96">
 
-# Aurora Music Player
+# MLLS Music
 
 **A free, open-source music player for Android, Windows and Linux that plays your own files and servers, streaming services and everything in between, with a serious audio engine underneath.**
 
-[![Latest release](https://img.shields.io/github/v/release/nessli420/aurora?style=for-the-badge&color=ff2e7e&labelColor=1b1418&label=release)](https://github.com/nessli420/aurora/releases/latest) [![Downloads](https://img.shields.io/github/downloads/nessli420/aurora/total?style=for-the-badge&color=1b1418&labelColor=1b1418&label=downloads)](https://github.com/nessli420/aurora/releases) [![Stars](https://img.shields.io/github/stars/nessli420/aurora?style=for-the-badge&color=1b1418&labelColor=1b1418)](https://github.com/nessli420/aurora/stargazers) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-1b1418?style=for-the-badge&labelColor=1b1418)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/Joelsanjur/MLLS_Music.?style=for-the-badge&color=ff2e7e&labelColor=1b1418&label=release)](https://github.com/Joelsanjur/MLLS_Music./releases/latest) [![Downloads](https://img.shields.io/github/downloads/Joelsanjur/MLLS_Music./total?style=for-the-badge&color=1b1418&labelColor=1b1418&label=downloads)](https://github.com/Joelsanjur/MLLS_Music./releases) [![Stars](https://img.shields.io/github/stars/Joelsanjur/MLLS_Music.?style=for-the-badge&color=1b1418&labelColor=1b1418)](https://github.com/Joelsanjur/MLLS_Music./stargazers) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-1b1418?style=for-the-badge&labelColor=1b1418)](LICENSE)
 
-[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](https://github.com/nessli420/aurora/releases/latest) [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=flat-square&logo=windows&logoColor=white)](https://github.com/nessli420/aurora/releases/latest) [![Linux beta](https://img.shields.io/badge/Linux-beta-f7b733?style=flat-square&logo=linux&logoColor=black)](https://github.com/nessli420/aurora/releases/latest) [![macOS experimental](https://img.shields.io/badge/macOS-experimental-8e8e93?style=flat-square&logo=apple&logoColor=white)](mac/README.md) [![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7f52ff?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org) [![Discord](https://img.shields.io/badge/Discord-join-5865f2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/zrxXejkywP) [![Website](https://img.shields.io/badge/auroraplayer.lol-website-ff2e7e?style=flat-square)](https://auroraplayer.lol)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](https://github.com/Joelsanjur/MLLS_Music./releases/latest) [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=flat-square&logo=windows&logoColor=white)](https://github.com/Joelsanjur/MLLS_Music./releases/latest) [![Linux beta](https://img.shields.io/badge/Linux-beta-f7b733?style=flat-square&logo=linux&logoColor=black)](https://github.com/Joelsanjur/MLLS_Music./releases/latest) [![macOS experimental](https://img.shields.io/badge/macOS-experimental-8e8e93?style=flat-square&logo=apple&logoColor=white)](mac/README.md) [![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7f52ff?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org) [![Website](https://img.shields.io/badge/mlls-music.netlify.app-website-ff2e7e?style=flat-square)](https://mlls-music.netlify.app)
 
-[**Download**](https://github.com/nessli420/aurora/releases/latest) · [Website](https://auroraplayer.lol) · [All features](https://auroraplayer.lol/features/) · [Screenshots](#screenshots) · [Build from source](#build-from-source) · [Report a bug](https://github.com/nessli420/aurora/issues/new/choose) · [Discord](https://discord.gg/zrxXejkywP)
+[**Download**](https://github.com/Joelsanjur/MLLS_Music./releases/latest) · [Website](https://mlls-music.netlify.app) · [All features](https://mlls-music.netlify.app/features/) · [Screenshots](#screenshots) · [Build from source](#build-from-source) · [Report a bug](https://github.com/Joelsanjur/MLLS_Music./issues/new/choose)
 
-<img src="docs/readme/hero.png" alt="Aurora on a phone, a tablet and a Windows desktop" width="100%">
+<img src="docs/readme/hero.png" alt="MLLS Music on a phone, a tablet and a Windows desktop" width="100%">
 
 </div>
 
-## What is Aurora?
+## What is MLLS Music?
 
-Aurora is a music player and a Navidrome, Subsonic, Jellyfin and Plex client in one app. It also plays the music on your device and streams from YouTube Music, SoundCloud, Apple Music and Green Music App, and it can merge all of them into a single library where each song plays from the best copy you have.
+MLLS Music is a music player and a Navidrome, Subsonic, Jellyfin and Plex client in one app. It also plays the music on your device and streams from YouTube Music, SoundCloud, Apple Music and Green Music App, and it can merge all of them into a single library where each song plays from the best copy you have.
 
-Under the library sits a 64-bit audio engine with parametric EQ, a 16-stage effects rack, measured headphone corrections and bit-perfect output to USB DACs. You can ignore all of that and just press play, or tune every stage. No Aurora account, no ads and no tracking.
+Under the library sits a 64-bit audio engine with parametric EQ, a 16-stage effects rack, measured headphone corrections and bit-perfect output to USB DACs. You can ignore all of that and just press play, or tune every stage. No MLLS Music account, no ads and no tracking.
 
 ## Why people pick it
 
@@ -80,7 +80,7 @@ Under the library sits a 64-bit audio engine with parametric EQ, a 16-stage effe
 | Linux (beta) | `.deb`, `.rpm` or AppImage, each in a zip | x86_64, glibc 2.35 or newer. Java is included. |
 | macOS (experimental) | Build it yourself, see [mac/README.md](mac/README.md) | macOS 12 or newer, Apple silicon or Intel |
 
-Get the files from the [latest release](https://github.com/nessli420/aurora/releases/latest). On Android, open the APK and allow installs from your browser if asked; Aurora updates itself from GitHub after that. The Windows installers aren't code-signed yet, so SmartScreen may ask you to confirm the first launch. There is no iOS version and no Google Play listing.
+Get the files from the [latest release](https://github.com/Joelsanjur/MLLS_Music./releases/latest). On Android, open the APK and allow installs from your browser if asked; MLLS Music updates itself from GitHub after that. The Windows installers aren't code-signed yet, so SmartScreen may ask you to confirm the first launch. There is no iOS version and no Google Play listing.
 
 <details>
 <summary>Installing on Linux</summary>
@@ -110,7 +110,7 @@ Media keys work through MPRIS. Server passwords go in your keyring (GNOME Keyrin
 | Green Music App | A free or paid account, signed in inside Aurora. No API key and no Premium. | As its own view |
 | Extensions (Android) | A compatible extension app; read-only libraries | No |
 
-Turn on **Merge all sources** in Settings, under Library & sources, to combine them. Duplicates fold into one song, and Aurora plays the best copy it can reach: a file on your device first, then a download, then a server stream. A streaming track you also own plays from your own copy. Likes, playlist edits and play history go back to the source each song came from. The [merge guide](https://auroraplayer.lol/features/#merge) on the website explains every step.
+Turn on **Merge all sources** in Settings, under Library & sources, to combine them. Duplicates fold into one song, and Aurora plays the best copy it can reach: a file on your device first, then a download, then a server stream. A streaming track you also own plays from your own copy. Likes, playlist edits and play history go back to the source each song came from. The [merge guide](https://mlls-music.netlify.app/features/#merge) on the website explains every step.
 
 YouTube Music, SoundCloud, Apple Music and Green Music App are unofficial integrations. Their streams are lossy, and a change on their side can break them until Aurora catches up. Apple Music and Green Music App never send audio themselves: their songs play from your own copy or a matching YouTube recording.
 
@@ -118,7 +118,7 @@ Hide a song or block an artist once and it's gone from every source: greyed out 
 
 ## Features
 
-The full, searchable list is on [auroraplayer.lol/features](https://auroraplayer.lol/features/). The highlights:
+The full, searchable list is on [mlls-music.netlify.app/features](https://mlls-music.netlify.app/features/). The highlights:
 
 **Library and playback.** Albums, artists, folders, playlists and smart playlists, with gapless playback, crossfade and an editable queue saved per account. Autoplay keeps the music going with similar songs when the queue runs out, and a song can switch to another source's copy without losing its place. Import playlists from other services or files, find duplicates, fix tags, and split single-file albums with `.cue` sheets. Podcasts and audiobooks resume where you left off.
 
@@ -153,7 +153,7 @@ Yes, with a USB DAC on Android (Direct mode) and with exclusive output on Window
 <details>
 <summary>Do I need an account or an API key?</summary>
 
-No Aurora account exists. Local files need nothing, servers use your own login, and YouTube Music, SoundCloud and Apple Music play without signing in at all. Likes you make as a guest stay on your device until you sign in. Last.fm, ListenBrainz and AcoustID are optional and use your own keys.
+No MLLS Music account exists. Local files need nothing, servers use your own login, and YouTube Music, SoundCloud and Apple Music play without signing in at all. Likes you make as a guest stay on your device until you sign in. Last.fm, ListenBrainz and AcoustID are optional and use your own keys.
 </details>
 
 <details>
@@ -165,7 +165,7 @@ Yes. Green Music App is Aurora's name for its Spotify source: sign in inside the
 <details>
 <summary>Is it free?</summary>
 
-Yes. Aurora is open source under the Apache 2.0 license, with no ads, subscriptions or analytics.
+Yes. MLLS Music is open source under the Apache 2.0 license, with no ads, subscriptions or analytics.
 </details>
 
 <details>
@@ -182,8 +182,8 @@ Releases are published on GitHub, and the Android app updates itself from there 
 You need JDK 21, Android SDK 35 (compileSdk 36), NDK 27.0.12077973 and CMake 3.22.1. Always build with the included Gradle wrapper.
 
 ```bash
-git clone https://github.com/nessli420/aurora.git
-cd aurora
+git clone https://github.com/Joelsanjur/MLLS_Music..git
+cd MLLS_Music.
 ./gradlew :app:assembleDebug        # Android APK in app/build/outputs/apk/debug/
 ./gradlew :desktop:run              # run the desktop app
 ./gradlew :desktop:packageDistributionForCurrentOS   # MSI and EXE on Windows
@@ -199,11 +199,11 @@ Run the tests with `./gradlew :core:test :desktop:test :app:testDebugUnitTest`. 
 
 ## Contributing
 
-Bug reports, fixes, translations and ideas are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), open an [issue](https://github.com/nessli420/aurora/issues/new/choose), or talk to us on [Discord](https://discord.gg/zrxXejkywP). For audio problems, include your device, DAC and the Signal Path report.
+Bug reports, fixes, translations and ideas are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), open an [issue](https://github.com/Joelsanjur/MLLS_Music./issues/new/choose). For audio problems, include your device, DAC and the Signal Path report.
 
 ## Credits and license
 
-Aurora is licensed under [Apache 2.0](LICENSE). Third-party code and models keep their own licenses.
+MLLS Music is licensed under [Apache 2.0](LICENSE). Third-party code and models keep their own licenses.
 
 <details>
 <summary>Third-party projects</summary>
@@ -220,4 +220,4 @@ Aurora is licensed under [Apache 2.0](LICENSE). Third-party code and models keep
 
 </details>
 
-Aurora is an independent project and isn't affiliated with any of the services or device makers named here.
+MLLS Music is an independent project and isn't affiliated with any of the services or device makers named here.

@@ -14,7 +14,7 @@ import java.util.Base64
 
 // oauth pkce no client secret for mobile
 object SpotifyAuth {
-    const val REDIRECT = "aurora://spotify"
+    const val REDIRECT = "mlls://spotify"
     const val AUTH_HOST = "https://accounts.spotify.com"
 
     val SCOPES = listOf(

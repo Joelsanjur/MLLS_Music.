@@ -1,10 +1,10 @@
-# Contributing to Aurora
+# Contributing to MLLS Music
 
 Bug reports, fixes, feature ideas and clearer documentation are welcome. You do not need to write code to help.
 
 ## Report a problem or suggest a feature
 
-Search [existing issues](https://github.com/nessli420/aurora/issues) first, then [choose an issue form](https://github.com/nessli420/aurora/issues/new/choose). If someone has reported the same problem, add your details there.
+Search [existing issues](https://github.com/Joelsanjur/MLLS_Music./issues) first, then [choose an issue form](https://github.com/Joelsanjur/MLLS_Music./issues/new/choose). If someone has reported the same problem, add your details there.
 
 - **Bug reports:** include steps to reproduce, the release tag or build date, your device and Android version. For playback problems, add the music source, output device and relevant settings. Signal Path details can help.
 - **Feature requests:** explain what you want to do, what gets in the way and how the change would help.
@@ -23,7 +23,7 @@ Use the included Gradle wrapper. On Windows, replace `./gradlew` with `.\gradlew
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Debug builds use a different signing key from published releases. Use an emulator or a separate test device to keep your installed release and its data intact.
 
-For releases, set `versionName` in `version.properties` to the GitHub tag without its `V` prefix, and increase `versionCode` for every release. Build with `./gradlew :app:assembleRelease -PreleaseTag=V2.6.1` (using the intended tag); a mismatched tag fails the build. Upload the signed APK as `Aurora.apk` on that release. About and the updater read the installed build version; the updater checks GitHub's latest stable release.
+For releases, set `versionName` in `version.properties` to the GitHub tag without its `V` prefix, and increase `versionCode` for every release. Build with `./gradlew :app:assembleRelease -PreleaseTag=V2.6.1` (using the intended tag); a mismatched tag fails the build. Upload the signed APK as `MLLS_Music.apk` on that release. About and the updater read the installed build version; the updater checks GitHub's latest stable release.
 
 ## Make a change
 

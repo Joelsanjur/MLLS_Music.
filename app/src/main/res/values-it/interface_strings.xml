@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"MLLS Music riproduce la tua libreria Spotify tramite YouTube, quindi ha bisogno della tua app Spotify gratuita:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"Taratura MLLS Music"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"MLLS Music usa l\'interfaccia web non ufficiale di YouTube Music e conserva la sessione cifrata su questo dispositivo. Gli stream sono compressi con perdita; i brani caricati o limitati dall\'account potrebbero non essere riprodotti."</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / IL TUO RIEPILOGO %1$s"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / IL TUO RIEPILOGO %1$s"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"L\'autorizzazione non è pronta. Consenti l\'accesso e riprova."</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"Autorizza il tuo account Discord"</string>
     <string name="text_auto_50c3f1" formatted="false">"AUTO"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"Errore del server (%1$s)."</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"Server non trovato: controlla l\'indirizzo."</string>
     <string name="text_servers_accounts_59e105" formatted="false">"Server e account"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Imposta il Redirect URI esattamente su:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Imposta il Redirect URI esattamente su:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"Configura la tua app Spotify"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"Impostazione salvata."</string>
     <string name="text_settings_c7f73b" formatted="false">"Impostazioni"</string>

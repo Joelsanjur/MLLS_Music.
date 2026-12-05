@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"\u2067يبث MLLS Music مكتبة Spotify الخاصة بك عبر YouTube، لذا يحتاج إلى تطبيق Spotify المجاني الخاص بك:\u2069"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"\u2067ضبط MLLS Music\u2069"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"\u2067يستخدم MLLS Music واجهة الويب غير الرسمية لـ YouTube Music ويخزّن جلستك مشفّرة على هذا الجهاز. البث بضغط مع فقدان؛ وقد لا تعمل المقاطع المرفوعة أو المقيّدة بالحساب.\u2069"</string>
-    <string name="text_aurora_your_recap_a6f4df">"\u2067AURORA / ملخّصك لعام %1$s\u2069"</string>
+    <string name="text_aurora_your_recap_a6f4df">"\u2067MLLS MUSIC / ملخّصك لعام %1$s\u2069"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"\u2067التفويض غير جاهز. اسمح بالوصول، ثم حاول مرة أخرى.\u2069"</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"\u2067فوّض حسابك على Discord\u2069"</string>
     <string name="text_auto_50c3f1" formatted="false">"\u2067تلقائي\u2069"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"\u2067خطأ في الخادم (%1$s).\u2069"</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"\u2067لم يُعثر على الخادم — تحقق من العنوان.\u2069"</string>
     <string name="text_servers_accounts_59e105" formatted="false">"\u2067الخوادم والحسابات\u2069"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"\u2067اضبط Redirect URI على هذه القيمة بالضبط:  aurora://spotify\u2069"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"\u2067اضبط Redirect URI على هذه القيمة بالضبط:  mlls://spotify\u2069"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"\u2067إعداد تطبيق Spotify الخاص بك\u2069"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"\u2067تم حفظ الإعداد.\u2069"</string>
     <string name="text_settings_c7f73b" formatted="false">"\u2067الإعدادات\u2069"</string>

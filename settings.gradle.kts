@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Aurora"
+rootProject.name = "MLLS_Music"
 include(":core", ":desktop")
 
 // -Paurora.desktopOnly=true leaves out the android modules, so the desktop app builds without an android sdk

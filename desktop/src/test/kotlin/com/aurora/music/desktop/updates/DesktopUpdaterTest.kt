@@ -29,11 +29,11 @@ class DesktopUpdaterTest {
 
     private fun release(tag: String, digest: String = "sha256:$sha", host: String = "github.com") = """
         {"tag_name":"$tag","draft":false,"prerelease":false,"assets":[
-          {"name":"Aurora-3.0.0.apk","size":10,"browser_download_url":"https://github.com/nessli420/aurora/releases/download/$tag/Aurora-3.0.0.apk"},
-          {"name":"Aurora-3.0.0.exe","size":20,"browser_download_url":"https://github.com/nessli420/aurora/releases/download/$tag/Aurora-3.0.0.exe"},
-          {"name":"Aurora-3.0.0.msi","size":${installer.size},"digest":"$digest",
-           "browser_download_url":"https://$host/nessli420/aurora/releases/download/$tag/Aurora-3.0.0.msi"},
-          {"name":"aurora-deb.zip","size":30,"browser_download_url":"https://github.com/nessli420/aurora/releases/download/$tag/aurora-deb.zip"}]}
+          {"name":"MLLS_Music-3.0.0.apk","size":10,"browser_download_url":"https://github.com/Joelsanjur/MLLS_Music./releases/download/$tag/MLLS_Music-3.0.0.apk"},
+          {"name":"MLLS_Music-3.0.0.exe","size":20,"browser_download_url":"https://github.com/Joelsanjur/MLLS_Music./releases/download/$tag/MLLS_Music-3.0.0.exe"},
+          {"name":"MLLS_Music-3.0.0.msi","size":${installer.size},"digest":"$digest",
+           "browser_download_url":"https://$host/Joelsanjur/MLLS_Music./releases/download/$tag/MLLS_Music-3.0.0.msi"},
+          {"name":"mlls-deb.zip","size":30,"browser_download_url":"https://github.com/Joelsanjur/MLLS_Music./releases/download/$tag/mlls-deb.zip"}]}
     """.trimIndent()
 
     private fun client(json: String, body: ByteArray = installer) = OkHttpClient.Builder().addInterceptor(Interceptor { chain ->
@@ -45,14 +45,14 @@ class DesktopUpdaterTest {
 
     private fun updater(json: String, installed: String = "2.9.0", windows: Boolean = true, body: ByteArray = installer,
         launched: MutableList<File> = mutableListOf()) =
-        DesktopUpdater(client(json, body), File(temp.root, "updates"), installed, windows, launch = { launched += it })
+        DesktopUpdater(client(json, body), File(temp.root, "updates"), installed, windows, launch = { launched += it }, updatesEnabled = true)
 
     private fun DesktopUpdater.awaitChecked() = runBlocking { withTimeout(10_000) { state.first { it.checked || it.error != null } } }
 
-    @Test fun picksTheMsiFromAuroraReleasesAndComparesVersions() {
+    @Test fun picksTheMsiFromMllsReleasesAndComparesVersions() {
         val state = updater(release("V3.0.0")).apply { checkForUpdate() }.awaitChecked()
         assertTrue(state.updateAvailable)
-        assertEquals("Aurora-3.0.0.msi", state.installer?.name)
+        assertEquals("MLLS_Music-3.0.0.msi", state.installer?.name)
         assertEquals(sha, state.installer?.sha256)
         assertFalse(updater(release("V3.0.0"), installed = "3.0.0").apply { checkForUpdate() }.awaitChecked().updateAvailable)
         assertNull(updater(release("V3.0.0"), windows = false).apply { checkForUpdate() }.awaitChecked().installer)

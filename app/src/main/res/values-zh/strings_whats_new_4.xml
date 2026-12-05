@@ -20,7 +20,7 @@
     <string name="whats_new_fix_motion">"动画更流畅，正在播放指示条会跳动"</string>
     <string name="whats_new_fix_glass">"Liquid Glass 跟随强调色、栏和播放器布局"</string>
     <string name="whats_new_fix_appearance">"外观拆分为主题、布局、文字、播放器以及首页和音乐库"</string>
-    <string name="whats_new_fix_about">"关于中新增官网和 Discord 链接"</string>
+    <string name="whats_new_fix_about">"关于中新增官网链接"</string>
     <string name="whats_new_fix_swipe">"划掉 MLLS Music 后音乐继续播放"</string>
     <string name="whats_new_fix_open_player">"通知和小组件会打开全屏播放器"</string>
     <string name="whats_new_fix_back">"返回会先关闭全屏播放器"</string>

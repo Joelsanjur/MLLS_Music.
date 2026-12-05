@@ -51,7 +51,7 @@ data class DesktopUpdateState(
     }
 }
 
-/** Checks Aurora's GitHub releases; on Windows it downloads and verifies the installer, then hands over to it. */
+/** Checks MLLS Music's GitHub releases; on Windows it downloads and verifies the installer, then hands over to it. */
 class DesktopUpdater(
     base: OkHttpClient,
     private val directory: File,
@@ -59,6 +59,7 @@ class DesktopUpdater(
     private val windows: Boolean,
     private val launch: (File) -> Unit = ::startInstaller,
     private val latestApi: String = GitHubRelease.LATEST_API,
+    private val updatesEnabled: Boolean = IN_APP_UPDATES_ENABLED,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val client = base.newBuilder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build()
@@ -76,6 +77,7 @@ class DesktopUpdater(
     }
 
     fun checkForUpdate(force: Boolean = false) {
+        if (!updatesEnabled) return
         if (checkJob?.isActive == true || state.value.download != UpdateDownload.IDLE) return
         val now = System.currentTimeMillis()
         if (!force && lastCheck != 0L && now - lastCheck < TimeUnit.HOURS.toMillis(1)) return
@@ -87,7 +89,7 @@ class DesktopUpdater(
                     val request = Request.Builder().url(latestApi)
                         .header("Accept", "application/vnd.github+json")
                         .header("X-GitHub-Api-Version", "2022-11-28")
-                        .header("User-Agent", "Aurora-Desktop/${state.value.installed}").build()
+                        .header("User-Agent", "MLLS_Music-Desktop/${state.value.installed}").build()
                     client.newCall(request).execute().use { response ->
                         if (response.code == 403 || response.code == 429) throw IOException(appString(R.string.text_github_is_busy_try_again_later_83f29b))
                         if (response.code == 404) throw IOException(appString(R.string.text_no_public_release_is_available_yet_54a115))
@@ -111,6 +113,7 @@ class DesktopUpdater(
     }
 
     fun downloadUpdate() {
+        if (!updatesEnabled) return
         val current = state.value
         val asset = current.installer ?: return
         if (!current.updateAvailable || current.checking || current.download != UpdateDownload.IDLE || downloadJob?.isActive == true) return
@@ -191,6 +194,9 @@ class DesktopUpdater(
     fun close() { scope.coroutineContext[Job]?.cancel() }
 
     companion object {
+        // Disabled until releases are published on the new MLLS Music repository.
+        const val IN_APP_UPDATES_ENABLED = false
+
         internal fun verify(file: File, asset: InstallerAsset) {
             check(file.isFile && file.length() == asset.size) { appString(R.string.text_the_download_is_incomplete_please_try_again_96c9cd) }
             asset.sha256?.let { expected ->
@@ -219,7 +225,7 @@ class DesktopUpdater(
             val url = asset.string("browser_download_url") ?: return null
             val uri = URI(url)
             require(uri.scheme == "https" && uri.host == "github.com" && uri.port == -1 && uri.userInfo == null &&
-                uri.path.startsWith("/nessli420/aurora/releases/download/$tag/")) { "The installer is not from Aurora's releases." }
+                uri.path.startsWith("/Joelsanjur/MLLS_Music./releases/download/$tag/")) { "The installer is not from MLLS Music's releases." }
             val size = asset.get("size")?.asLong ?: 0
             require(size in 1..(1L shl 31)) { "The release installer is empty." }
             val digest = asset.string("digest")

@@ -224,7 +224,7 @@
     <string name="text_aurora_streams_your_spotify_library_through_youtube_so_it_needs_y_23d0ad" formatted="false">"MLLS Music memutar pustaka Spotify-mu melalui YouTube, jadi perlu aplikasi Spotify gratis milikmu sendiri:"</string>
     <string name="text_aurora_tuning_5ee0b6" formatted="false">"Penyetelan MLLS Music"</string>
     <string name="text_aurora_uses_youtube_music_s_unofficial_web_interface_and_stores_y_28fcb3" formatted="false">"MLLS Music memakai antarmuka web tidak resmi YouTube Music dan menyimpan sesimu secara terenkripsi di perangkat ini. Stream bersifat lossy; lagu yang diunggah dan dibatasi akun mungkin tidak bisa diputar."</string>
-    <string name="text_aurora_your_recap_a6f4df">"AURORA / REKAP %1$s-MU"</string>
+    <string name="text_aurora_your_recap_a6f4df">"MLLS MUSIC / REKAP %1$s-MU"</string>
     <string name="text_authorization_is_not_ready_allow_access_then_try_again_99dd5c" formatted="false">"Otorisasi belum siap. Izinkan akses, lalu coba lagi."</string>
     <string name="text_authorize_your_discord_account_a1f52f" formatted="false">"Otorisasi akun Discord-mu"</string>
     <string name="text_auto_50c3f1" formatted="false">"OTOMATIS"</string>
@@ -1749,7 +1749,7 @@
     <string name="text_server_error_c28ed6">"Galat server (%1$s)."</string>
     <string name="text_server_not_found_check_the_address_24bc0a" formatted="false">"Server tidak ditemukan — periksa alamatnya."</string>
     <string name="text_servers_accounts_59e105" formatted="false">"Server &amp; Akun"</string>
-    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Atur Redirect URI tepat menjadi:  aurora://spotify"</string>
+    <string name="text_set_the_redirect_uri_to_exactly_aurora_spotify_407b7c" formatted="false">"Atur Redirect URI tepat menjadi:  mlls://spotify"</string>
     <string name="text_set_up_your_spotify_app_de4e3c" formatted="false">"Siapkan aplikasi Spotify-mu"</string>
     <string name="text_setting_saved_ac1563" formatted="false">"Setelan disimpan."</string>
     <string name="text_settings_c7f73b" formatted="false">"Setelan"</string>
