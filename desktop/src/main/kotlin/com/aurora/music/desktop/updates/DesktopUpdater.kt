@@ -194,8 +194,7 @@ class DesktopUpdater(
     fun close() { scope.coroutineContext[Job]?.cancel() }
 
     companion object {
-        // Disabled until releases are published on the new MLLS Music repository.
-        const val IN_APP_UPDATES_ENABLED = false
+        const val IN_APP_UPDATES_ENABLED = true
 
         internal fun verify(file: File, asset: InstallerAsset) {
             check(file.isFile && file.length() == asset.size) { appString(R.string.text_the_download_is_incomplete_please_try_again_96c9cd) }

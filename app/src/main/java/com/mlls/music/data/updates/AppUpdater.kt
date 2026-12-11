@@ -64,8 +64,7 @@ class AppUpdater(context: Context, base: OkHttpClient = OkHttpClient()) {
     private val apkFile: File get() = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "updates/MLLS_Music.apk")
 
     companion object {
-        // Disabled until releases are published on the new MLLS Music repository.
-        const val IN_APP_UPDATES_ENABLED = false
+        const val IN_APP_UPDATES_ENABLED = true
     }
 
     init {
